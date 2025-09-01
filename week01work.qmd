@@ -9,11 +9,11 @@ Sign up via Google Calendar for a 30 minute meeting on September 9, 10, or 11. I
 
 Explore the platforms and resources we'll be using. 
 
-1.  Check out the [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"} textbook. Look at the Table of Contents and flip through the text. We'll use elements throughout this text. See Chapter 2 in particular; it supplements the main ideas of our discussions from this first week.
+1.  Check out the [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"} (IMS) textbook. Look at the Table of Contents and flip through the text. We'll use elements throughout this text. See Chapter 2 in particular; it supplements the main ideas of our discussions from this first week.
 
-2.  Check out the [Modern Data Science with R](https://mdsr-book.github.io/mdsr3e/){target="_blank"} textbook. Look at the Table of Contents and flip through the text. See section 9.1 in particular, We'll be using elements of this text through Chapter 9.
+2.  Check out the [Modern Data Science with R](https://mdsr-book.github.io/mdsr3e/){target="_blank"} (MDSR) textbook. Look at the Table of Contents and flip through the text. See section 9.1 in particular, We'll be using elements of this text through Chapter 9.
 
-3.  Check out the [class schedule](../index) and [policies](../syllabus). On the schedule page, find the additional resources listed for this week and explore them.
+3.  Check out the class schedule (in the left navigation bar) and [syllabus policies](syllabus.html). In the schedule, find the additional resources listed for this week and explore them.
 
 4.  Work through the [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article in the `umncvmstats` package to install and configure the software we'll need, and to understand the basics of working with it.
 
@@ -29,9 +29,9 @@ new_assignment("yourname_HW01", "Homework 1", "Your Name")
 
 ### Part 1
 
-1.  **About IMS**: From the IMS textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far? 
-2.  **About MDS:** From the [Modern Data Science with R](https://mdsr-book.github.io/mdsr3e/){target="_blank"} textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far?
-3.  **Computing background**: To help us better understand the background of the class, tell us if you have used any statistical software before, and if so, which ones? If you've used others, how do they compare with R? How do you feel about learning some R (eg, excited, nervous, bored, ...)? What statistical software does your research group usually use (if you know)?
+1.  **About IMS**: From the [IMS](https://openintro-ims.netlify.app){target="_blank"} textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far?
+2.  **About MDS:** From the [MDSR](https://mdsr-book.github.io/mdsr3e/){target="_blank"} textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far?
+3.  **Computing background**: Have you have used any statistical software before, and if so, what? If you've used others, how do they compare with R? How do you feel about learning some R (eg, excited, nervous, bored, ...)? What statistical software does your research group usually use (if you know)?
 4.  **Your computing setup**: Do you have R and Rstudio working? How did working through the Getting Started article go? Were you able to successfully render the assignment template?
 5.  **AI Usage**: Have you used AI for academic use? For personal use? What has your experience been like? How would you like to use AI in this class? In your research work?
 
