@@ -2,18 +2,19 @@
 title: "Week 1 Resources"
 ---
 
--   [IMS Chapter 2](https://openintro-ims.netlify.app/data-design) (on study design)
+-   [IMS Chapter 2](https://openintro-ims.netlify.app/data-design){target="_blank"} (on study design)
 
--   [MDSR Chapter 6](https://mdsr-book.github.io/mdsr3e/06-dataII.html) (on tidy data, naming convention, reading in data)
+-   [MDSR Chapter 6](https://mdsr-book.github.io/mdsr3e/06-dataII.html){target="_blank"} (on tidy data, naming convention, reading in data)
 
--   [Basic Basics from R-Ladies Sydney](https://rladiessydney.org/courses/ryouwithme/01-basicbasics-0/), on setting up Rstudio, a project, and reading in data
+-   [Basic Basics from R-Ladies
+Sydney](https://rladiessydney.org/courses/01-basicbasics-0){target="_blank"}, on setting up Rstudio, a project, and reading in data
 
--   [Rstudio Cheatsheet](https://rstudio.github.io/cheatsheets/html/rstudio-ide.html)
+-   [Rstudio Cheatsheet](https://rstudio.github.io/cheatsheets/html/rstudio-ide.html){target="_blank"}
 
--   [Quarto Tutorial](https://quarto.org/docs/get-started/hello/rstudio)
+-   [Quarto Tutorial](https://quarto.org/docs/get-started/hello/rstudio){target="_blank"}
 
--   [Karl Broman on Data Organization](https://kbroman.org/dataorg/)
+-   [Karl Broman on Data Organization](https://kbroman.org/dataorg/){target="_blank"}
 
--   Another version of my talk on [The Statistical Toolbox](http://users.stat.umn.edu/~rend0020/TheStatisticalToolbox/)
+-   Another version of my talk on [The Statistical Toolbox](http://users.stat.umn.edu/~rend0020/TheStatisticalToolbox/){target="_blank"}
 
--   More talks on [Rigor and Reproducibility](http://users.stat.umn.edu/~rend0020/AaronRR/)
+-   More talks on [Rigor and Reproducibility](http://users.stat.umn.edu/~rend0020/AaronRR/){target="_blank"}
