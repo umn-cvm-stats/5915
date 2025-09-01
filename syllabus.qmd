@@ -12,7 +12,7 @@ University of Minnesota College of Veterinary Medicine\
 Fall 2025
 
 T/Th 10:30am -- 11:50am\
-215 [Veterinary Science](https://campusmaps.umn.edu/veterinary-science)
+215 [Veterinary Science](https://campusmaps.umn.edu/veterinary-science){target="_blank"}
 
 Zoom link: See email or Google calendar.
 
@@ -93,15 +93,15 @@ Class attendance is strongly recommended, as a major part of this course will be
 
 **Website**: Class handouts, slides, and any additional materials will be posted on a class website:
 
--   [Link to CMB/VMED 5915 2025 website](http://users.stat.umn.edu/~rend0020/5915_2025/).
--   All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915-2025).
+-   [Link to CMB/VMED 5915 2025 website](http://users.stat.umn.edu/~rend0020/5915_2025/){target="_blank"}.
+-   All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915-2025){target="_blank"}.
 
 **Textbooks:** We will use online and freely accessible resources, including, but not limited to these two excellent texts:
 
--   [Introduction to Modern Statistics](https://openintro-ims.netlify.app), First Edition, by Mine Çetinkaya-Rundel and Johanna Hardin.\
--   [Modern Data Science with R, 3rd edition](https://mdsr-book.github.io/mdsr3e), by Ben Baumer, Daniel Kaplan, and Nick Horton
+-   [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"}, First Edition, by Mine Çetinkaya-Rundel and Johanna Hardin.\
+-   [Modern Data Science with R, 3rd edition](https://mdsr-book.github.io/mdsr3e){target="_blank"}, by Ben Baumer, Daniel Kaplan, and Nick Horton
 
-**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.5.1 and Rstudio version 2025.05.1. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html) from the `umncvmstats` package to get started.
+**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.5.1 and Rstudio version 2025.05.1. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"}{target="_blank"}from the `umncvmstats` package to get started.
 
 **Canvas:** Quizzes and assignments will be listed in Canvas, and we will use the Canvas gradebook. Course content will be on the website, not in Canvas, except for class recordings.
 
@@ -151,7 +151,7 @@ These are summative assignments and there will be no opportunity to resubmit you
     -   **2**: insufficient understanding or quality of work, but still shows some level of correct understanding
     -   **0:** incorrect understanding or unacceptable quality of work
 
--   **Due date:** 10am on Thursday December 18, as set by [UMN Final Exam Schedule](https://onestop.umn.edu/calendar/final-exam-times).
+-   **Due date:** 10am on Thursday December 18, as set by [UMN Final Exam Schedule](https://onestop.umn.edu/calendar/final-exam-times){target="_blank"}.
 
 ### Homework Expectations
 
@@ -193,11 +193,11 @@ You may not discuss the quizzes or the exam with anyone else or ask any question
 
 Please treat Chat-GPT and other generative text models as you would any other live collaborator, as described above. To repeat: All homework assignments should always be in your own words and reflect your own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked. I reserve the right to lower a grade if you are unable to explain your work in person. 
 
-See this [Washington Post article](https://wapo.st/4nefb6W) by Jonathan Zimmerman for inspiration.
+See this [Washington Post article](https://wapo.st/4nefb6W){target="_blank"}by Jonathan Zimmerman for inspiration.
 
 My experience with students has been very positive; every student I've had in this class in the seven years I've taught it so far has been motivated to learn the material for themselves and not to rely on AI (or other humans) to do the work for them. I fully trust you to treat this class, your graduate work, and your academic career in the same way.
 
-As my friend Chris Gehrz put it on his [Substack](https://chrisgehrz.substack.com/p/how-not-to-approach-ai) (full link behind paywall): 
+As my friend Chris Gehrz put it on his [Substack](https://chrisgehrz.substack.com/p/how-not-to-approach-ai){target="_blank"}(full link behind paywall): 
 
 > If I’m now starting to sound naive or gullible… So be it. The way I approach AI in the classroom, I’m bound to catch some fraction of cheating, but not all of it. And I’m prepared to accept the gap between the former and the latter as the cost of doing a business that runs on trust.
 >
@@ -215,23 +215,23 @@ There's one additional thing I trust you with, especially as graduate students�
 
 ### Illness (including COVID-19)
 
-You should stay at home if you experience any signs of illness (for any contagious disease) or have a positive [COVID-19 test](https://hr.umn.edu/Employees/Current-Employees/COVID-19-Workplace-Guidance/Exposure-Travel-Return-Work) result. If this occurs, please consult with your healthcare provider about an appropriate course of action. I will follow these same protocols and will let you know if the delivery of this course has to be temporarily changed as the result of my own circumstances. Absences related to illness, including COVID-19 symptoms, for yourself or your dependents, are [legitimate "excused" absences](https://policy.umn.edu/education/makeupwork).
+You should stay at home if you experience any signs of illness (for any contagious disease) or have a positive [COVID-19 test](https://hr.umn.edu/Employees/Current-Employees/COVID-19-Workplace-Guidance/Exposure-Travel-Return-Work){target="_blank"} result. If this occurs, please consult with your healthcare provider about an appropriate course of action. I will follow these same protocols and will let you know if the delivery of this course has to be temporarily changed as the result of my own circumstances. Absences related to illness, including COVID-19 symptoms, for yourself or your dependents, are [legitimate "excused" absences](https://policy.umn.edu/education/makeupwork){target="_blank"}.
 
 The University expects all community members to respect those who choose to wear a mask, as well as those who choose not to wear one. For clarity of presentation, I am not planning to wear a mask in class myself. I fully support your individual choices around masking, and welcome feedback about my choice.
 
-See the [UMN Safe Campus](https://safe-campus.umn.edu/personal-wellbeing/covid-19-response) page for more information. The above policies and guidelines are subject to change. The University regularly updates in response to guidance from health professionals and in relation to the prevalence of the virus and its variants in our community.
+See the [UMN Safe Campus](https://safe-campus.umn.edu/personal-wellbeing/covid-19-response){target="_blank"} page for more information. The above policies and guidelines are subject to change. The University regularly updates in response to guidance from health professionals and in relation to the prevalence of the virus and its variants in our community.
 
 ### Disability Accommodations
 
 I am committed to creating an inclusive learning environment within my course. Inclusivity and accessibility are ongoing community processes, and I hope that you as a member of our class share my commitment to creating a classroom experience that fosters belonging.
 
-Please contact me immediately if you become concerned---for any reason---about your capacity to fully participate in our course due to the structure of the course, activities, or assignments. If you work with the [Disability Resource Center (DRC)](https://diversity.umn.edu/disability/), please notify me as soon as possible so that we can discuss access. If you do not work with the DRC, but know that access barriers may arise (due to undiagnosed health conditions, mental health, learning style, life circumstances, etc.), please reach out to me as soon as possible so that we can work together to support your learning. I welcome the conversation.
+Please contact me immediately if you become concerned---for any reason---about your capacity to fully participate in our course due to the structure of the course, activities, or assignments. If you work with the [Disability Resource Center (DRC)](https://diversity.umn.edu/disability/){target="_blank"}, please notify me as soon as possible so that we can discuss access. If you do not work with the DRC, but know that access barriers may arise (due to undiagnosed health conditions, mental health, learning style, life circumstances, etc.), please reach out to me as soon as possible so that we can work together to support your learning. I welcome the conversation.
 
-See also the University policy on [Disability Resources](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_disability_services.pdf) (pdf).
+See also the University policy on [Disability Resources](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_disability_services.pdf){target="_blank"} (pdf).
 
 ### Mental Health and Stress Management
 
-As a student you may experience a range of issues that can cause barriers to learning, such as strained relationships, increased anxiety, alcohol/drug problems, feeling down, difficulty concentrating and/or lack of motivation. These mental health concerns or stressful events may lead to diminished academic performance and may reduce your ability to participate in daily activities. University services are available to assist you. You can learn more about the broad range of confidential mental health services available on campus via the [Student Mental Health website](https://safe-campus.umn.edu/personal-wellbeing#mental-health).
+As a student you may experience a range of issues that can cause barriers to learning, such as strained relationships, increased anxiety, alcohol/drug problems, feeling down, difficulty concentrating and/or lack of motivation. These mental health concerns or stressful events may lead to diminished academic performance and may reduce your ability to participate in daily activities. University services are available to assist you. You can learn more about the broad range of confidential mental health services available on campus via the [Student Mental Health website](https://safe-campus.umn.edu/personal-wellbeing#mental-health){target="_blank"}.
 
 The College of Veterinary Medicine has an embedded counselor, Amy Brandt. She can meet with you one on one for counseling sessions and or consultation about community services and resources. To get started please use this link: <https://titanium.ahc.umn.edu/scs/CounselingIntakeForms>.
 
@@ -243,30 +243,30 @@ For immediate assistance, call the U of M Crisis Line (612) 301-4673 or text "UM
 
 The following UMN policies apply to this course:
 
--   [Teaching and Learning: Instructor and Unit Responsibilities](https://policy.umn.edu/education/instructorresp)
+-   [Teaching and Learning: Instructor and Unit Responsibilities](https://policy.umn.edu/education/instructorresp){target="_blank"}
 
--   [Teaching and Learning: Student Responsibilities](https://policy.umn.edu/education/studentresp)
+-   [Teaching and Learning: Student Responsibilities](https://policy.umn.edu/education/studentresp){target="_blank"}
 
--   [Additional Syllabus Policy Statements](https://policy.umn.edu/education/syllabusrequirements-appa)
+-   [Additional Syllabus Policy Statements](https://policy.umn.edu/education/syllabusrequirements-appa){target="_blank"}
     -   Education & Student Life Policies
-        -   See the online [Policy Library](https://policy.umn.edu/education?source=front)
+        -   See the online [Policy Library](https://policy.umn.edu/education?source=front){target="_blank"}
     -   Student Conduct Code
-        -   See Board of Regents Policy: [Student Conduct Code](https://regents.umn.edu/sites/regents.umn.edu/files/2022-07/policy_student_conduct_code.pdf) \[pdf\]
+        -   See Board of Regents Policy: [Student Conduct Code](https://regents.umn.edu/sites/regents.umn.edu/files/2022-07/policy_student_conduct_code.pdf){target="_blank"} \[pdf\]
     -   Use of Personal Electronic Devices in the Classroom
     -   Scholastic Dishonesty
-        -   Additional guidelines and resources can be found through the [Office for Community Standards](https://communitystandards.umn.edu/avoid-violations/avoiding-scholastic-dishonesty) and the [Center for Educational Innovation](https://docs.google.com/document/d/1oDijgUkSX1zTD55nx3j6XxIelNV3d-rImEPjo3lc2bI/edit?usp=sharing).
+        -   Additional guidelines and resources can be found through the [Office for Community Standards](https://communitystandards.umn.edu/avoid-violations/avoiding-scholastic-dishonesty){target="_blank"} and the [Center for Educational Innovation](https://docs.google.com/document/d/1oDijgUkSX1zTD55nx3j6XxIelNV3d-rImEPjo3lc2bI/edit?usp=sharing){target="_blank"}.
     -   Makeup Work for Legitimate Absences
-        -   See Administrative Policy: [Makeup Work for Legitimate Absences](https://policy.umn.edu/education/makeupwork)
+        -   See Administrative Policy: [Makeup Work for Legitimate Absences](https://policy.umn.edu/education/makeupwork){target="_blank"}
     -   Appropriate Student Use of Class Notes and Course Materials
     -   University Grading Scales
-        -   See Administrative Policy: [Grading and Transcripts](https://policy.umn.edu/education/gradingtranscripts)
+        -   See Administrative Policy: [Grading and Transcripts](https://policy.umn.edu/education/gradingtranscripts){target="_blank"}
     -   Sexual Harassment, Sexual Assault, Stalking and Relationship Violence
-        -   See Administrative Policy: [Sexual Harassment, Sexual Assault, Stalking and Relationship Violence](https://policy.umn.edu/hr/sexharassassault)
+        -   See Administrative Policy: [Sexual Harassment, Sexual Assault, Stalking and Relationship Violence](https://policy.umn.edu/hr/sexharassassault){target="_blank"}
     -   Equity, Diversity, Equal Opportunity, and Affirmative Action
-        -   See Board of Regents Policy: [Equity, Diversity, Equal Opportunity and Affirmative Action](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_equity_diversity_equal_opportunity_and_affirmative_action.pdf) \[pdf\] and Administrative Policy: [Discrimination](https://policy.umn.edu/hr/discrimination)
+        -   See Board of Regents Policy: [Equity, Diversity, Equal Opportunity and Affirmative Action](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_equity_diversity_equal_opportunity_and_affirmative_action.pdf){target="_blank"} \[pdf\] and Administrative Policy: [Discrimination](https://policy.umn.edu/hr/discrimination){target="_blank"}
     -   Academic Freedom and Responsibility
-        -   See Board of Regents Policy: [Academic Freedom and Responsibility](https://regents.umn.edu/sites/regents.umn.edu/files/2024-05/policy_academic_freedom_and_responsibility.pdf) \[pdf\]
+        -   See Board of Regents Policy: [Academic Freedom and Responsibility](https://regents.umn.edu/sites/regents.umn.edu/files/2024-05/policy_academic_freedom_and_responsibility.pdf){target="_blank"} \[pdf\]
 
--   [CVM Social Media Policy](https://drive.google.com/file/d/1NRfIegGulGph_VEP0FiLLMDpafihrjvj/view)
+-   [CVM Social Media Policy](https://drive.google.com/file/d/1NRfIegGulGph_VEP0FiLLMDpafihrjvj/view){target="_blank"}
 
--   [CVM Honor and Behavioral Conduct Code](https://drive.google.com/file/d/1WlP73WuT3Dv-citzR6eS6rVHsq-gULfk/view)
+-   [CVM Honor and Behavioral Conduct Code](https://drive.google.com/file/d/1WlP73WuT3Dv-citzR6eS6rVHsq-gULfk/view){target="_blank"}
