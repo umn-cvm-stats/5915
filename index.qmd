@@ -6,7 +6,7 @@ format:
 
 CMB/VMED 5915\
 University of Minnesota College of Veterinary Medicine\
-Fall 2024\
+Fall 2025\
 Aaron Rendahl, PhD
 
 This course is a broad overview of the principles and methods of statistical analysis used in life sciences research, including biological, veterinary, and translational research, and provides the background needed to understand and apply commonly used statistical methods.
