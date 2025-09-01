@@ -24,6 +24,7 @@ We'll be using R, Rstudio, and Quarto for all our computing and assignments, alo
 #| message: false
 #| eval: false
 install.packages("tidyverse")
+install.packages("here")
 install.packages("devtools")
 devtools::install_github("AaronRendahl/umncvmstats")
 ```
