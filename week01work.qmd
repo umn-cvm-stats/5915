@@ -1,5 +1,5 @@
 ---
-title: "HW 1: September Meeting"
+title: "A1: September Meeting"
 format: html
 ---
 
