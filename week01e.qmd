@@ -313,7 +313,7 @@ new_assignment("yourname_HW01", "Homework 1", "Your Name")
 -   Use the visual editor to format text (or markdown)
 -   Create a new chunk of R code using Code \> Insert Chunk or typing `/` when on a new line
     -   Various chunk "options" to control output
-    -   See `fig.height` and `fig.width` in [package documentation](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto)
+    -   See `fig.height` and `fig.width` in [package documentation](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto){target="_blank"}
 -   Execute R code from a "chunk" using \[Run\] button, or Control-Enter
 -   Render the file into html using the \[Render\] button.
 

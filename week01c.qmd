@@ -11,7 +11,7 @@ format-links:
 engine: knitr
 ---
 
-See the [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html) article in the `umncvmstats` package for information on installing and configuring the software, and on the basics of getting started. The following is a summary.
+See the [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article in the `umncvmstats` package for information on installing and configuring the software, and on the basics of getting started. The following is a summary.
 
 # Getting Started
 

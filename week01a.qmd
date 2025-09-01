@@ -16,7 +16,7 @@ engine: knitr
 
 . . .
 
-From [Introduction to Modern Statistics](https://openintro-ims.netlify.app/) by Çetinkaya-Rundel and Hardin:
+From [Introduction to Modern Statistics](https://openintro-ims.netlify.app/){target="_blank"} by Çetinkaya-Rundel and Hardin:
 
 > Scientists seek to answer questions using rigorous methods and careful observations. These observations ... form the backbone of a statistical investigation and are called data. Statistics is the study of how best to collect, analyze, and draw conclusions from data.
 
