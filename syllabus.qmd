@@ -23,7 +23,7 @@ Zoom link: See email or Google calendar.
 -   Associate Professor of Statistics and Informatics\
     Department of Veterinary and Biomedical Sciences\
     College of Veterinary Medicine
--   rend0020\@umn.edu
+-   [rend0020@umn.edu](mailto:rend0020@umn.edu)
 -   Office hours: T 12:00 -- 2:00; W 1:00 -- 3:00, 300A VetSci or Zoom, as arranged
 
 I am also available by appointment and asynchronously by email.
@@ -85,7 +85,8 @@ Class attendance is strongly recommended, as a major part of this course will be
 
 -   **Illness:** If you have any symptoms (not just COVID!) or are in quarantine, don't come! We learned during the pandemic how helpful this is in reducing the spread of more common illnesses as well as COVID.
 
--   **Religious observances:** See calendar and details on University policy here. <https://diversity.umn.edu/holidays-and-religious-observances>
+-   **Religious observances:** See calendar and details on University policy here.
+    -   [University Holidays and Religious Observances](https://diversity.umn.edu/holidays-and-religious-observances){target="_blank"}
 
 -   **Personal needs:** Life happens; just let me know as soon as possible.
 
@@ -94,14 +95,14 @@ Class attendance is strongly recommended, as a major part of this course will be
 **Website**: Class handouts, slides, and any additional materials will be posted on a class website:
 
 -   [Link to CMB/VMED 5915 2025 website](http://users.stat.umn.edu/~rend0020/5915_2025/){target="_blank"}.
--   All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915-2025){target="_blank"}.
+-   All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915_2025){target="_blank"}.
 
 **Textbooks:** We will use online and freely accessible resources, including, but not limited to these two excellent texts:
 
 -   [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"}, First Edition, by Mine Çetinkaya-Rundel and Johanna Hardin.\
 -   [Modern Data Science with R, 3rd edition](https://mdsr-book.github.io/mdsr3e){target="_blank"}, by Ben Baumer, Daniel Kaplan, and Nick Horton
 
-**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.5.1 and Rstudio version 2025.05.1. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"}{target="_blank"}from the `umncvmstats` package to get started.
+**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.5.1 and Rstudio version 2025.05.1. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article from the `umncvmstats` package to get started.
 
 **Canvas:** Quizzes and assignments will be listed in Canvas, and we will use the Canvas gradebook. Course content will be on the website, not in Canvas, except for class recordings.
 
@@ -193,11 +194,11 @@ You may not discuss the quizzes or the exam with anyone else or ask any question
 
 Please treat Chat-GPT and other generative text models as you would any other live collaborator, as described above. To repeat: All homework assignments should always be in your own words and reflect your own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked. I reserve the right to lower a grade if you are unable to explain your work in person. 
 
-See this [Washington Post article](https://wapo.st/4nefb6W){target="_blank"}by Jonathan Zimmerman for inspiration.
+See this [Washington Post article](https://wapo.st/4nefb6W){target="_blank"} by Jonathan Zimmerman for inspiration.
 
 My experience with students has been very positive; every student I've had in this class in the seven years I've taught it so far has been motivated to learn the material for themselves and not to rely on AI (or other humans) to do the work for them. I fully trust you to treat this class, your graduate work, and your academic career in the same way.
 
-As my friend Chris Gehrz put it on his [Substack](https://chrisgehrz.substack.com/p/how-not-to-approach-ai){target="_blank"}(full link behind paywall): 
+As my friend Chris Gehrz put it on his [Substack](https://chrisgehrz.substack.com/p/how-not-to-approach-ai){target="_blank"} (full link behind paywall): 
 
 > If I’m now starting to sound naive or gullible… So be it. The way I approach AI in the classroom, I’m bound to catch some fraction of cheating, but not all of it. And I’m prepared to accept the gap between the former and the latter as the cost of doing a business that runs on trust.
 >
@@ -215,7 +216,7 @@ There's one additional thing I trust you with, especially as graduate students�
 
 ### Illness (including COVID-19)
 
-You should stay at home if you experience any signs of illness (for any contagious disease) or have a positive [COVID-19 test](https://hr.umn.edu/Employees/Current-Employees/COVID-19-Workplace-Guidance/Exposure-Travel-Return-Work){target="_blank"} result. If this occurs, please consult with your healthcare provider about an appropriate course of action. I will follow these same protocols and will let you know if the delivery of this course has to be temporarily changed as the result of my own circumstances. Absences related to illness, including COVID-19 symptoms, for yourself or your dependents, are [legitimate "excused" absences](https://policy.umn.edu/education/makeupwork){target="_blank"}.
+You should stay at home if you experience any signs of illness (for any contagious disease) or have a positive COVID-19 result. If this occurs, please consult with your healthcare provider about an appropriate course of action. I will follow these same protocols and will let you know if the delivery of this course has to be temporarily changed as the result of my own circumstances. Absences related to illness, including COVID-19 symptoms, for yourself or your dependents, are [legitimate "excused" absences](https://policy.umn.edu/education/makeupwork){target="_blank"}.
 
 The University expects all community members to respect those who choose to wear a mask, as well as those who choose not to wear one. For clarity of presentation, I am not planning to wear a mask in class myself. I fully support your individual choices around masking, and welcome feedback about my choice.
 
@@ -233,9 +234,10 @@ See also the University policy on [Disability Resources](https://regents.umn.edu
 
 As a student you may experience a range of issues that can cause barriers to learning, such as strained relationships, increased anxiety, alcohol/drug problems, feeling down, difficulty concentrating and/or lack of motivation. These mental health concerns or stressful events may lead to diminished academic performance and may reduce your ability to participate in daily activities. University services are available to assist you. You can learn more about the broad range of confidential mental health services available on campus via the [Student Mental Health website](https://safe-campus.umn.edu/personal-wellbeing#mental-health){target="_blank"}.
 
-The College of Veterinary Medicine has an embedded counselor, Amy Brandt. She can meet with you one on one for counseling sessions and or consultation about community services and resources. To get started please use this link: <https://titanium.ahc.umn.edu/scs/CounselingIntakeForms>.
+The College of Veterinary Medicine,in partnership with Student Counseling Services, has an embedded counselor, Amy Brandt. Amy offers support to students through individual counseling sessions and can also help students connect with resources on campus or in the community.  Meetings with Amy are private and confidential. Additionally, sessions are free and your health insurance will not be billed. Please visit the SCS website at [counseling.umn.edu](https://counseling.umn.edu){target="_blank"} to learn more about services and complete intake forms. To reach SCS, email [counseling@umn.edu](mailto:counseling@umn.edu) or call 612-624-3323. Amy can be reached directly via email with any questions at [bran0451@umn.edu](mailto:bran0451@umn.edu).
 
-If you are looking for other support and services please visit <https://counseling.umn.edu> for a list of groups and other resources the university provides.
+
+If you are looking for other support and services please visit [counseling.umn.edu](https://counseling.umn.edu){target="_blank"} for a list of groups and other resources the university provides.
 
 For immediate assistance, call the U of M Crisis Line (612) 301-4673 or text "UMN" to 61222.
 
