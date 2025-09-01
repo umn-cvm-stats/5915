@@ -18,9 +18,6 @@ Aaron Rendahl, PhD in Statistics (2008, University of Minnesota)
 -   CVM Faculty since 2017, role roughly half collaborating with researchers and half teaching.
 -   Future? In many ways, this is the perfect job for me.
 
-## Getting to know your TA
-
-Kirsten Dimmler: past, present future?
 
 ## Getting to know the course
 
@@ -28,23 +25,21 @@ Kirsten Dimmler: past, present future?
 
 Grading may be unique:
 
--   For formative assignments (during semester), you should expect to have to revisit your work for full credit. These include weekly homework assignments and regular quizzes.
+-   For formative assignments (during semester), you should expect to have to revisit your work for full credit. These include regular homework assignments (biweekly) and quizzes (monthly).
+
+-   There will also be monthly one-on-one meetings with me (the instructor). These will be a chance for us to get to know each other better, and for you to demonstrate the ability to talk about statistical ideas in conversation with another scientist.
 
 -   Summative assignments (after the semester) include a final quiz and a final take-home exam of several analyses. There is no opportunity to revisit your work.
 
 ## Getting to know you
 
-In groups of 3-5, share your preferred name, your gender pronouns, and something about:
+Please share your preferred name, your gender pronouns, and something about:
 
 1.  your past; could be a location, a role, or anything else you are comfortable sharing
 
 2.  your present (including department and advisor, if applicable), and
 
 3.  your future; where do you hope to be in X years?
-
-Click here to record the answers for the person on your left. \[Link was only live during class.\]
-
-Additionally, share a question or comment you have about the ideas presented so far.
 
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
