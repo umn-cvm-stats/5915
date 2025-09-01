@@ -1,21 +1,76 @@
 project:
   type: website
+  preview:
+    port: 4200
+    browser: true
+  resources:
+  - "*.qmd"
+  - "week*.R"
+  - "data/*"
+  - "*.pdf"
 
 website:
-  title: "5915_2025"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+  title: "CMB/VMED 5915"
+  sidebar:
+    contents:
+    - index.qmd
+    - syllabus.qmd
+    - section: "Part 1: Exploring and Describing Data"
+      contents:
+      - section: "Week 1: Getting Started"
+        contents: week01*
+      - section: "Week 2: Exploring Categorical Data"
+        contents: week02*
+      - section: "Week 3: Exploring Numerical Data"
+        contents: week03*
+      - section: "Week 4: Exploring Relationships"
+        contents: week04*
+    - section: "Part 2: Foundations of Inference"
+      contents:
+      - section: "Week 5: Using Resampling"
+        contents: week05*
+      - section: "Week 6: Using Normality"
+        contents: week06*
+    - section: "Part 3: Statistical Tools"
+      contents:
+      - section: "Week 7: Proportions"
+        contents: week07*
+      - section: "Week 8: Means"
+        contents: week08*
+      - section: "Week 9: ANOVA"
+        contents: week09*
+      - section: "Week 10: Linear Regression"
+        contents: week10*
+      - section: "Week 11: Multiple Regression"
+        contents: week11*
+      - section: "Week 12: Logistic Regression"
+        contents: week12*
+      - section: "Week 13: Power and Sample Size"
+        contents: week13*
+    - section: "Part 4: Wrapping Up"
+      contents:
+      - section: "Week 14: A recent article"
+        contents: week14*
+      - section: "Week 15: Summing it all up"
+        contents:
+          - auto: "week15*"
+          - auto: "final*"
+    - section: "Assignments"
+      contents:
+        - auto: "*work*"
+        - auto: "final*"
+    - section: "Assignment Notes"
+      contents: "*notes*"
+  site-url: "http://www.stat.umn.edu/~rend0020/5915_2024"
+  repo-url: "https://github.umn.edu/rend0020/5915_2024"
+
+execute:
+  freeze: auto
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
-    css: styles.css
+    theme: cosmo
     toc: true
 
-
+editor: visual
 
