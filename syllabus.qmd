@@ -9,12 +9,12 @@ editor: visual
 Essential Statistics for Life Sciences\
 CMB/VMED 5915\
 University of Minnesota College of Veterinary Medicine\
-Fall 2024
+Fall 2025
 
 T/Th 10:30am -- 11:50am\
 215 [Veterinary Science](https://campusmaps.umn.edu/veterinary-science)
 
-Zoom link: TBA
+Zoom link: See email or Google calendar.
 
 ## Instructor Information
 
@@ -24,14 +24,9 @@ Zoom link: TBA
     Department of Veterinary and Biomedical Sciences\
     College of Veterinary Medicine
 -   rend0020\@umn.edu
--   Office hours: T/Th 1:00 -- 2:30, 300A VetSci
+-   Office hours: T 12:00 -- 2:00; W 1:00 -- 3:00, 300A VetSci or Zoom, as arranged
 
-**TA:** Kirsten Dimmler
-
--   dimml002\@umn.edu
--   Office hours: TBD, Location TBD (and may be virtual)
-
-We both are also available asynchronously and by appointment.
+I am also available by appointment and asynchronously by email.
 
 ## Course Information
 
@@ -80,13 +75,13 @@ Students who complete this course should be able to:
 -   Have mastered a body of knowledge and a mode of inquiry
 -   Can communicate effectively
 
-**Related coursework and assignments:** Weekly written assignments will ask the student to reflect on the material covered and apply that knowledge to perform analyses and evaluate literature in the field. Assignments will be assessed by the instructor or the TA. Additionally, regular quizzes will check for mastery of concepts and ability to communicate what they have learned.
+**Related coursework and assignments:** Weekly written assignments will ask the student to reflect on the material covered and apply that knowledge to perform analyses and evaluate literature in the field. Assignments will be assessed by the instructor. Additionally, regular quizzes will check for mastery of concepts and ability to communicate what they have learned.
 
 ## Attendance and accommodations for missing class
 
 Class attendance is strongly recommended, as a major part of this course will be in class discussion and examples, and we will be depending on you to bring your point of view and examples of how these ideas and techniques are used in your area. However, sometimes life can get in the way of attending class; see below for some examples. As possible, please inform me if you are unable to attend prior to class. I will work with you individually to make sure you have the learning opportunities you need to be successful.
 
--   **Clinical responsibilities, research needs, or conference travel:** While I expect you to schedule your clinical and research responsibilities at other times as is possible, you may have a time-sensitive need to collect data or do lab work, or are traveling for a conference. 
+-   **Clinical responsibilities, research needs, or conference travel:** While I expect you to schedule your clinical and research responsibilities at other times as is possible, you may have a time-sensitive need to collect data or do lab work, or are traveling for a conference.
 
 -   **Illness:** If you have any symptoms (not just COVID!) or are in quarantine, don't come! We learned during the pandemic how helpful this is in reducing the spread of more common illnesses as well as COVID.
 
@@ -98,17 +93,15 @@ Class attendance is strongly recommended, as a major part of this course will be
 
 **Website**: Class handouts, slides, and any additional materials will be posted on a class website:
 
--   [Link to CMB/VMED 5915 2024 website](http://users.stat.umn.edu/~rend0020/5915_2024/).
--   All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915-2024).
+-   [Link to CMB/VMED 5915 2025 website](http://users.stat.umn.edu/~rend0020/5915_2025/).
+-   All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915-2025).
 
 **Textbooks:** We will use online and freely accessible resources, including, but not limited to these two excellent texts:
 
 -   [Introduction to Modern Statistics](https://openintro-ims.netlify.app), First Edition, by Mine Çetinkaya-Rundel and Johanna Hardin.\
 -   [Modern Data Science with R, 3rd edition](https://mdsr-book.github.io/mdsr3e), by Ben Baumer, Daniel Kaplan, and Nick Horton
 
-**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R 4.4.1 and RStudio 2024.04.2. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html) from the `umncvmstats` package to get started.
-
-**Slack:** A Slack group will be available for intra-class communication outside of synchronous classes, including office hours. This allows for more direct and targeted communication than email or Canvas discussion boards by using chat-type conversations, and it can easily link out to impromptu Zoom meetings as needed. You will get an invitation in your email.
+**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.5.1 and Rstudio version 2025.05.1. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html) from the `umncvmstats` package to get started.
 
 **Canvas:** Quizzes and assignments will be listed in Canvas, and we will use the Canvas gradebook. Course content will be on the website, not in Canvas, except for class recordings.
 
@@ -122,18 +115,27 @@ We will have two types of assignments: formative (during the semester) and summa
 
 ### Within-semester assignments
 
--   **Homework:** There will be 12 weekly homework assignments. This will include reflection and questions on the topics presented the previous week, data analyses and computing work, interpretation of output from statistical software or from published articles, and sometimes reading and reflecting on selections from specified articles and texts to prepare for the next week.
-    -   Any homework assignment not done to the student's satisfaction may be reworked. To do so, you must complete the work within one week of getting the original feedback, or arrange for more time with the TA.
-    -   If after the resubmission you feel you now understand the material even further, you may further improve your grade by contacting me (Aaron) for personalized guidelines based on your previous understanding. I will usually request either an in-person conversation about the material and/or give you a new version of the assignment for you to demonstrate your understanding. The deadline for contacting me is Nov 26 for assignments 1-10 and Dec 12 for assignments 11-12.
+-   **Homework:** There will be 6 bi-weekly homework assignments. This will include reflection and questions on the topics presented the previous week, data analyses and computing work, interpretation of output from statistical software or from published articles, and sometimes reading and reflecting on selections from specified articles and texts to prepare for the next week.
+    -   Any homework assignment not done to the student's satisfaction may be reworked. To do so, you must complete the work within one week of getting the original feedback, or arrange for more time with the instructor.
+    -   If after the resubmission you feel you now understand the material even further, you may further improve your grade by contacting me (Aaron) for personalized guidelines based on your previous understanding. I will usually request either an in-person conversation about the material and/or give you a new version of the assignment for you to demonstrate your understanding. The deadline for completing all followup work is Dec 2 for HW 1-5 and Dec 16 for HW 6.
+    -   You should be prepared to explain any of your work to the instructor in a one-on-one meeting. Grades will depend not only on your initial work but also on your ability to explain that work. I will give you an initial grade based on your written work, but may raise or lower it based on followup conversation in our next one-on-one meeting.
     -   Homework assignments will be graded with a numerical grade, as follows.
         -   5: outstanding understanding and quality of work, we may have some comments, so look them over, but nothing we'd like you to respond to.
         -   4.5: good understanding and quality of work, with only a minor comment or fix that we want you to see and/or respond to. A short reply may be sufficient.
         -   4: sufficient understanding and quality of work, but notable comments or fixes that we want to you to see and respond to.
         -   3: passable understanding and quality of work, but there are serious concerns that you should follow up on. But even if you don't follow up, we'll reluctantly let you pass the course.
-        -   No score yet (technically, a 0): There's at least one thing that is wrong or shows a misunderstanding that we feel it is essential that you revisit.
--   **Quizzes:** There will be five quizzes during the semester. These will be in Canvas on your own time, and will consist of conceptual and interpretation questions only, except for basic arithmetic. My intent is that you will need no outside resources to successfully complete these quizzes. There will be a time-limit for these; please contact me if this is a concern.
-    -   Quiz grades may be improved by taking an oral quiz on a similar question; preferably, set an appointment with me within one week of receiving your grade. However, if your understanding improves later than that, the deadline for contacting me is Nov 26 for quizzes 1-5 and Dec 12 for quiz 6.
+        -   No score yet (technically, a 0): There's at least one thing that is wrong or shows a misunderstanding that I feel it is essential that you revisit.
+-   **Quizzes:** There will be three quizzes during the semester. These will be in Canvas on your own time, and will consist of conceptual and interpretation questions only, except for basic arithmetic. My intent is that you will need no outside resources to successfully complete these quizzes. There will be a time-limit for these; please contact me if this is a concern.
+    -   Quiz grades may be improved by taking an oral quiz on a similar question; preferably, set an appointment with me within one week of receiving your grade. However, if your understanding improves later than that, the deadline for contacting me is Dec 9.
     -   Quizzes will be graded using a 0-100 scale.
+    -   You should be prepared to explain any of your answers to the instructor in a one-on-one meeting. Grades will depend not only on your initial work but also on your ability to explain that work. I will give you an initial grade based on your written work, but may raise or lower it based on followup conversation in our next one-on-one meeting.
+-   **Meetings:** There will be four one-on-one meetings with the instructor to assess your ability to verbally communicate about statistics with a fellow scientist.
+    -   Meetings will be graded on the following; the score will be determined in conversation at the end of the meeting and you may choose to revisit the areas of concern in a future meeting to improve your score.
+        -   5: excellent understanding and ability to communicate. Only minor concerns.
+        -   4: sufficient understanding and ability to communicate, but at least one concern that I'd prefer you to revisit.
+        -   3: passable understanding and ability to communicate, but there are serious concerns that you should follow up on. But even if you don't follow up, we'll reluctantly let you pass the course.
+        -   No score yet (technically, a 0): There's at least one thing that is wrong or shows a misunderstanding that I feel it is essential that you revisit.
+  -   Meetings may also be used to follow up on any concerns I have about your understanding from your written assignments and quizzes.
 
 ### Post-semester assignments
 
@@ -141,7 +143,7 @@ These are summative assignments and there will be no opportunity to resubmit you
 
 -   **Final Quiz.** A final quiz, similar to the within-semester quizzes, but cumulative. This will be graded on a 0-100 scale.
 
--   **Final Exam.** The final exam will consist of four data analyses which will draw on all your knowledge from the semester. This will be take-home and open-book, including static internet sources. Each sub-element of the final exam will be graded on a 0-5 scale, as follows, and averaged for a final score.
+-   **Final Exam.** The final exam will consist of five data analyses which will draw on all your knowledge from the semester. This will be take-home and open-book, including static internet sources. Each sub-element of the final exam will be graded on a 0-5 scale, as follows, and averaged for a final score.
 
     -   **5:** outstanding understanding and quality of work
     -   **4:** sufficient understanding and quality of work, but there are a few minor concerns
@@ -149,24 +151,25 @@ These are summative assignments and there will be no opportunity to resubmit you
     -   **2**: insufficient understanding or quality of work, but still shows some level of correct understanding
     -   **0:** incorrect understanding or unacceptable quality of work
 
--   **Due date:** 3:30pm on Wednesday December 18, as set by [UMN Final Exam Schedule](https://onestop.umn.edu/calendar/final-exam-times).
+-   **Due date:** 10am on Thursday December 18, as set by [UMN Final Exam Schedule](https://onestop.umn.edu/calendar/final-exam-times).
 
 ### Homework Expectations
 
 -   **Ungraded portions:** Some portions of the homework may not be turned in or graded. These portions are intended to help you learn the material and prepare you for the portions that are turned in.
 
--   **Collaborate, but submit your own work:** Students are expected to both study independently and to use the resources and personnel available to them to maximize their learning, including not only the instructor but also other faculty and fellow students. Some assignments may even specifically include interaction with other resources or individuals. All homework assignments, however, should always be in the student's own words and reflect their own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor or TA if asked.
+-   **Collaborate, but submit your own work:** Students are expected to both study independently and to use the resources and personnel available to them to maximize their learning, including not only the instructor but also other faculty and fellow students. Some assignments may even specifically include interaction with other resources or individuals. All homework assignments, however, should always be in the student's own words and reflect their own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked.
 
--   **Due date and late assignments:** Homework will usually be assigned on Thursday and due by class time on the next Thursday. We will allow some flexibility around the due date, however, I strongly encourage you to try to finish by class on Thursday as the homework will help you be ready for class. If you need extra time, please contact the TA by the due date. Failure to arrange for extra time will result in a maximum score of 4 for that assignment.
+-   **Due date and late assignments:** Homework will usually be assigned on Thursday and due by class time on the next Thursday. I will allow some flexibility around the due date, however, I strongly encourage you to try to finish by class on Thursday as the homework will help you be ready for class. If you need extra time, please contact the instructor by the due date. Failure to arrange for extra time will result in a maximum score of 4 for that assignment.
 
 ### Final Grade Computations
 
-To pass the course, Homeworks 1-10 must each score at least a 3 and Quizzes 1-4 must each score at least a 60%.
+To pass the course, all homeworks and meetings must each score at least a 3 and all quizzes must each score at least a 60%.
 
 Assuming that requirement is met, the final grade will be computed using a weighted average as follows:
 
--   Homework: 40%
--   Quizzes: 25%
+-   Homework: 30% (5% each)
+-   Quizzes: 15% (5% each)
+-   Meetings: 20% (5% each)
 -   Final Quiz: 10%
 -   Final Analyses: 25%
 
@@ -182,13 +185,31 @@ Students should be aware that because you can rework the assessments during the 
 
 ### Quiz and Exam Expectations
 
+Quizzes will be available by Monday and are due Thursday before class. They will be written with the expectation that 60 minutes will be sufficient to complete the quiz. However, no time limit will be formally enforced.
+
 You may not discuss the quizzes or the exam with anyone else or ask any questions on any internet forums in any active way, including AI resources such as ChatGPT. Static resources are allowed, though for the quizzes, I hope will be unnecessary. Any questions should be asked directly to the instructor. Exam grades are final.
 
 ### AI (Chat-GPT) Expectations
 
-Please treat Chat-GPT and other generative text models as you would any other live collaborator, as described above. To repeat: All homework assignments should always be in your own words and reflect your own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor or TA if asked. I reserve the right to lower a grade if you are unable to explain your work in person.
+Please treat Chat-GPT and other generative text models as you would any other live collaborator, as described above. To repeat: All homework assignments should always be in your own words and reflect your own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked. I reserve the right to lower a grade if you are unable to explain your work in person. 
 
-See this [Washington Post article](https://wapo.st/3YZtpgY) by Jonathan Zimmerman for inspiration.
+See this [Washington Post article](https://wapo.st/4nefb6W) by Jonathan Zimmerman for inspiration.
+
+My experience with students has been very positive; every student I've had in this class in the seven years I've taught it so far has been motivated to learn the material for themselves and not to rely on AI (or other humans) to do the work for them. I fully trust you to treat this class, your graduate work, and your academic career in the same way.
+
+As my friend Chris Gehrz put it on his [Substack](https://chrisgehrz.substack.com/p/how-not-to-approach-ai) (full link behind paywall): 
+
+> If I’m now starting to sound naive or gullible… So be it. The way I approach AI in the classroom, I’m bound to catch some fraction of cheating, but not all of it. And I’m prepared to accept the gap between the former and the latter as the cost of doing a business that runs on trust.
+>
+> Students have to trust that there’s a good reason that the college curriculum requires them to take a course, and a good reason that the teacher has structured the course as she has. Students have to trust that teachers will give as good an effort as they expect from students. Students have to trust that teachers will use their power — to speak with the authority of experts, to select texts and assignments, to give a grade that can have further repercussions — prudently and justly. Students have to trust that the classroom is a safe place to express opinions and make mistakes. Students have to trust that teachers will only challenge them to the extent that teachers can support them, given the purpose, size, and mode of the class.
+>
+> Teachers, in turn, have to trust that students are doing the work that conduces to learning: not just reading, writing, and studying what’s assigned, but keeping an open mind as they do so, being willing to make mistakes and to try again, and so on. But no college professor knows perfectly whether that’s happening. At least not if what I wrote in a recent chapter of my college guide for Christian families is correct: most college learning takes place outside of professors’ supervision.
+>
+> We use low-stakes interventions — from a question or quiz in class to an larger assignment or exam that still only counts for a relatively small share of the overall grade — to encourage students to work outside of class, to gauge the still-changing results of that process, and to recalibrate how in-class teaching enables out-of-class learning. We enforce an academic honesty policy if students show us that they are substituting the work of someone or something else for their own.
+>
+> But as a default, professors should continue to trust that college students are doing the learning work that we expect them to do, in the age of AI as in every age of technological advance before it.
+
+There's one additional thing I trust you with, especially as graduate students—I trust that if you find that how I have structured the course is not working for you, you will let me know right away so we can make the appropriate adjustments. I look forward to working with you on creating a course that gives you the opportunity to learn this important material in a way that works for you.
 
 ## Illness, Disability, and Mental Health
 
@@ -227,7 +248,6 @@ The following UMN policies apply to this course:
 -   [Teaching and Learning: Student Responsibilities](https://policy.umn.edu/education/studentresp)
 
 -   [Additional Syllabus Policy Statements](https://policy.umn.edu/education/syllabusrequirements-appa)
-
     -   Education & Student Life Policies
         -   See the online [Policy Library](https://policy.umn.edu/education?source=front)
     -   Student Conduct Code
