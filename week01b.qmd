@@ -1,0 +1,54 @@
+---
+title: "Getting to Know You"
+format:
+  html: default
+  revealjs:
+    output-file: week01b_slides.html
+engine: knitr
+---
+
+# Getting to know each other
+
+## Getting to know me (past/present/future)
+
+Aaron Rendahl, PhD in Statistics (2008, University of Minnesota)
+
+-   Manager of Statistical Consulting Center, in UMN School of Statistics 2008--2017
+    -   Collaborated with many CVM and St. Paul researchers in that role
+-   CVM Faculty since 2017, role roughly half collaborating with researchers and half teaching.
+-   Future? In many ways, this is the perfect job for me.
+
+## Getting to know your TA
+
+Kirsten Dimmler: past, present future?
+
+## Getting to know the course
+
+[Course Information and Policies](syllabus.html){target="_blank"}
+
+Grading may be unique:
+
+-   For formative assignments (during semester), you should expect to have to revisit your work for full credit. These include weekly homework assignments and regular quizzes.
+
+-   Summative assignments (after the semester) include a final quiz and a final take-home exam of several analyses. There is no opportunity to revisit your work.
+
+## Getting to know you
+
+In groups of 3-5, share your preferred name, your gender pronouns, and something about:
+
+1.  your past; could be a location, a role, or anything else you are comfortable sharing
+
+2.  your present (including department and advisor, if applicable), and
+
+3.  your future; where do you hope to be in X years?
+
+Click here to record the answers for the person on your left. \[Link was only live during class.\]
+
+Additionally, share a question or comment you have about the ideas presented so far.
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+-   [Back to site](week01b.qmd)
+-   [Next Slides](week01c_slides.html)
+:::

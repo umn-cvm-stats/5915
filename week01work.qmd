@@ -1,0 +1,94 @@
+---
+title: "Homework 1"
+format: html
+---
+
+## Preparation
+
+Explore the platforms and resources we'll be using. This part is not to be turned in.
+
+1.  Check out the [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"} textbook. Look at the Table of Contents and flip through the text. We'll use elements throughout this text. See Chapter 2 in particular; it supplements the main ideas of our discussions from this first week.
+
+2.  Check out the [Modern Data Science with R](https://mdsr-book.github.io/mdsr3e/){target="_blank"} textbook. Look at the Table of Contents and flip through the text. See section 9.1 and We'll be using elements of this text through Chapter 9.
+
+3.  Check out the [class schedule](../index.qmd) and [policies](../syllabus.qmd). On the schedule page, find the additional resources listed for this week and explore them.
+
+4.  Finally, join our Slack room and send Kirsten a message.
+
+5.  Work through the [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html) article in the `umncvmstats` package to install and configure the software we'll need, and to understand the basics of working with it.
+
+# Homework 1
+
+Due by start of class on Thu Sep 12. If you're having computing trouble, please be in touch with me or Kirsten for one-on-one assistance.
+
+Please write this assignment in Rstudio using Quarto, render to HTML, and upload the resulting html file in Canvas. We may check that we can render your qmd file ourselves, so be sure to use best practices for markdown, especially about reading in external files. No need to upload the data file, though if we have questions we may ask you to share it with us. Start with the class HW template by using this code.
+
+```{r}
+#| eval: false
+new_assignment("yourname_HW01", "Homework 1", "Your Name")
+```
+
+## Part 1
+
+Write a few sentences responding to each of the following questions.
+
+1.  **About IMS**: From the IMS textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far? 
+2.  **About MDS:** From the [Modern Data Science with R](https://mdsr-book.github.io/mdsr3e/){target="_blank"} textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far?
+3.  **Computing background**: To help us better understand the background of the class, tell us if you have used any statistical software before, and if so, which ones? If you've used others, how do they compare with R? How do you feel about learning some R (eg, excited, nervous, bored, ...)?
+
+## Part 2
+
+Consider a study from your field that is of interest to you. This could be from your research, from your research group, from a paper of interest, or from some other source, and it could be either in-progress or completed (or hypothetical). It's even better if there's a data set accompanying it (see Part 3) but that's not necessary.
+
+Answer the following questions about the study:
+
+1.  What research question is this study intended to answer?
+2.  Identify the population of interest and the sample for your study. Comment on how well the results of the study can be generalized to the population.
+3.  Was the study observational or experimental? Explain what that means about the evidence the study will provide about a causal relationship.
+4.  Was there random sampling, random assignment, or both?
+5.  Is the study more exploratory or more confirmatory? Explain what that means about the strength of the evidence the study will provide.
+
+Now imagine what a data set from this study would look like (or maybe you have real data).
+
+1.  What are the observations (the cases)? Are the observations independent?
+2.  What are the variables, and what types are they? Identify the main explanatory and response variables, if applicable.
+
+## Part 3
+
+Find a small-ish data set of interest to you. This could be from your research, from your research group, from a paper of interest (many have data in the supplemental materials). If you can't find one, see the links below.
+
+It should have at least one categorical variable and two numerical variables, and at least 20 rows. If your data set is really large, feel free to subset it for this purpose.
+
+Be sure your data set is tidy, rectangular, and has computer-friendly column names. Then put it in a `data` subfolder and do the following:
+
+-   Read it into R, using `here` to tell R that it is in the `data` subfolder.
+-   Use `skim` and `descriptive_statistics` to summarize it.
+-   Make a count of a categorical variable.
+-   Make a bar plot of that same variable.
+-   Make a scatterplot of two of the numerical variables.
+
+## Before you turn it in:
+
+Open the rendered html file in your browser, and check that the formatting all looks right. Be sure to use headers and itemized lists when appropriate.
+
+If anything didn't turn out right, fix it, rerender, and check again.
+
+## Potential data sets:
+
+Recent PLOS ONE articles tend to have publicly accessible data; see [https://journals.plos.org/plosone/](https://journals.plos.org/plosone/){target="_blank"}.
+
+There are also a number of online data sources, see for example [https://dasl.datadescription.com/](https://dasl.datadescription.com/){target="_blank"}.
+
+Here are some specific articles with accessible data files:
+
+-   [Can only poorer European countries afford large carnivores?](https://doi.org/10.1371/journal.pone.0194711){target="_blank"}
+
+-   [Losing seasonal patterns in a hibernating omnivore? Diet quality proxies and faecal cortisol metabolites in brown bears in areas with and without artificial feeding](https://doi.org/10.1371/journal.pone.0242341){target="_blank"}
+
+-   [Accelerometry-assessed sleep duration and timing in late childhood and adolescence in Scottish schoolchildren: A feasibility study](https://doi.org/10.1371/journal.pone.0242080){target="_blank"}
+
+-   [Relationship between impact characteristics and launch direction in softball hitting: A study involving elite players](https://doi.org/10.1371/journal.pone.0260520){target="_blank"}
+
+-   [Detection of canine obstructive nasal disease using infrared thermography: A pilot study](https://doi.org/10.1371/journal.pone.0291440){target="_blank"}
+
+-   [Hypnotic suggestion versus sensory modulation of bodily awareness](https://doi.org/10.1371/journal.pone.0291493){target="_blank"}

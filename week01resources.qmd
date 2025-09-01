@@ -1,0 +1,19 @@
+---
+title: "Week 1 Resources"
+---
+
+-   [IMS Chapter 2](https://openintro-ims.netlify.app/data-design) (on study design)
+
+-   [MDSR Chapter 6](https://mdsr-book.github.io/mdsr3e/06-dataII.html) (on tidy data, naming convention, reading in data)
+
+-   [Basic Basics from R-Ladies Sydney](https://rladiessydney.org/courses/ryouwithme/01-basicbasics-0/), on setting up Rstudio, a project, and reading in data
+
+-   [Rstudio Cheatsheet](https://rstudio.github.io/cheatsheets/html/rstudio-ide.html)
+
+-   [Quarto Tutorial](https://quarto.org/docs/get-started/hello/rstudio)
+
+-   [Karl Broman on Data Organization](https://kbroman.org/dataorg/)
+
+-   Another version of my talk on [The Statistical Toolbox](http://users.stat.umn.edu/~rend0020/TheStatisticalToolbox/)
+
+-   More talks on [Rigor and Reproducibility](http://users.stat.umn.edu/~rend0020/AaronRR/)
