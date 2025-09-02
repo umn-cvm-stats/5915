@@ -4,6 +4,7 @@ format:
   html: default
   revealjs:
     output-file: week01a_slides.html
+    scrollable: true
   docx: default
 format-links:
   - text: Quarto
@@ -14,7 +15,9 @@ engine: knitr
 
 ## What is statistics? What is it useful for?
 
+::: {.content-hidden unless-format="revealjs"}
 . . .
+:::
 
 From [Introduction to Modern Statistics](https://openintro-ims.netlify.app/){target="_blank"} by Çetinkaya-Rundel and Hardin:
 
@@ -26,11 +29,17 @@ That's what I do, hopefully can help you do too.
 
 ## What’s a scientific question?
 
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
 A question about a measurable, repeatable, phenomena that can be characterized by observation or experimentation.
 
-### **What are your scientific questions?**
-
+::: {.content-hidden unless-format="revealjs"}
 . . .
+:::
+
+### **What are your scientific questions?**
 
 ## Kinds of scientific questions
 
@@ -51,7 +60,9 @@ They might be either
 
 What are some "parameters" we might want to estimate to characterize the phenomena of interest?
 
-...
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
 
 -   means
 

@@ -1,5 +1,5 @@
 ---
-title: "A1: September Meeting"
+title: "TODO 1: September Meeting"
 format: html
 ---
 
@@ -7,7 +7,7 @@ Sign up via Google Calendar for a 30 minute meeting on September 9, 10, or 11. I
 
 ## Preparation
 
-Explore the platforms and resources we'll be using. 
+Explore the platforms and resources we'll be using.
 
 1.  Check out the [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"} (IMS) textbook. Look at the Table of Contents and flip through the text. We'll use elements throughout this text. See Chapter 2 in particular; it supplements the main ideas of our discussions from this first week.
 

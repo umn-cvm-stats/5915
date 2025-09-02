@@ -46,7 +46,7 @@ For “R Markdown” (on the left side),
 
 ## File Management
 
--   Make a folder for this class using your operating system file manager. Use only letters, numbers, and underscores for the name of this folder. For example, `VMED5915_Fall2024.`
+-   Make a folder for this class using your operating system file manager. Use only letters, numbers, and underscores for the name of this folder. For example, `VMED5915_Fall2025` .
 -   Make a subfolder called "data" within it.
 -   Download these files and put them in the data subfolder.
     -   <http://www.stat.umn.edu/~rend0020/5915_data/books1.csv>
