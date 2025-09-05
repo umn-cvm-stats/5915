@@ -57,7 +57,7 @@ website:
           - auto: "final*"
     - section: "Assignments"
       contents:
-        - auto: "*work*"
+        - auto: "*todo*"
         - auto: "final*"
     - section: "Assignment Notes"
       contents: "*notes*"
