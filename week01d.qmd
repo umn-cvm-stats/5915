@@ -26,6 +26,8 @@ engine: knitr
 
 ## Finding the right tool for the right job
 
+[Link to Prezi Slides](https://prezi.com/view/iUf4QCy5TTqy6TYUadoq)
+
 We need the analysis to be appropriate in three ways. It needs to match the question, the design, and the data. We'll explore three questions that will help us choose an appropriate analysis.
 
 ## Three big questions:
