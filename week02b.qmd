@@ -100,8 +100,6 @@ It's not 86% — why not?
 -   Positive Predictive Value (PPV):\
     P( actually positive \| tested positive )
 
-<!-- -->
-
 -   Negative Predictive Value (NPV):\
     P (actually negative \| tested negative )
 
@@ -333,7 +331,9 @@ Compute the...
 
 What if there's another variable that's actually causing the higher graduation rate?
 
+::: {.content-hidden unless-format="revealjs"}
 . . .
+:::
 
 -   maybe people who study are more likely to graduate...
 
