@@ -3,7 +3,7 @@ title: "Logarithm Review"
 format: html
 ---
 
-*not to be turned in, see [answers here](HW03lognotes)*
+*not to be turned in, see [answers here](week03_logtodo_notes)*
 
 Basic intuition for logs (using base 2)
 

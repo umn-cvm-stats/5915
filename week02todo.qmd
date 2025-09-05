@@ -17,7 +17,7 @@ Please write this assignment in Rstudio using Quarto, render to HTML, and upload
 
 # Practice and further exploration
 
-*These are not to be turned in. [Answers are available here.](HW02notes.qmd)*
+*These are not to be turned in. [Answers are available here.](week02todo_notes.qmd)*
 
 -   In class I talked about five ways to represent differences in proportions; we didn't have time to do computations about a situation with smaller proportions.
 
@@ -69,7 +69,7 @@ amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |>
 
 # Quiz prep
 
-*This is not to be turned in. [Answers available here.](HW02notes.html#quiz-prep)
+\*This is not to be turned in. [Answers available here.](HW02notes.html#quiz-prep)
 
 These are the kinds of questions from this week (and last week) that will be on the first quiz.
 
@@ -91,6 +91,44 @@ These are the kinds of questions from this week (and last week) that will be on 
 5)  "Just living with a smoker increases your chance of developing lung cancer or heart disease from secondhand smoke by as much as 30 percent." Do you think this is an absolute or relative difference? Why or why not?
 
 # Homework 2
+
+Find a small-ish data set of interest to you. This could be from your research, from your research group, from a paper of interest (many have data in the supplemental materials). If you can't find one, see the links below.
+
+It should have at least one categorical variable and two numerical variables, and at least 20 rows. If your data set is really large, feel free to subset it for this purpose.
+
+Be sure your data set is tidy, rectangular, and has computer-friendly column names. Then put it in a `data` subfolder and do the following:
+
+-   Read it into R, using `here` to tell R that it is in the `data` subfolder.
+-   Use `skim` and `descriptive_statistics` to summarize it.
+-   Make a count of a categorical variable.
+-   Make a bar plot of that same variable.
+-   Make a scatterplot of two of the numerical variables.
+
+## Before you turn it in:
+
+Open the rendered html file in your browser, and check that the formatting all looks right. Be sure to use headers and itemized lists when appropriate.
+
+If anything didn't turn out right, fix it, rerender, and check again.
+
+## Potential data sets:
+
+Recent PLOS ONE articles tend to have publicly accessible data; see [https://journals.plos.org/plosone/](https://journals.plos.org/plosone/){target="_blank"}.
+
+There are also a number of online data sources, see for example [https://dasl.datadescription.com/](https://dasl.datadescription.com/){target="_blank"}.
+
+Here are some specific articles with accessible data files:
+
+-   [Can only poorer European countries afford large carnivores?](https://doi.org/10.1371/journal.pone.0194711){target="_blank"}
+
+-   [Losing seasonal patterns in a hibernating omnivore? Diet quality proxies and faecal cortisol metabolites in brown bears in areas with and without artificial feeding](https://doi.org/10.1371/journal.pone.0242341){target="_blank"}
+
+-   [Accelerometry-assessed sleep duration and timing in late childhood and adolescence in Scottish schoolchildren: A feasibility study](https://doi.org/10.1371/journal.pone.0242080){target="_blank"}
+
+-   [Relationship between impact characteristics and launch direction in softball hitting: A study involving elite players](https://doi.org/10.1371/journal.pone.0260520){target="_blank"}
+
+-   [Detection of canine obstructive nasal disease using infrared thermography: A pilot study](https://doi.org/10.1371/journal.pone.0291440){target="_blank"}
+
+-   [Hypnotic suggestion versus sensory modulation of bodily awareness](https://doi.org/10.1371/journal.pone.0291493){target="_blank"}
 
 In a study about deer disease and sex, researchers wanted to study if the sex of a deer was associated with being infected with a certain disease. They trapped a bunch of deer and for each, recorded their sex, their age group (Fawn, Yearling, Adult), and whether or not they were infected.
 
