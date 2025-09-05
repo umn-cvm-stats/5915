@@ -1,0 +1,40 @@
+---
+title: "Logarithm Review"
+format: html
+---
+
+*not to be turned in, see [answers here](HW03lognotes)*
+
+Basic intuition for logs (using base 2)
+
+1.  Remember that the log base 2 (log2 for short, and in R) of a number tells you how many times you have to double (starting with 1) to get to that number. So mentally, what's the log2 of 2? Of 4? Of 64? Check your answers using R. 
+
+2.  What about numbers that aren't even powers? Can you estimate what you think the log2 of 3 would be? What about the log2 of 48? Use R to see how close you got.
+
+3.  What about the log2 of 1? Remember how the log2 is defined. Check your answer using R. 
+
+4.  Now let's think about numbers that are less than 1. Now instead of doubling, we'll think about "halving," and use negative numbers to represent this. So the log2 of 0.5 is -1, because we halve 1 once to get to 0.5. Mentally, what about 0.25? What about 0.0625 (=1/16)? Check your answers in R. 
+
+5.  Ok, let's keep going. What about the log2 of 0? What about the log2 of negative numbers? These could be considered "trick questions"; try these in R and see if the answers make sense.
+
+6.  The inverse of the log is the power function. That is, if we start with 8 and take log2, we get 3. \[log2(8)=3\] How do I start with 3 and get back to 8? Well, that's 2\^3 = 8. \[R uses the caret "\^" to represent a power, I'll do the same here.\] Check this by taking your answers for questions 1-4 above and using R to compute 2\^\[answer\]. Confirm that you get the original number back.
+
+Considering other bases:
+
+7.  We don't have to use base 2; we could use any base. Then the log base B of a number is how many times we have to multiply by B (starting with 1) to get to that number. A common one is base 10 (log10 for short, and also in R). What's the log10 of 10? Of 100? Of a million? Try estimating the log10 of 320 and of 3200. Confirm that the inverse function works by using R to compute 10\^\[answer\] for each.
+
+8.  Let's explore other bases briefly. What's the log base 3 of 81? How about the log base 5 of 125? Check your answer using R; to compute the log base B of X use log(X, base=B). Use R to check the inverse as well, by computing B\^\[answer\] for each.
+
+9.  There are theoretical and computational reasons to use a base of 2.7182...; this number has special mathematical properties and is given the name "e". Logs with this base are called the "natural log." By default R uses this base when you use the log function. Check this by computing log(2.718). Try log(7.39) and log(20.1). Why do these come out close to round numbers?
+
+10. Instead of using 2.7182\^X for an inverse of the natural log (which would be dependent on how much you round, R has a built in function called "exp". Try exp(2) and exp(3). Does this support your answer to 9? 
+
+11. What do you think will happen if you compute log(exp(X)) and also exp(log(X)) for X of your choice? Try it. What about log2(2\^X) and 2\^log2(X), and also log10(10\^X) and 10\^(log10(X))?
+
+We'll use the log most often to look at relationships between numbers.
+
+12. Mentally, how many times do you have to double 4 to get to 32? Check your answer by computing log2 of 32 and 4 and taking the difference. How about 0.5 and 8? How about 12 and 48?
+
+13. We can run our inverse function on these differences to get the ratio of our original numbers. Try running 2\^\[answer\] on your answers to 11, and compare it with the ratio of the two numbers.
+
+14. Let's see what happens if we instead use the natural log (log function in R) to compute these ratios. For example, for 4 to 32, compute log(4) and log(32), compute the difference, and then run exp on that difference. You should get the same result as above!

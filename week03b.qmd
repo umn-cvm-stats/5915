@@ -1,0 +1,390 @@
+---
+title: "Plots and Log-transformations"
+format:
+  html: default
+  revealjs:
+    output-file: week03b_slides.html
+    scrollable: true
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week03b.qmd
+    icon: file-text
+engine: knitr
+---
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+# Data sets
+
+-   Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
+-   Data set 2: <a href="http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv" download>Albumin Level and Renal Disease</a>
+
+# Plotting Mean/SD
+
+## Fish Oil data
+
+Data from a [PLOS ONE paper](https://doi.org/10.1371/journal.pone.0310220): Pregnant goats were given either fish oil or standard diet, in first/second half of pregancy (so four groups). The average daily gain of the kid (over the first six months) is the response variable of interest.
+
+```{r}
+#| message: false
+goats <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
+  mutate(ADG = (bw6 - bw0) / 180) |>
+  mutate(trt=factor(trt))
+skim(goats)
+```
+
+```{r}
+ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
+  geom_boxplot(outlier.shape=NA) +
+  geom_beeswarm()
+```
+
+## Computing Mean/SD
+
+```{r}
+goats_summary <- goats |> 
+  summarize(meanADG=mean(ADG),
+            sdADG=sd(ADG),
+            .by=trt)
+goats_summary |> as_gt() |> fmt_number(decimals=3)
+```
+
+## Plotting means with bars
+
+```{r}
+#| fig.width: 5
+#| fig.height: 6
+ggplot(data = goats_summary,
+       mapping = aes(x = trt)) +
+  geom_col(mapping = aes(y = meanADG)) +
+  geom_errorbar(mapping = aes(ymin = meanADG - sdADG, 
+                              ymax = meanADG + sdADG), 
+                width=0.3) +
+  labs(x = "Diet Supplement Group", 
+       y = "Average Daily Gain (Mean ± SD)")
+```
+
+-   Bars should represent "how much stuff", 
+    -   so always need to start at zero
+    -   but then may be hard to see differences between groups
+    
+-   Error bars should always go above and below
+    -   (don't make "dynamite" plots...)
+-   ALWAYS label what error bars are
+    -   SD (*standard deviation*)? 
+    -   SE (*standard error*)?
+    -   CI (*confidence interval*)?
+    -   ME (*margin of error*)?
+    
+-   CAUTION: can visually misrepresent your data!
+    -   Visual difference above and below bar
+    -   Visually, the error bars can look like the range of the data.
+    
+```{r}
+#| fig.width: 5
+#| fig.height: 6
+ggplot(data = goats_summary,
+       mapping = aes(x = trt)) +
+  geom_col(mapping = aes(y = meanADG)) +
+  geom_errorbar(mapping = aes(ymin = meanADG - sdADG, 
+                              ymax = meanADG + sdADG), 
+                width=0.3) +
+  geom_beeswarm(data=goats, mapping=aes(y=ADG)) +
+  labs(x = "Diet Supplement Group", 
+       y = "Average Daily Gain (Mean ± SD)")
+```
+
+
+## Plotting means with dots and error bars
+
+-   Can be preferred to use dots instead of bars
+    -   When differences are small relative to size of bars
+    -   When can't include zero on the plot
+-   Less visual issues
+-   Still need to label well!
+-   Can add points to this plot too (not shown)
+
+```{r}
+#| fig.width: 5
+#| fig.height: 6
+ggplot(data = goats_summary,
+       mapping = aes(x = trt)) +
+  geom_point(aes(y = meanADG)) +
+  geom_errorbar(aes(ymin = meanADG - sdADG, 
+                    ymax = meanADG + sdADG), 
+                width = 0.3) +
+  labs(x = "Diet Supplement Group", 
+       y = "Average Daily Gain (Mean ± SD)")
+```
+
+
+# Log Transformations
+
+## Albumin data
+
+The urinary albumin/creatinine ratio provides evidence of renal disease. Are there difference by gender? Data published in [Ann Clin Biochem](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9036143/); data from NHANES 2017-2018 (with gender recorded as binary Male/Female...)
+
+```{r}
+#| message: false
+alb <- read_csv(here("data", "ALB_CR.csv"), skip=4, na=".") |>
+  mutate(Gender=factor(Gender) |> fct_recode(Male='1', Female='2')) |>
+  filter(!is.na(AC_Ratio))
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| fig.width: 7
+#| fig.height: 4
+ggplot(data=alb, mapping=aes(x=Albumin)) + 
+  geom_histogram(bins=30) + 
+  scale_x_log10()
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| fig.width: 7
+#| fig.height: 3
+ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
+  geom_boxplot() +
+  scale_y_log10() +
+  coord_flip()
+```
+
+## Why the log transformation?
+
+-   the log transform is often preferred
+    -   more normal/symmetric
+    -   can better match science
+    -   can talk about results in terms of percent change
+-   but doesn't work if zeros (need to add a small number first)
+
+logos "proportion, ratio, word" + arithmos "number"
+
+## Why logarithm?
+
+-   A logarithm converts a "multiplicative" difference (Δ) to an "additive" difference.
+
+-   a 10x difference is the same on the log scale
+
+    -   1 to 10: Δ 9 originally, Δ 1 unit on log-10 scale
+    -   10 to 100: Δ 99 originally, Δ 1 unit on log-10 scale
+
+-   More generally, any percent change is the same
+
+-   Can make sense scientifically!
+
+## Reviewing mathematics
+
+Start with "base 10"
+
+-   10 = 10^1^, so log(10)=1
+-   100 = 10^2^, so log(100)=2
+-   1000 = 10^3^, so log(1000)=3
+
+Every 10x, log increases by 1.
+
+-   1 = 10^0^, so log(1) = 0
+-   0.1 = 10^-1^, so log(0.1) = -1
+-   0.001 = 10^-2^, so log(0.001) = -2
+
+## in-between numbers
+
+```{r}
+log10(0.1)
+log10(0.5)
+log10(1)
+log10(50)
+log10(100)
+log10(500)
+```
+
+## Back-transforming
+
+Can "back-transform" using exponentiation ...
+
+```{r}
+c(log10(0.5), 10^(-0.30103))
+c(log10(10), 10^1)
+c(log10(50), 10^1.69897)
+c(log10(500), 10^2.69897)
+```
+
+## Differences and Ratios
+
+-   Especially useful for differences!
+-   A difference on the log scale can be converted to a ratio.
+
+```{r}
+log10(50) - log10(0.5)
+10^2
+```
+
+## Different bases:
+
+Choice of base doesn't matter:
+
+-   choose 2 or 10 for interpretative reasons
+-   choose "natural log" (2.718...) for computing reasons
+    -   `log` and `exp` use natural log
+
+```{r}
+log(50) - log(0.5)
+exp(log(50) - log(0.5))
+```
+
+## back-transformed means from log-scale?
+
+```{r}
+#| fig.width: 7
+#| fig.height: 3
+ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
+  geom_boxplot() +
+  scale_y_log10() +
+  coord_flip()
+```
+
+The mean on the log-scale could be a good measure of center!
+
+## The geometric mean
+
+-   back-transformed mean from log scale
+    -   also called the "geometric" mean
+-   is not the true mean! but can be more useful
+
+```{r}
+alb |> mutate(logA=log(Albumin)) |>
+  summarize(mean_logA=mean(logA), 
+            sd_logA=sd(logA),
+            exp_mean_logA=exp(mean_logA),
+            meanA=mean(Albumin),
+            medianA=median(Albumin),
+            .by=Gender) |>
+  as_gt() |> fmt_number(decimals=3)
+```
+
+Don't backtransform SD though...
+-   makes mathematical sense but is very uncommon
+-   backtransformed SD would be × / ÷ instead of ±
+    -   + 1 SD would be ~3.5 times higher
+    -   - 1 SD would be ~1/3.5 = 0.28 times lower
+    
+```{r}
+exp(c(1.242, 1.274))
+```
+
+## Computing ratios from the log-scale
+
+To interpret a difference on the log scale, convert to a ratio!
+
+```{r}
+alb |> mutate(logA=log(Albumin)) |> 
+  summarize(mean_logA=mean(logA), 
+            exp_mean_logA=exp(mean_logA),
+            .by=Gender) |>
+  as_gt() |> fmt_number(decimals=3)
+```
+
+```{r}
+exp(2.356-2.345)
+10.548/10.433
+```
+
+In this sample, the geometric mean for males is 1.011 times higher than the geometric mean for females.
+
+(Loosely) The average albumin level for males is 1.1% higher than for females.
+
+## Plotting these...
+```{r}
+albsum <- alb |> mutate(logA=log(Albumin)) |>
+  summarize(mean_logA=mean(logA), 
+            sd_logA=sd(logA),
+            .by=Gender)
+albsum |> as_gt() |> fmt_number(decimals=3)
+```
+
+If back-transform to original scale, can do either points or bars.
+
+```{r}
+#| fig.width: 7
+#| fig.height: 7
+plot1 <- ggplot(data=albsum,
+       mapping=aes(x=Gender)) +
+  geom_point(aes(y=exp(mean_logA))) +
+  geom_errorbar(aes(ymin=exp(mean_logA-sd_logA),
+                    ymax=exp(mean_logA + sd_logA)),
+                width=0.3)
+
+plot2 <- ggplot(data=albsum,
+       mapping=aes(x=Gender)) +
+  geom_col(aes(y=exp(mean_logA))) +
+  geom_errorbar(aes(ymin=exp(mean_logA-sd_logA),
+                    ymax=exp(mean_logA + sd_logA)),
+                width=0.3)
+
+plot1 + plot2
+```
+
+But on log-scale, can only do points, not bars!
+
+These are all the same info, the 
+
+```{r}
+#| fig.width: 9
+#| fig.height: 4
+plot0 <- ggplot(data=albsum,
+       mapping=aes(x=Gender)) +
+  geom_point(aes(y=exp(mean_logA))) +
+  geom_errorbar(aes(ymin=exp(mean_logA - sd_logA),
+                    ymax=exp(mean_logA + sd_logA)),
+                width=0.3) +
+  scale_y_log10() +
+  labs(y="Albumin (Geometric Mean ± SD)", title="Points Okay")
+
+plot1 <- ggplot(data=albsum,
+       mapping=aes(x=Gender)) +
+  geom_col(aes(y=exp(mean_logA))) +
+  geom_errorbar(aes(ymin=exp(mean_logA-sd_logA),
+                    ymax=exp(mean_logA + sd_logA)),
+                width=0.3) +
+  scale_y_log10() +
+  labs(y="Albumin (Geometric Mean ± SD)",
+       title="Bars not okay!",
+       subtitle="Bars don't start at zero.")
+
+plot2 <- ggplot(data=albsum,
+       mapping=aes(x=Gender)) +
+  geom_col(aes(y=mean_logA)) +
+  geom_errorbar(aes(ymin=mean_logA - sd_logA,
+                    ymax=mean_logA + sd_logA),
+                width=0.3) +
+  labs(y="Log Albumin (Mean ± SD)", title="Bars not okay!",
+       subtitle="Zero on log scale is not really zero!")
+
+plot0 + plot1 + plot2
+```
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+-   [Back to site](week03b.qmd)
+:::
+
+```{r}
+#| include: false
+## This generates a simple R script with the code from this file.
+# knitr::purl("week03a.qmd", documentation=1)
+```

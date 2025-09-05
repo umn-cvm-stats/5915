@@ -1,0 +1,280 @@
+---
+title: "Counts and Percents"
+format:
+  html: default
+  revealjs:
+    output-file: week02a_slides.html
+    smaller: true
+    scrollable: true
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: R script
+    href: week02a.R
+    icon: file-text
+  - text: Quarto
+    href: week02a.qmd
+    icon: file-text
+engine: knitr
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(here)
+library(readxl)
+library(umncvmstats)
+```
+
+## Exploring categorical variables
+
+-   What is a categorical variable?
+    -   identification
+    -   binary
+    -   ordinal
+    -   (general) categorical
+-   Computing counts and percents
+-   Plotting counts with bar plots
+
+## Data for today {.smaller}
+
+Miller EA, Amato R, Ponder JB, Bueno I (2024) Survey of antimicrobial and probiotic use practices in wildlife rehabilitation in the United States. PLoS ONE 19(8): e0308261. doi:[10.1371/journal.pone.0308261](https://doi.org/10.1371/journal.pone.0308261)
+
+Download data: [AMU Wildlife Survey data](http://www.stat.umn.edu/~rend0020/5915_data/AMU_wildlife_survey_v1.xlsx)
+
+Read in the data file, skipping the first three lines, and reading `#N/A` as missing. Then pipe into `select` and keep only the variables `ID`, `Size`, and `AntimicrobialProtocols`.
+
+```{r}
+amu <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, Size, AntimicrobialProtocols)
+```
+
+------------------------------------------------------------------------
+
+```{r}
+skim(amu)
+```
+
+## Factors {.smaller}
+
+-   assignment `<-`, pipe `|>`,
+-   `mutate` makes a new variable with `newname = [expression]`
+-   `factor` turns a variable into categories using the existing values
+-   `fct_relevel` changes the order of the values
+-   Also: `fct_recode` to change the values
+
+```{r}
+amu <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, Size, AntimicrobialProtocols) |>
+  mutate(AntimicrobialProtocols = factor(AntimicrobialProtocols),
+         Size=factor(Size) |> fct_relevel(c("Small", "Medium", "Large")))
+```
+
+Best practice: do all this when you read in the data, at top of script.
+
+------------------------------------------------------------------------
+
+```{r}
+skim(amu)
+```
+
+## Descriptive Statistics
+
+For a categorical variable, use counts and percents to describe the data.
+
+```{r}
+# descriptive_statistics(amu)
+amu |> select(-ID) |> descriptive_statistics()
+```
+
+------------------------------------------------------------------------
+
+```{r}
+amu |> select(-ID) |> descriptive_statistics(by=Size)
+```
+
+## Computing Counts
+
+```{r}
+amu |> count(AntimicrobialProtocols)
+amu |> count(Size)
+amu |> count(AntimicrobialProtocols, Size)
+```
+
+## Computing Percents
+
+Use the `sum` function within a `mutate` expression to calculate the percent.
+
+```{r}
+amu |> count(AntimicrobialProtocols) |> mutate(percent=n/sum(n)*100)
+```
+
+-   What is a percent vs a proportion?
+-   How many decimal places should we report?
+
+## Computing Percents "by" subgroups
+
+```{r}
+amu |> count(Size, AntimicrobialProtocols) |> 
+  mutate(N=sum(n), percent=n/sum(n)*100, .by=Size)
+```
+
+Which of these are shown in this table?
+
+-   85.7% of large practices use antimicrobial protocols.
+-   85.7% of practices that use antimicrobial protocols are large.
+
+How are these different?
+
+. . .
+
+Do we really believe the "true" value is 85.7? Why or why not?
+
+## Previewing Inference
+
+Our inference functions will use the "formula" notation
+
+-   `response ~ explanatory`
+-   If no explanatory variable, use `1`.
+
+```{r}
+one_proportion_inference(AntimicrobialProtocols ~ 1, data=amu)
+one_proportion_inference(AntimicrobialProtocols ~ Size, data=amu)
+```
+
+## Plotting Counts
+
+-   `data` tells `ggplot` what data set to use
+-   `mapping` maps the variables in the data set (say, `Sex`) to `aes`thetics of the plot (say, the `x`-axis).
+-   `geom_*` adds `geom`etric elements, in this case, bars.
+
+```{r}
+ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols)) + geom_bar()
+```
+
+------------------------------------------------------------------------
+
+Map the `Size` variable to the `fill` aesthetic to change the fill color by size.
+
+```{r}
+ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bar()
+```
+
+------------------------------------------------------------------------
+
+Use `geom_bars` instead of `geom_bar` to put bars side-by-side.
+
+```{r}
+ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bars()
+```
+
+------------------------------------------------------------------------
+
+Use `facet_wrap` to make small plots by size. (Note the tilde `~`.)
+
+```{r}
+ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols)) + geom_bar() + facet_wrap(~Size)
+```
+
+------------------------------------------------------------------------
+
+-   Try swapping roles of `x` and `fill` (and `facet`).
+-   Which version would you prefer for answering the question:
+    -   Which size facility is more likely to have antimicrobial protocols?
+
+## Customizing Plots {.smaller}
+
+Use `labs` to modify labels for any aesthetics
+
+```{r}
+ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bars() +
+  labs(x="Facility has Protocols in Place",
+       y="Facility Count",
+       fill="Size of Facility",
+       title="Count of Protocol Usage by Size")
+```
+
+## Customizing Plots in Quarto
+
+-   Use the `fig.width` and `fig.height` chunk options to control the size of the plot in Quarto.
+-   These go at the top of the chunk.
+-   Default is usually about 6
+
+```         
+#| fig.width: 6
+#| fig.height: 6
+```
+
+## Thoughts on plots
+
+-   Thoughts on barplots for categorical variables vs "barplots" for continuous variables
+-   Thoughts on barplots vs pie charts (see MDS text)
+-   How to use color
+-   Order matters, use `fct_recode` to change levels
+-   Flip axes to make easier to read; try `+ coord_flip()`
+-   Put things that you want to compare next to each other
+
+## Plotting Percents (if time...) {.smaller}
+
+-   Compute the percents as shown earlier
+-   Specify the height of the bar as `y`
+-   Use `geom_col` instead of `geom_bar`
+
+```{r}
+p1 <- amu |> count(Size, AntimicrobialProtocols) |> 
+  mutate(N=sum(n), percent=n/sum(n)*100, .by=Size)
+p1
+```
+
+::: {.content-hidden unless-format="revealjs"}
+```{r}
+#| eval: false
+ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) + 
+  geom_col() + facet_wrap(~Size)
+```
+:::
+
+------------------------------------------------------------------------
+
+```{r}
+ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) + 
+  geom_col() + facet_wrap(~Size)
+```
+
+------------------------------------------------------------------------
+
+-   But don't really want to plot both "Yes" and "No"
+-   Use `filter` to select rows of a data set
+-   Use double `==` to test for equality
+
+```{r}
+p1b <- amu |> count(Size, AntimicrobialProtocols) |> 
+  mutate(N=sum(n), percent=n/sum(n)*100, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes")
+p1b
+```
+
+::: {.content-hidden unless-format="revealjs"}
+```{r}
+#| eval: false
+ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
+```
+:::
+
+------------------------------------------------------------------------
+
+```{r}
+ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
+```
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+-   [Back to site](week02a.qmd)
+:::
+
+```{r}
+#| include: false
+## This generates a simple R script with the code from this file.
+# knitr::purl("week02a.qmd", documentation=1)
+```

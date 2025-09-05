@@ -1,0 +1,44 @@
+---
+title: "Homework 3 notes"
+format: html
+---
+
+## IMS suggested exercises:
+
+Remember that odd numbered exercises have answers in the [Appendix](https://openintro-ims.netlify.app/exercise-solutions#exercise-solutions-05).
+
+-   5.10: 
+
+    -   Histogram (a) goes with boxplot (2): in both, the data is mostly in the middle and tails off on both ends.
+    -   Histogram (b) goes with boxplot (3): the middle portion of the data is wider than in a/2.
+    -   Histogram (c) goes with boxplot (1): both are skewed right.
+
+-   Normally distributed and SD:
+
+    -   5.10a, yes, SD of about 3.5? Most of the data is 52 to 66, (66-52)/4 = 3.5
+    -   5.10b, no, not enough tailing out on either side
+    -   5.10c, no, skewed to the right
+    -   5.13, no, it's definitely bimodal
+    -   5.11, close, it has a little skew but not too much. The apparent bimodality feels like random noise to me. I'd guess the SD is about 14; most of the data is between 10 and 65, and 55/4\~14.
+
+-   5.16:
+
+    -   5.16a: right skewed, use median/IQR
+    -   5.16b: symmetric, probably mean/SD
+    -   5.16c: right skewed, with lots of zeros. median/IQR (but also percent zero would be helpful!)
+    -   5.16d: Hm. "only a few"? Still likely to skew it right, I think. median/IQR.
+    -   5.16e: Feels pretty symmetric, mean/SD
+
+-   5.18: No, it wouldn't be symmetric. If it were, I'd expect most (95%) of the data to be between 55 and 115, but the maximum is 100! Or, I'd expect \~⅔ of the data to be between 70 and 100, and about 1/6th outside that range.
+
+-   For an article that reports a mean ± SD of 23.2 ± 7.3, I'd expect most (\~95%) of the data to be between 8.6 and 37.8, that is, 2 SD above and 2 SD below the mean. A maximum value of 40, although outside of that range, wouldn't be terribly surprising.
+
+## Quiz Prep notes
+
+For determining an appropriate measure of center and spread, you first need to consider if you the distribution of the data is symmetric and roughly normal. If so mean/SD are appropriate; if not, median/quantiles are preferred.
+
+The rule of thumb is that 95% of the data is within 2 standard deviations of the mean. This is useful if the data is symmetric and roughly normally distributed. To estimate the 95% range, compute mean - 2 × SD and mean + 2 × SD. To estimate the SD from the data, determine values near the max and near the min, and divide that range by 4 (2 up and 2 down).
+
+If Group A is on average larger than Group B by 3 units on the log2 (base2) scale, then is A on average `2^3` = 8 times larger than B.
+
+If the average difference between two groups on the log scale was 0.3, the bigger group is `exp(0.3)` = 1.35 times larger than the smaller group, or 35% larger.

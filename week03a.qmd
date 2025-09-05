@@ -1,0 +1,305 @@
+---
+title: "Graphical and Numerical Exploration"
+format:
+  html: default
+  revealjs:
+    output-file: week03a_slides.html
+    smaller: true
+    scrollable: true
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week03a.qmd
+    icon: file-text
+engine: knitr
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(here)
+library(readxl)
+library(umncvmstats)
+```
+
+## Data sets
+
+-   Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
+-   Data set 2: <a href="http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv" download>Albumin Level and Renal Disease</a>
+
+## Fish Oil data
+
+Data from a [PLOS ONE paper](https://doi.org/10.1371/journal.pone.0310220): Pregnant goats were given either fish oil or standard diet, in first/second half of pregancy (so four groups). The average daily gain of the kid (over the first six months) is of interest.
+
+```{r}
+#| message: false
+goats <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13)
+skim(goats)
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| message: false
+goats <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
+  mutate(ADG = (bw6 - bw0) / 180) |>
+  mutate(trt=factor(trt))
+skim(goats)
+```
+
+## Albumin Data
+
+The urinary albumin/creatinine ratio provides evidence of renal disease. Are there difference by gender? Data published in [Ann Clin Biochem](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9036143/); data from NHANES 2017-2018 (with gender recorded as binary Male/Female...)
+
+```{r}
+#| message: false
+alb <- read_csv(here("data", "ALB_CR.csv"), skip=4, na=".")
+skim(alb)
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| message: false
+alb <- read_csv(here("data", "ALB_CR.csv"), skip=4, na=".") |>
+  mutate(Gender=factor(Gender) |> fct_recode(Male='1', Female='2')) |>
+  filter(!is.na(AC_Ratio))
+skim(alb)
+```
+
+# Graphical Exploration
+
+## Why make plots?
+
+What are we looking for?
+
+-   check that nothing is terribly wrong
+-   get a better intuitive sense of our data
+-   look for the shape of the distribution
+    -   is it symmetric? roughly normal?
+
+histograms, density plots, and (later) boxplots
+
+## Histograms
+
+A histogram divides the data into bins, counts how many observations in each bin, and makes a bar plot.
+
+```{r}
+#| fig.width: 7
+#| fig.height: 4
+ggplot(data=goats, mapping=aes(x=ADG)) + 
+  geom_histogram()
+```
+
+------------------------------------------------------------------------
+
+`R` doesn't trust its default (and neither should you).
+
+Can specify using `binwidth` (and optionally `center`/`boundary`) or `bins`
+
+```{r}
+#| fig.width: 7
+#| fig.height: 4
+ggplot(data=goats, mapping=aes(x=ADG)) + 
+  geom_histogram(binwidth=0.01, boundary=0.10)
+```
+
+## By treatment group
+
+```{r}
+#| fig.width: 9
+#| fig.height: 7
+ggplot(data=goats, mapping=aes(x=ADG)) + 
+  geom_histogram(binwidth=0.01, boundary=0.10) +
+  facet_wrap(~trt)
+```
+
+### Try it...
+
+Can you make a histogram for birth weight (`bw0`)?
+
+-   check that nothing is terribly wrong
+-   get a better intuitive sense of our data
+-   look for the shape of the distribution
+    -   is it symmetric? roughly normal?
+
+### for Albumin
+
+```{r}
+#| fig.width: 7
+#| fig.height: 4
+ggplot(data=alb, mapping=aes(x=Albumin)) + 
+  geom_histogram()
+```
+
+What happened here??
+
+------------------------------------------------------------------------
+
+```{r}
+#| fig.width: 7
+#| fig.height: 4
+ggplot(data=alb, mapping=aes(x=Albumin)) + 
+  geom_histogram() + 
+  scale_x_log10()
+```
+
+# Numerical Exploration
+
+## center and spread
+
+Two things we often want to know about a data set
+
+-   where's the middle?
+-   how spread out is it?
+
+Several options for both.
+
+## center: mean vs median
+
+For goats data:
+
+```{r}
+goats |> summarize(n=n(), 
+                   mean_ADG=mean(ADG),
+                   median_ADG=median(ADG))
+```
+
+------------------------------------------------------------------------
+
+Can compute by group using the `.by` argument.
+
+```{r}
+goats |> summarize(n=n(),
+                   mean_ADG=mean(ADG),
+                   median_ADG=median(ADG),
+                   .by=trt)
+```
+
+------------------------------------------------------------------------
+
+For Albumin data:
+
+```{r}
+alb |> summarize(n=n(), meanAlb=mean(Albumin),
+                 medAlb=median(Albumin), 
+                 .by=Gender)
+```
+
+Why are these so different?
+
+When should we choose one vs the other?
+
+## spread
+
+standard deviation vs IQR (and other percentiles)
+
+```{r}
+goats |> summarize(sd=sd(ADG), 
+                   IQR=IQR(ADG),
+                   q1=quantile(ADG, 0.25),
+                   q3=quantile(ADG, 0.75),
+                   min=min(ADG),
+                   max=max(ADG))
+```
+
+```{r}
+alb |> summarize(sd=sd(Albumin), 
+                 IQR=IQR(Albumin),
+                 q1=quantile(Albumin, 0.25),
+                 q3=quantile(Albumin, 0.75),
+                 min=min(Albumin),
+                 max=max(Albumin))
+```
+
+How to choose which measures to report?
+
+## What is standard deviation, anyway?
+
+When data is normally distributed,
+
+-   \~ 65% of data within one SD of mean
+-   \~ 95% of data within two SDs of mean
+
+From your earlier plot, take a guess as what the SD of birthweight is.
+
+Then compute it and check your answer.
+
+## ± Standard deviation ≠ Range!
+
+-   Note that to get an idea of the range...
+    -   you need to go out two (or more) standard deviations from the mean!
+-   Start building intuition about SD.
+    -   Whenever you see one, think about what the range might be.
+
+*(Note for later: Standard Deviation ≠ Standard Error)*
+
+## Boxplot
+
+-   center line: median
+-   box: 25th/75th percentiles
+-   whiskers: to nearest point within 1.5 IQR of the box
+-   outliers: any points beyond the whiskers
+
+```{r}
+ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
+  geom_boxplot()
+```
+
+------------------------------------------------------------------------
+
+```{r}
+ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
+  geom_boxplot()
+ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
+  geom_boxplot() +
+  scale_y_log10()
+```
+
+## Boxplot with points
+
+Boxplots were great in the 70s when had to draw with a ruler.
+
+Let's add points over top!
+
+```{r}
+ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
+  geom_boxplot(outlier.shape=NA) +
+  geom_beeswarm()
+```
+
+------------------------------------------------------------------------
+
+Some code options:
+
+-   Need to hide boxplot outliers so they don't plot twice.
+-   `geom_beeswarm` recommended over `geom_point` so points don't overlap
+-   Optionally set `pch` (the point type) to be fillable circles, with white fill color
+-   Optionally set spread of data points using `spacing`
+-   Consider `flip`ping the axes.
+
+------------------------------------------------------------------------
+
+```{r}
+#| fig.width: 7
+#| fig.height: 3
+ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
+  geom_boxplot(outlier.shape=NA) +
+  geom_beeswarm(pch=21, fill="white", spacing=3) +
+  coord_flip()
+```
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+-   [Next slides](week03b_slides.html)
+-   [Back to site](week03a.qmd)
+:::
+
+```{r}
+#| include: false
+## This generates a simple R script with the code from this file.
+# knitr::purl("week03a.qmd", documentation=1)
+```
+
