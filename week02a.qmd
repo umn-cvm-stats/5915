@@ -126,7 +126,9 @@ Which of these are shown in this table?
 
 How are these different?
 
+::: {.content-hidden unless-format="revealjs"}
 . . .
+:::
 
 Do we really believe the "true" value is 85.7? Why or why not?
 
