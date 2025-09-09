@@ -17,7 +17,7 @@ Please write this assignment in Rstudio using Quarto, render to HTML, and upload
 
 # Practice and further exploration
 
-*These are not to be turned in. [Answers are available here.](week02todo_notes.qmd)*
+*These are not to be turned in. [Answers are available here.](week02todo_notes.html)*
 
 -   In class I talked about five ways to represent differences in proportions; we didn't have time to do computations about a situation with smaller proportions.
 
@@ -69,7 +69,7 @@ amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |>
 
 # Quiz prep
 
-\*This is not to be turned in. [Answers available here.](HW02todo_notes.html#quiz-prep)
+\*This is not to be turned in. [Answers available here.](week02todo_notes.html#quiz-prep)
 
 These are the kinds of questions from this week (and last week) that will be on the first quiz.
 
@@ -110,7 +110,7 @@ Open the rendered html file in your browser, and check that the formatting all l
 
 If anything didn't turn out right, fix it, rerender, and check again.
 
-## Potential data sets:
+### Potential data sets:
 
 Recent PLOS ONE articles tend to have publicly accessible data; see [https://journals.plos.org/plosone/](https://journals.plos.org/plosone/){target="_blank"}.
 
