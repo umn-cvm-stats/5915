@@ -1,0 +1,21 @@
+---
+title: "Week 4 Resources"
+---
+
+## Additional Resources
+
+These are both great reading about the idea of regression:
+
+-   [Blog post on regression to the mean](https://fs.blog/regression-to-the-mean/){target="_blank"}
+
+-   [Review of a book on Galton](https://www.newyorker.com/magazine/2005/01/24/measure-for-measure-5){target="_blank"}
+
+About statistics and eugenics (and ethics more generally):
+
+-   The review of the book on Galton (see above) also talks a little about the intertwined history of statistics and eugenics. Although I may not have discussed this in class, I don't mean to ignore it. It's important that we don't blindly lionize the "founding fathers" of statistics, including Galton, Pearson, and Fisher. Here's a couple articles about this: [from Nautilus magazine](https://nautil.us/how-eugenics-shaped-statistics-238014/){target="_blank"}, from [Journal of Statistics and Data Science Education](https://doi.org/10.1080/26939169.2023.2224407){target="_blank"}. The American Statistical Association recently renamed one of its premier awards that had [previously been named after Fisher](https://community.amstat.org/copss/awards/fisher-lecturer){target="_blank"}.
+
+-   [MDSR Chapter 8](https://mdsr-book.github.io/mdsr3e/08-ethics.html){target="_blank"} explores a variety of ethical ideas within statistics and data science.
+
+About regression:
+
+-   See [IMS Chapter 7](https://openintro-ims.netlify.app/model-slr){target="_blank"}. The exercises are particularly good, the odd ones have answers in the appendix, and I can talk with you about any others. Note that we didn't discuss R^2^ yet, we probably will later when we revisit this topic and start doing inference.

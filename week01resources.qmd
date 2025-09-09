@@ -6,8 +6,7 @@ title: "Week 1 Resources"
 
 -   [MDSR Chapter 6](https://mdsr-book.github.io/mdsr3e/06-dataII.html){target="_blank"} (on tidy data, naming convention, reading in data)
 
--   [Basic Basics from R-Ladies
-Sydney](https://rladiessydney.org/courses/01-basicbasics-0){target="_blank"}, on setting up Rstudio, a project, and reading in data
+-   [Basic Basics from R-Ladies Sydney](https://rladiessydney.org/courses/01-basicbasics-0){target="_blank"}, on setting up Rstudio, a project, and reading in data
 
 -   [Rstudio Cheatsheet](https://rstudio.github.io/cheatsheets/html/rstudio-ide.html){target="_blank"}
 
