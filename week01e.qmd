@@ -42,7 +42,7 @@ Unfortunately computers and humans have different ideas about what a good label 
 
 ## An example
 
--   Download this file and place it in your "data" folder: <http://www.stat.umn.edu/~rend0020/5915_data/books2.xlsx>
+-   Download this file and place it in your "data" folder: [http://www.stat.umn.edu/~rend0020/5915_data/books2.xlsx](http://www.stat.umn.edu/~rend0020/5915_data/books2.xlsx){target="_blank"}
 -   Open it in Excel and see how it follows best practices
     -   rectangular (observations in rows, variables in columns)
     -   includes metadata about the data

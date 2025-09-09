@@ -86,12 +86,6 @@ p1
 
 
 ## ----------------------------------------------------------------------------------------------
-#| eval: false
-# ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) +
-#   geom_col() + facet_wrap(~Size)
-
-
-## ----------------------------------------------------------------------------------------------
 ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) + 
   geom_col() + facet_wrap(~Size)
 
@@ -102,18 +96,6 @@ p1b <- amu |> count(Size, AntimicrobialProtocols) |>
   filter(AntimicrobialProtocols=="Yes")
 p1b
 
-
-## ----------------------------------------------------------------------------------------------
-#| eval: false
-# ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
-
-
 ## ----------------------------------------------------------------------------------------------
 ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
-
-
-## ----------------------------------------------------------------------------------------------
-#| include: false
-## This generates a simple R script with the code from this file.
-# knitr::purl("week02a.qmd", documentation=1)
 

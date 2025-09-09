@@ -40,7 +40,7 @@ library(umncvmstats)
 
 Miller EA, Amato R, Ponder JB, Bueno I (2024) Survey of antimicrobial and probiotic use practices in wildlife rehabilitation in the United States. PLoS ONE 19(8): e0308261. doi:[10.1371/journal.pone.0308261](https://doi.org/10.1371/journal.pone.0308261){target="_blank"}
 
-Download data: [AMU Wildlife Survey data](http://www.stat.umn.edu/~rend0020/5915_data/AMU_wildlife_survey_v1.xlsx)
+Download data: [AMU Wildlife Survey data](http://www.stat.umn.edu/~rend0020/5915_data/AMU_wildlife_survey_v1.xlsx){target="_blank"}
 
 Read in the data file, skipping the first three lines, and reading `#N/A` as missing. Then pipe into `select` and keep only the variables `ID`, `Size`, and `AntimicrobialProtocols`.
 
