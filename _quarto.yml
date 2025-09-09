@@ -59,8 +59,6 @@ website:
       contents:
         - auto: "*todo*"
         - auto: "final*"
-    - section: "Assignment Notes"
-      contents: "*notes*"
   site-url: "http://www.stat.umn.edu/~rend0020/5915_2025"
   repo-url: "https://github.umn.edu/rend0020/5915_2025"
 
