@@ -1,0 +1,22 @@
+---
+title: "Week 2 Resources"
+---
+
+These are also listed on the TODO page:
+
+### Statistics
+
+-   Look through [IMS Chapter 4](https://openintro-ims.netlify.app/explore-categorical){target="_blank"} (4.1 to 4.5) to see more examples of exploring categorical data. See 4.4 about pie charts particularly. While you're there peek ahead of Chapter 5 about numeric data.
+-   For more on Simpson's paradox: the [Wikipedia page](https://en.wikipedia.org/wiki/Simpson%27s_paradox) is quite good.
+
+### Computing
+
+-   R select/filter examples: Read more on how to work with data files in [this documentation](https://aaronrendahl.github.io/umncvmstats/articles/data.html#working-with-data), and see especially the part on code [for comparing](https://aaronrendahl.github.io/umncvmstats/articles/data.html#for-comparing) things.
+
+-   Quarto figure size chunk options: In quarto, you can use chunk options to control the size of the plots; see some [documentation here](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto). Make a test Quarto document with a plot, and try changing the size. Perhaps with width 12 and height 12, or width 4 and height 6.
+
+<!-- -->
+
+-   I've used the "grammar of graphics" from `ggplot` and have explained the parts I'm using, but not really given a big overview; skim through [MDSR Chapter 3](https://mdsr-book.github.io/mdsr3e/04-dataI.html){target="_blank"} to get a better idea of how the pieces fit together.
+
+### 

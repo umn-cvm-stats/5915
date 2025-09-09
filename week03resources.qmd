@@ -1,0 +1,9 @@
+---
+title: "Week 3 Resources"
+---
+
+These are also mentioned on the "todo" page:
+
+-   IMS [Chapter 5](https://openintro-ims.netlify.app/explore-numerical), on exploring numerical data
+
+-   IMS [Chapter 6](https://openintro-ims.netlify.app/explore-applications) on improving plots, which we only briefly discussed.
