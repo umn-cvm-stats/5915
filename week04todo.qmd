@@ -4,43 +4,18 @@ format: html
 engine: knitr
 ---
 
-See [additional resources](week04resources.html) as well.
+See [additional resources here](week04resources.html).
 
-## Quiz prep
 
-[Answers to be posted here](week04todo_notes.html)
+# Homework 2:
 
-For a given scatterplot, be able to estimate the correlation and describe the strength, direction, linearity, and shape.
+Due by start of class on Thu Oct 2. As before, please write this assignment in Rstudio using Quarto, render to HTML, and upload the resulting html file in Canvas. Be sure to start with the HW template.
 
-How could two variables have a strong association but a weak correlation?
+## Part ONE:
 
-For a given equation for a least squares fit, be able to interpret the intercept and slope in the context of the study.
+See [last week for Part one](week03todo.html).
 
-For the following 10 random data sets, fit linear models and assess the diagnostic plots (using the `sample_lm` function). Some are just fine, others are not. For those that are not, I've tried to select data sets where there's one diagnostic plot that's of the most concern. For each model, you should be able to describe briefly if there's a concern, and if so, what primarily concerns you and why. Also decide if you think it was okay to do the regression, not okay, or borderline okay.
-
-```{r}
-#| eval: false
-sample_lm(1762)
-sample_lm(2602)
-sample_lm(2955)
-sample_lm(3579)
-sample_lm(7376)
-sample_lm(8810)
-sample_lm(8845)
-sample_lm(8988)
-sample_lm(9375)
-sample_lm(9410)
-```
-
-Here are three examples of what I'd be looking for:
-
--   For #2658, I'm most concerned about the residuals vs fitted values plot. I see some curvature there that would violate the assumption of linearity. I'm not okay with the regression.
-
--   For #8810, this looks fine, I have no concerns.
-
--   For #4442, I'm most concerned about the QQplot, which shows a couple high outliers that could violate the assumption of normality.  However, they don't have much leverage so probably don't change the fit much, so I'm okay with this regression.
-
-## To be turned in:
+## Part TWO:
 
 A recent study explored elk demographics in Alaska between 1958 and 2020. They have data from each year in that range, collected from two islands in the Kodiak Archipelago.
 
@@ -73,4 +48,38 @@ elk <- read_csv(here("data", "elk_demographics.csv")) |>
 
 8.  Make the four diagnostic plots for this model. Write two sentences for each plot explaining what you're looking for, which assumption is explored, and if you have any concerns. For each plot, I expect to be something like "The \[upper left\] plot explores the assumption of \_\_\_, I'm looking for \[describe what you're looking for\]. For this model, I'm \[concerned/not concerned\] because I see \[describe what you see\].
 
--   (Not to be turned in) The final assumption to be checked (using the LINE acronym) is the independence of the observations. Do you think the observations are independent here? 
+-   (Not to be turned in) The final assumption to be checked (using the LINE acronym) is the independence of the observations. Do you think the observations are independent here?
+
+# Additional exercises (not to be turned in)
+
+- Questions like this may show up on a future quiz (possibly the final one).
+
+For a given scatterplot, be able to estimate the correlation and describe the strength, direction, linearity, and shape.
+
+How could two variables have a strong association but a weak correlation?
+
+For a given equation for a least squares fit, be able to interpret the intercept and slope in the context of the study.
+
+For the following 10 random data sets, fit linear models and assess the diagnostic plots (using the `sample_lm` function). Some are just fine, others are not. For those that are not, I've tried to select data sets where there's one diagnostic plot that's of the most concern. For each model, you should be able to describe briefly if there's a concern, and if so, what primarily concerns you and why. Also decide if you think it was okay to do the regression, not okay, or borderline okay. [Answers posted here](week04todo_notes.html)
+
+```{r}
+#| eval: false
+sample_lm(1762)
+sample_lm(2602)
+sample_lm(2955)
+sample_lm(3579)
+sample_lm(7376)
+sample_lm(8810)
+sample_lm(8845)
+sample_lm(8988)
+sample_lm(9375)
+sample_lm(9410)
+```
+
+Here are three examples of what I'd be looking for:
+
+-   For #2658, I'm most concerned about the residuals vs fitted values plot. I see some curvature there that would violate the assumption of linearity. I'm not okay with the regression.
+
+-   For #8810, this looks fine, I have no concerns.
+
+-   For #4442, I'm most concerned about the QQplot, which shows a couple high outliers that could violate the assumption of normality.  However, they don't have much leverage so probably don't change the fit much, so I'm okay with this regression.

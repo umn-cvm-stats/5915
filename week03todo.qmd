@@ -1,5 +1,5 @@
 ---
-title: "TODO: Quiz 1"
+title: "TODO 3: Quiz 1"
 format: html
 engine: knitr
 ---
@@ -28,7 +28,7 @@ Assessing appropriateness of mean ± SD plots. For example, if a given plot accu
 
 # Not to be turned in:
 
-[See notes on these here.](HW03todo_notes.qmd)
+[See notes on these here.](week03todo_notes.qmd)
 
 -   In the IMS book, see [Chapter 5](https://openintro-ims.netlify.app/explore-numerical) on exploring numerical data, and [Chapter 6](https://openintro-ims.netlify.app/explore-applications) on improving plots, which we only briefly discussed.
 

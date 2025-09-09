@@ -1,5 +1,5 @@
 ---
-title: "Homework 2 notes"
+title: "TODO 2: Notes"
 subtitle: Notes on Not Turned In
 format: html
 editor: visual
