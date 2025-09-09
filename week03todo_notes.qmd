@@ -7,7 +7,7 @@ format: html
 
 Remember that odd numbered exercises have answers in the [Appendix](https://openintro-ims.netlify.app/exercise-solutions#exercise-solutions-05).
 
--   5.10: 
+-   5.10:
 
     -   Histogram (a) goes with boxplot (2): in both, the data is mostly in the middle and tails off on both ends.
     -   Histogram (b) goes with boxplot (3): the middle portion of the data is wider than in a/2.

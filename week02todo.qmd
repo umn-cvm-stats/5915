@@ -1,5 +1,5 @@
 ---
-title: "Homework 2"
+title: "TODO 2: Homework 1"
 format: html
 editor: visual
 ---
@@ -11,9 +11,9 @@ library(readxl)
 library(here)
 ```
 
-Due by start of class on Thu Sep 19. If you're having computing trouble, please be in touch with me or Kirsten for one-on-one assistance.
+Due by start of class on Thu Sep 18. If you're having computing trouble, please be in touch with me for one-on-one assistance. NOTE: Please don't skip class to finish. If you need more time, just arrange it with me ahead of time. Also note that I have Thursday afternoons blocked off to grade, so hope to return feedback to you by the end of the day.
 
-Please write this assignment in Rstudio using Quarto, render to HTML, and upload the resulting html file in Canvas. We may check that we can render your qmd file ourselves, so be sure to use best practices for markdown, especially about reading in external files. Be sure to start with the HW template.
+Please write this assignment in Rstudio using Quarto, render to HTML, and upload the resulting html file in Canvas. I may check that we can render your qmd file ourselves, so be sure to use best practices for markdown, especially about reading in external files. Be sure to start with the HW template.
 
 # Practice and further exploration
 
@@ -59,7 +59,7 @@ amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |>
     -   Arrange those four cars by increasing weight (`wt`) by piping the result into arrange.
     -   Create a new variable (say, `X`) that is true if the condition above is true (6 cyl and \< 20 mpg). (No need for an if_else, just use the boolean expression on the right side.)
 
--   Quarto figure size chunk options: In quarto, you can use chunk options to control the size of the plots; see some [documentation here](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto). Make a new version of your first assignment and try changing the figure size several times. Perhaps with width 12 and height 12, or width 4 and height 6.
+-   Quarto figure size chunk options: In quarto, you can use chunk options to control the size of the plots; see some [documentation here](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto). Make a test Quarto document with a plot, and try changing the size. Perhaps with width 12 and height 12, or width 4 and height 6.
 
 -   More on Simpson's paradox: the [Wikipedia page](https://en.wikipedia.org/wiki/Simpson%27s_paradox) is quite good.
 
@@ -69,7 +69,7 @@ amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |>
 
 # Quiz prep
 
-\*This is not to be turned in. [Answers available here.](HW02notes.html#quiz-prep)
+\*This is not to be turned in. [Answers available here.](HW02todo_notes.html#quiz-prep)
 
 These are the kinds of questions from this week (and last week) that will be on the first quiz.
 
@@ -90,11 +90,11 @@ These are the kinds of questions from this week (and last week) that will be on 
 
 5)  "Just living with a smoker increases your chance of developing lung cancer or heart disease from secondhand smoke by as much as 30 percent." Do you think this is an absolute or relative difference? Why or why not?
 
-# Homework 2
+# Suggested R practice (not to be turned in)
 
 Find a small-ish data set of interest to you. This could be from your research, from your research group, from a paper of interest (many have data in the supplemental materials). If you can't find one, see the links below.
 
-It should have at least one categorical variable and two numerical variables, and at least 20 rows. If your data set is really large, feel free to subset it for this purpose.
+I suggest it have at least one categorical variable and two numerical variables, and at least 20 rows. If your data set is really large, feel free to subset it for this purpose.
 
 Be sure your data set is tidy, rectangular, and has computer-friendly column names. Then put it in a `data` subfolder and do the following:
 
@@ -104,7 +104,7 @@ Be sure your data set is tidy, rectangular, and has computer-friendly column nam
 -   Make a bar plot of that same variable.
 -   Make a scatterplot of two of the numerical variables.
 
-## Before you turn it in:
+Use Quarto chunks to save the R code of interest, and add some commentary around the chunks. Try rendering it. If you get an error, see if you can fix it. I suggest building the Quarto file up and rendering as you go, instead of waiting until you're done to try rendering.
 
 Open the rendered html file in your browser, and check that the formatting all looks right. Be sure to use headers and itemized lists when appropriate.
 
@@ -129,6 +129,8 @@ Here are some specific articles with accessible data files:
 -   [Detection of canine obstructive nasal disease using infrared thermography: A pilot study](https://doi.org/10.1371/journal.pone.0291440){target="_blank"}
 
 -   [Hypnotic suggestion versus sensory modulation of bodily awareness](https://doi.org/10.1371/journal.pone.0291493){target="_blank"}
+
+# Homework 1
 
 In a study about deer disease and sex, researchers wanted to study if the sex of a deer was associated with being infected with a certain disease. They trapped a bunch of deer and for each, recorded their sex, their age group (Fawn, Yearling, Adult), and whether or not they were infected.
 

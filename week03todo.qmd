@@ -1,36 +1,16 @@
 ---
-title: "Homework 3"
+title: "TODO: Quiz 1"
 format: html
 engine: knitr
 ---
 
-Due by start of class on Thu Sep 26. If you're having computing trouble, please be in touch with me or Kirsten for one-on-one assistance.
-
-# Not to be turned in:
-
-[See notes on these here.](HW03notes.qmd)
-
--   In the IMS book, see [Chapter 5](https://openintro-ims.netlify.app/explore-numerical) on exploring numerical data, and [Chapter 6](https://openintro-ims.netlify.app/explore-applications) on improving plots, which we only briefly discussed.
-
--   From the IMS book [Chapter 5 exercises](https://openintro-ims.netlify.app/explore-numerical#chp5-exercises), consider the following exercises (plus a few of mine). Answers to odd numbered exercises can be found in [Appendix A.5](https://openintro-ims.netlify.app/exercise-solutions#exercise-solutions-05); I will post answers to evens (and to the questions I pose here) next week.
-
-    -   5.10 and 5.13, to practice comparing histograms and boxplots
-
-    -   5.11, for interpreting histograms and comparing to numerical summaries
-
-    -   For each of the histograms in the above exercises, do you think the data is roughly normally distributed? If so, what's your best guess for what the standard deviation would be?
-
-    -   5.15 and 5.16, thinking about distributions and choices of summary statistics
-
-    -   5.17 and 5.18, thinking about what the mean and SD can tell you about the distribution of the data
-
-    -   Suppose an article reports a mean ± SD of 23.2 ± 7.3. Where do you expect most of the data to be? Would you be surprised to know that the maximum data point was 40? Why or why not?
-
--   [See these logarithm review exercises.](week03logwork.qmd) If you remember this well from previous math courses, this hopefully will be super easy, but even still perhaps will help you gain more intuition about what the logarithm is and why it's useful for us.
+Quiz 1 will be on Canvas; it is due by start of class on Thu Sep 25. There is no official time limit but the expectation is that it will take you no more than an hour.
 
 # Quiz prep (also not turned in):
 
-[See notes on these here.](HW03notes.html#quiz-prep-notes)
+See [quiz prep from last week too](week02todo.html).
+
+[See notes on these here.](week03todo_notes.html#quiz-prep-notes)
 
 For a given plot, (barplot, boxplot, histogram), be able to describe what you see and answer questions about the data and relationships in context.
 
@@ -46,7 +26,32 @@ Basic log manipulation. For example:
 
 Assessing appropriateness of mean ± SD plots. For example, if a given plot accurately shows the center and spread of the data, and if a bar or a dot is appropriate in a given situation.
 
-# Turn in just this part...
+# Not to be turned in:
+
+[See notes on these here.](HW03todo_notes.qmd)
+
+-   In the IMS book, see [Chapter 5](https://openintro-ims.netlify.app/explore-numerical) on exploring numerical data, and [Chapter 6](https://openintro-ims.netlify.app/explore-applications) on improving plots, which we only briefly discussed.
+
+-   From the IMS book [Chapter 5 exercises](https://openintro-ims.netlify.app/explore-numerical#chp5-exercises), consider the following exercises (plus a few of mine). Answers to odd numbered exercises can be found in [Appendix A.5](https://openintro-ims.netlify.app/exercise-solutions#exercise-solutions-05); for answers to evens, contact me.
+
+    -   5.10 and 5.13, to practice comparing histograms and boxplots
+
+    -   5.11, for interpreting histograms and comparing to numerical summaries
+
+    -   For each of the histograms in the above exercises, do you think the data is roughly normally distributed? If so, what's your best guess for what the standard deviation would be?
+
+    -   5.15 and 5.16, thinking about distributions and choices of summary statistics
+
+    -   5.17 and 5.18, thinking about what the mean and SD can tell you about the distribution of the data
+
+    -   Suppose an article reports a mean ± SD of 23.2 ± 7.3. Where do you expect most of the data to be? Would you be surprised to know that the maximum data point was 40? Why or why not?
+
+-   [See these logarithm review exercises.](week03logtodo.qmd) If you remember this well from previous math courses, this hopefully will be super easy, but even still perhaps will help you gain more intuition about what the logarithm is and why it's useful for us.
+
+
+# Homework 2, Part One
+
+This will be part of the assignment due October 2.
 
 In an experiment to determine whether seeding clouds with silver iodide increases rainfall, 52 clouds were randomly assigned to be seeded or not. The amount of rain they generated was then measured (in acre-feet).
 
