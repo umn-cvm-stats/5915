@@ -207,9 +207,28 @@ a3[1,1:2] <- a2[1,3] * c(sens, 1-sens)
 a3[2,1:2] <- a2[2,3] * c(1 - spec, spec)
 a4 <- a3
 a4[3,1:2] <- colSums(a3[1:2,1:2])
+```
 
+::: panel-tabset
+### Blank
+
+```{r}
+#| echo: false
+my22(a1)
+```
+
+### Full
+
+```{r}
+#| echo: false
 my22(a4)
 ```
+:::
+
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
 
 Now PPV is only 8.6/28.5 = 30%
 
@@ -281,6 +300,10 @@ Increase of 13%! (0.68 - 0.60) / 0.60 = 0.13
 *Those who go to the library have a four-year graduation rate 1.13 times higher than those who don't; an increase from 60% to 68%.*
 
 ## odds ratio
+
+What are odds?
+
+-   the ratio of "success" to "failure". So a 50% success rate has odds of 1:1=1.
 
 Odds ratio of 1.42:
 
