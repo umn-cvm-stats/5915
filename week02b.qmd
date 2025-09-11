@@ -186,6 +186,10 @@ Best practice: write out using actual numbers of people.
 
 What if the prevalence was 0.5% (10/2000) instead of 5%?
 
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
 ```{r}
 #| echo: false
 N <- 2000
@@ -262,6 +266,8 @@ Increase of 8 percentage points! 0.68 - 0.60 = 0.08
 
 *Those who go to the library have a four-year graduation rate 8 percentage points higher than those who don't.*
 
+Best practice: use "percentage points" language.
+
 ## relative change
 
 Increase of 13%! (0.68 - 0.60) / 0.60 = 0.13
@@ -302,7 +308,7 @@ Suppose graduation rate for those who don't go to the library is 30% (and go is 
 -   Odds ratio: 4.95 = (0.68 / (1 - 0.68)) / (0.3 / (1 - 0.3))
 -   NNT: 2.63 = 1 / 0.38
 
-Ratio much clearer than relative change when change is \> 100% (ie, doubles or more).
+Note: ratio much clearer than relative change when change is greater than 100% (ie, doubles or more)!
 
 ## What if numbers small?
 
