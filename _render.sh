@@ -1,3 +1,5 @@
+rm -rf _site
+
 quarto render
 rsync -avh --delete --rsh=ssh _site/ stat:public_html/5915_2025/
 
