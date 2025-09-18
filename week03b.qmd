@@ -76,22 +76,20 @@ ggplot(data = goats_summary,
        y = "Average Daily Gain (Mean ± SD)")
 ```
 
--   Bars should represent "how much stuff", 
+-   Bars should represent "how much stuff",
     -   so always need to start at zero
     -   but then may be hard to see differences between groups
-    
 -   Error bars should always go above and below
     -   (don't make "dynamite" plots...)
 -   ALWAYS label what error bars are
-    -   SD (*standard deviation*)? 
+    -   SD (*standard deviation*)?
     -   SE (*standard error*)?
     -   CI (*confidence interval*)?
     -   ME (*margin of error*)?
-    
 -   CAUTION: can visually misrepresent your data!
     -   Visual difference above and below bar
     -   Visually, the error bars can look like the range of the data.
-    
+
 ```{r}
 #| fig.width: 5
 #| fig.height: 6
@@ -105,7 +103,6 @@ ggplot(data = goats_summary,
   labs(x = "Diet Supplement Group", 
        y = "Average Daily Gain (Mean ± SD)")
 ```
-
 
 ## Plotting means with dots and error bars
 
@@ -128,7 +125,6 @@ ggplot(data = goats_summary,
   labs(x = "Diet Supplement Group", 
        y = "Average Daily Gain (Mean ± SD)")
 ```
-
 
 # Log Transformations
 
@@ -277,11 +273,12 @@ alb |> mutate(logA=log(Albumin)) |>
 ```
 
 Don't backtransform SD though...
+
 -   makes mathematical sense but is very uncommon
 -   backtransformed SD would be × / ÷ instead of ±
-    -   + 1 SD would be ~3.5 times higher
-    -   - 1 SD would be ~1/3.5 = 0.28 times lower
-    
+    -   \+ 1 SD would be \~3.5 times higher
+    -   \- 1 SD would be \~1/3.5 = 0.28 times lower
+
 ```{r}
 exp(c(1.242, 1.274))
 ```
@@ -308,6 +305,7 @@ In this sample, the geometric mean for males is 1.011 times higher than the geom
 (Loosely) The average albumin level for males is 1.1% higher than for females.
 
 ## Plotting these...
+
 ```{r}
 albsum <- alb |> mutate(logA=log(Albumin)) |>
   summarize(mean_logA=mean(logA), 
@@ -340,7 +338,7 @@ plot1 + plot2
 
 But on log-scale, can only do points, not bars!
 
-These are all the same info, the 
+These are all the same info, the
 
 ```{r}
 #| fig.width: 9
