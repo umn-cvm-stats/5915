@@ -65,7 +65,7 @@ goats_summary |> as_gt() |> fmt_number(decimals=3)
 
 ```{r}
 #| fig.width: 5
-#| fig.height: 6
+#| fig.height: 4
 ggplot(data = goats_summary,
        mapping = aes(x = trt)) +
   geom_col(mapping = aes(y = meanADG)) +
@@ -92,7 +92,7 @@ ggplot(data = goats_summary,
 
 ```{r}
 #| fig.width: 5
-#| fig.height: 6
+#| fig.height: 4
 ggplot(data = goats_summary,
        mapping = aes(x = trt)) +
   geom_col(mapping = aes(y = meanADG)) +
@@ -115,7 +115,7 @@ ggplot(data = goats_summary,
 
 ```{r}
 #| fig.width: 5
-#| fig.height: 6
+#| fig.height: 4
 ggplot(data = goats_summary,
        mapping = aes(x = trt)) +
   geom_point(aes(y = meanADG)) +
@@ -317,8 +317,8 @@ albsum |> as_gt() |> fmt_number(decimals=3)
 If back-transform to original scale, can do either points or bars.
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 7
+#| fig.width: 8
+#| fig.height: 4
 plot1 <- ggplot(data=albsum,
        mapping=aes(x=Gender)) +
   geom_point(aes(y=exp(mean_logA))) +
@@ -336,13 +336,9 @@ plot2 <- ggplot(data=albsum,
 plot1 + plot2
 ```
 
-But on log-scale, can only do points, not bars!
-
-These are all the same info, the
+But on log-scale, can only do points, not bars.
 
 ```{r}
-#| fig.width: 9
-#| fig.height: 4
 plot0 <- ggplot(data=albsum,
        mapping=aes(x=Gender)) +
   geom_point(aes(y=exp(mean_logA))) +
@@ -371,7 +367,13 @@ plot2 <- ggplot(data=albsum,
                 width=0.3) +
   labs(y="Log Albumin (Mean ± SD)", title="Bars not okay!",
        subtitle="Zero on log scale is not really zero!")
+```
 
+These are all the same info, but for the ones with bars, the bar doesn't represent how much "stuff" there is.
+
+```{r}
+#| fig.width: 9
+#| fig.height: 4
 plot0 + plot1 + plot2
 ```
 
