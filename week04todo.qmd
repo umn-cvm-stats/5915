@@ -6,7 +6,6 @@ engine: knitr
 
 See [additional resources here](week04resources.html).
 
-
 # Homework 2:
 
 Due by start of class on Thu Oct 2. As before, please write this assignment in Rstudio using Quarto, render to HTML, and upload the resulting html file in Canvas. Be sure to start with the HW template.
@@ -52,15 +51,17 @@ elk <- read_csv(here("data", "elk_demographics.csv")) |>
 
 # Additional exercises (not to be turned in)
 
-- Questions like this may show up on a future quiz (possibly the final one).
+-   See [IMS Chapter 7](https://openintro-ims.netlify.app/model-slr){target="_blank"}. The exercises are particularly good, the odd ones have answers in the appendix, and I can talk with you about any others. Note that we didn't discuss R^2^ yet, we probably will later when we revisit this topic and start doing inference.
 
-For a given scatterplot, be able to estimate the correlation and describe the strength, direction, linearity, and shape.
+Questions like the following may show up on a future quiz (possibly the final one).
 
-How could two variables have a strong association but a weak correlation?
+-   For a given scatterplot, be able to estimate the correlation and describe the strength, direction, linearity, and shape.
 
-For a given equation for a least squares fit, be able to interpret the intercept and slope in the context of the study.
+-   How could two variables have a strong association but a weak correlation?
 
-For the following 10 random data sets, fit linear models and assess the diagnostic plots (using the `sample_lm` function). Some are just fine, others are not. For those that are not, I've tried to select data sets where there's one diagnostic plot that's of the most concern. For each model, you should be able to describe briefly if there's a concern, and if so, what primarily concerns you and why. Also decide if you think it was okay to do the regression, not okay, or borderline okay. [Answers posted here](week04todo_notes.html)
+-   For a given equation for a least squares fit, be able to interpret the intercept and slope in the context of the study.
+
+-   For the following 10 random data sets, fit linear models and assess the diagnostic plots (using the `sample_lm` function). Some are just fine, others are not. For those that are not, I've tried to select data sets where there's one diagnostic plot that's of the most concern. For each model, you should be able to describe briefly if there's a concern, and if so, what primarily concerns you and why. Also decide if you think it was okay to do the regression, not okay, or borderline okay. [Answers posted here](week04todo_notes.html)
 
 ```{r}
 #| eval: false
@@ -82,4 +83,4 @@ Here are three examples of what I'd be looking for:
 
 -   For #8810, this looks fine, I have no concerns.
 
--   For #4442, I'm most concerned about the QQplot, which shows a couple high outliers that could violate the assumption of normality.  However, they don't have much leverage so probably don't change the fit much, so I'm okay with this regression.
+-   For #4442, I'm most concerned about the QQplot, which shows a couple high outliers that could violate the assumption of normality. However, they don't have much leverage so probably don't change the fit much, so I'm okay with this regression.

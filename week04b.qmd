@@ -22,8 +22,6 @@ execute:
 
 ## Libraries and Data
 
-(same as yesterday, plus `broom`)
-
 ```{r}
 #| message: false
 library(conflicted)
@@ -31,7 +29,6 @@ library(tidyverse)
 library(here)
 library(readxl)
 library(umncvmstats)
-library(broom)
 conflicts_prefer(dplyr::filter, dplyr::lag)
 
 possum <- read_excel(here("data","possum.xlsx"), skip=7, na="NA") |>
@@ -192,19 +189,17 @@ We'll do this visually.
 
 ## Exploring residuals
 
--   *NOTE: We'll have a "function" to do this. It's valuable to see what it's doing though.*
-
--   The broom package "augments" our original data with fitted and residual values (and others).
+-   NOTE: We'll have a "function" to do these plots automatically. It's valuable to see what it's doing though. It starts by using the `augment` function from the `broom` package to add the fitted values (`.fitted`), the residual values (`.resid`), and others, to our original data.
 
 ```{r}
 possum_model <- lm(total_len ~ foot_len, data=possum)
-possum_aug <- augment(possum_model) 
+possum_aug <- broom::augment(possum_model) 
 head(possum_aug)
 ```
 
 ## Non-linearity (in estimated average)
 
--   Look at residual vs fitted values and add a "smooth"
+-   Plot the residual vs fitted values and add a "smooth"
 -   Should be a flat line
 
 ```{r}
@@ -214,7 +209,7 @@ ggplot(possum_aug) + aes(x=.fitted, y=.resid) + geom_point() +
 
 ## Non-constant variance
 
--   Look at abs(residual) vs fitted values
+-   Plot the absolute value of the residuals vs fitted values
 -   Should also be a flat line
 
 ```{r}
@@ -224,6 +219,10 @@ ggplot(possum_aug) + aes(x=.fitted, y=abs(.resid)) + geom_point() + stat_smooth(
 ## Normally-distributed residuals
 
 A "qq" plot: points should fall close to the line.
+
+This plot has
+
+-   actual data points (though
 
 ```{r}
 #| fig.width: 5
@@ -264,7 +263,9 @@ Plus check for influential points.
 
 These use the "standardized residuals", which puts them on a scale with roughly sd=1 (more details beyond scope of this class)
 
-## ggplot code
+## Diagnostic Plots (in Practice)
+
+This is the code you should actually use to make diagnostic plots for a model, unless you need to go "behind the scenes" for some reason.
 
 ```{r}
 #| fig.width: 8
@@ -272,7 +273,7 @@ These use the "standardized residuals", which puts them on a scale with roughly 
 diag_plots(possum_model)
 ```
 
-## summary
+## Summary
 
 -   **Residuals vs Fitted**: Check for linearity (L). Added line should be flat.
 
@@ -325,4 +326,3 @@ First Quiz:
     -   if score doesn't reflect what you know you can talk to me afterwards and take an "oral quiz" through conversation
 
 Next homework will be up this afternoon...
-
