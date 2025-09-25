@@ -27,7 +27,7 @@ Let's examine this relationship. <a href="../5915_data/elk_demographics.csv" dow
 ```{r}
 #| eval: false
 #| message: false
-elk <- read_csv(here("data", "elk_demographics.csv")) |>
+elk <- read_csv(here("data", "elk_demographics.csv"), skip=2) |>
   filter(!is.na(BrownBearAbundance) & !is.na(IslandwideAgeRatio))
 ```
 
