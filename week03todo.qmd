@@ -48,7 +48,6 @@ Assessing appropriateness of mean ± SD plots. For example, if a given plot accu
 
 -   [See these logarithm review exercises.](week03logtodo.qmd) If you remember this well from previous math courses, this hopefully will be super easy, but even still perhaps will help you gain more intuition about what the logarithm is and why it's useful for us.
 
-
 # Homework 2, Part One
 
 This will be part of the assignment due October 2.
