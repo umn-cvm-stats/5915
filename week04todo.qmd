@@ -12,7 +12,7 @@ Due by start of class on Thu Oct 2. As before, please write this assignment in R
 
 ## Part ONE:
 
-See [last week for Part one](week03todo.html).
+See [last week for Part one](week03todo.html#homework-2-part-one).
 
 ## Part TWO:
 
