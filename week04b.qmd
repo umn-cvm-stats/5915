@@ -17,6 +17,7 @@ format-links:
     icon: file-bar-graph
 engine: knitr
 execute: 
+  echo: true
   warning: false
 ---
 
@@ -71,7 +72,7 @@ These are "non-parametric" analyses
 
 -   analyses are non-parametric, data are not
 
-------------------------------------------------------------------------
+## Randomly Generated Examples {.smaller}
 
 ```{r}
 #| echo: true
@@ -133,32 +134,64 @@ p1 | p2
 
 The correlation within each of the two populations is stronger than the overall correlation! How can that be?
 
-## Looking at the correlations...
+## Looking at the correlations... {.smaller}
+
+Coding notes: within `umncvmstats`,
+
+* use `|` to do analyses by a subgroup variable
+* use `combine_tests` to combine results together into one table
 
 ```{r}
-correlation_inference(total_len ~ foot_len, data=possum) |>
-  select(-conf.low, -conf.high, -p.value)
-correlation_inference(total_len ~ foot_len | population,
-                      data=possum) |>
+combine_tests(
+  correlation_inference(total_len ~ foot_len, data=possum),
+  correlation_inference(total_len ~ foot_len | population, data=possum)) |>
     select(-conf.low, -conf.high, -p.value)
 ```
 
-## Looking at the slopes...
+### And also at the slopes
 
 ```{r}
 #| echo: false
 ## Don't worry about how this was coded!
-## We'll get to some of this later
 ## The big idea now is think about why the slope changes.
-m1 <- lm(total_len ~ foot_len, data=possum)
-m2 <- lm(total_len ~ foot_len*population, data=possum)
-a1 <- model_slopes(m1, foot_len ~ 1) |> 
-  mutate(population="All") |>
-  select("population", slope="foot_len.trend")
-a2 <- model_slopes(m2, foot_len ~ population) |>
-  select("population", slope="foot_len.trend")
-bind_rows(a1, a2) |> as_gt() |> gt::fmt_number(decimals=2)
+bind_rows(possum |> mutate(population="All"), possum) |> 
+  nest(.by=population) |>
+  mutate(m=map(data, \(x) lm(total_len~foot_len, data=x)),
+         map_dfr(m, \(x) as_tibble_row(coef(x)))) |>
+  select(-c(data, m)) |>
+  as_gt() |>
+  gt::fmt_number(decimals=2) |>
+  gt::tab_options(table.align="left")
 ```
+
+## What's the story here?
+
+Should be familiar, consider the admissions and deer stories...
+
+Consider the earlier plots.
+
+::: {.content-hidden unless-format="revealjs"}
+
+```{r}
+#| fig.width: 8
+#| fig.height: 4
+#| echo: false
+## thought it might be useful to make plots by population
+## but this data is shown clearly enough with the color
+p3 <- ggplot(possum) + aes(population, foot_len) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm() +
+  labs(y="Foot Length (mm)")
+p4 <- ggplot(possum) + aes(population, total_len) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm() +
+  labs(y="Total Length (cm)")
+#((p2 + theme(legend.position="bottom")) | p1 | p4 | p3) +
+#  patchwork::plot_layout(widths=c(1,1,0.3, 0.3))
+p1 | p2
+```
+
+:::
 
 # Diagnostic Plots
 
@@ -187,9 +220,9 @@ ggplot(possum) + aes(foot_len, total_len) +
 
 We'll do this visually.
 
-## Exploring residuals
+## Exploring residuals {.smaller}
 
--   NOTE: We'll have a "function" to do these plots automatically. It's valuable to see what it's doing though. It starts by using the `augment` function from the `broom` package to add the fitted values (`.fitted`), the residual values (`.resid`), and others, to our original data.
+*NOTE:* We'll have a "function" to do these plots automatically. It's valuable to see what it's doing though. It starts by using the `augment` function from the `broom` package to add the fitted values (`.fitted`), the residual values (`.resid`), and others, to our original data.
 
 ```{r}
 possum_model <- lm(total_len ~ foot_len, data=possum)
@@ -197,7 +230,7 @@ possum_aug <- broom::augment(possum_model)
 head(possum_aug)
 ```
 
-## Non-linearity (in estimated average)
+## Non-linearity (in estimated average) {.smaller}
 
 -   Plot the residual vs fitted values and add a "smooth"
 -   Should be a flat line
@@ -207,7 +240,7 @@ ggplot(possum_aug) + aes(x=.fitted, y=.resid) + geom_point() +
   stat_smooth(method="loess", se=FALSE)
 ```
 
-## Non-constant variance
+## Non-constant variance {.smaller}
 
 -   Plot the absolute value of the residuals vs fitted values
 -   Should also be a flat line
@@ -216,13 +249,12 @@ ggplot(possum_aug) + aes(x=.fitted, y=.resid) + geom_point() +
 ggplot(possum_aug) + aes(x=.fitted, y=abs(.resid)) + geom_point() + stat_smooth(method="loess", se=FALSE)
 ```
 
-## Normally-distributed residuals
+## Normally-distributed residuals {.smaller}
 
-A "qq" plot: points should fall close to the line.
+A "qq" plot: points should fall close to the line. This plot has
 
-This plot has
-
--   actual data points (though
+-   y-axis: actual data points
+-   x-axis: theoretical data points if perfectly normally distributed
 
 ```{r}
 #| fig.width: 5
@@ -230,40 +262,40 @@ This plot has
 ggplot(possum_aug) + aes(sample=.fitted) + geom_qq() + geom_qq_line()
 ```
 
+This data has actual data points (on y) closer to the middle than expected. It's symmetric, though, that's happening on both ends.
+
 We're most worried about skew, slightly heavier (farther out) tails or lighter (closer in) tails aren't as much of a problem if the pattern is symmetric.
 
-## outliers and "influential" points
+## outliers and "influential" points {.smaller}
 
 -   x-axis is the "influence"; how much it affects the fit
 -   y-axis is the residual
 
-Look for points in the upper right and lower right corners
+Look for points in the upper right and lower right corners, especially ones that are separated from the rest.
 
 ```{r}
 ggplot(possum_aug) + aes(x=.hat, y=.resid) + geom_point()
 ```
 
+"Cook's distance" is a metric that numerically captures this; it's not shown on this plot, though you may hear of it elsewhere.
+
 ## REMEMBER: "L I N E"
 
--   L: Linear
+-   **L**: Linear
 
--   I: Independent
+-   **I**: Independent
 
--   N: Normally Distributed
+-   **N**: Normally Distributed
 
--   E: Equal Variance
+-   **E**: Equal Variance
 
 Plus check for influential points.
 
-## Functions to do this
+## Diagnostic Plots (in Practice) {.smaller}
 
--   There is built-in code to build these four plots
-    -   It uses "base" graphics, not ggplot
--   I also have a ggplot version of the same
-
-These use the "standardized residuals", which puts them on a scale with roughly sd=1 (more details beyond scope of this class)
-
-## Diagnostic Plots (in Practice)
+-   The `diag_plots` command in `umncvmstats` builds all four plots.
+-   There is also built-in code in R to build these four plots; it uses "base" graphics, not ggplot.
+-   These use the "standardized residuals", which puts them on a scale with roughly sd=1 (more details beyond scope of this class)
 
 This is the code you should actually use to make diagnostic plots for a model, unless you need to go "behind the scenes" for some reason.
 
@@ -304,25 +336,3 @@ Write down their number so you can find them again.
 -   Find one with non-normality.
 -   Find one with a highly influential point.
 -   Find one that is on the borderline of being okay.
-
-# Upcoming
-
-## Quiz/Homework
-
-First Quiz:
-
--   ready to go but not typed into Canvas yet...
-
--   mostly conceptual, a couple calculations (arithmetic and log only)
-
--   see quiz prep from homeworks
-
-    -   based on material through homework turned in today
-    -   idea is get feedback from Kirsten and have quiz done by Tuesday
-
--   not supposed to be hard, expect will take \~ 1 hour
-
-    -   no time limit but
-    -   if score doesn't reflect what you know you can talk to me afterwards and take an "oral quiz" through conversation
-
-Next homework will be up this afternoon...
