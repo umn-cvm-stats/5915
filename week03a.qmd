@@ -302,4 +302,3 @@ ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
 ## This generates a simple R script with the code from this file.
 # knitr::purl("week03a.qmd", documentation=1)
 ```
-
