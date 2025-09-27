@@ -138,8 +138,8 @@ The correlation within each of the two populations is stronger than the overall 
 
 Coding notes: within `umncvmstats`,
 
-* use `|` to do analyses by a subgroup variable
-* use `combine_tests` to combine results together into one table
+-   use `|` to do analyses by a subgroup variable
+-   use `combine_tests` to combine results together into one table
 
 ```{r}
 combine_tests(
@@ -171,7 +171,6 @@ Should be familiar, consider the admissions and deer stories...
 Consider the earlier plots.
 
 ::: {.content-hidden unless-format="revealjs"}
-
 ```{r}
 #| fig.width: 8
 #| fig.height: 4
@@ -190,7 +189,6 @@ p4 <- ggplot(possum) + aes(population, total_len) +
 #  patchwork::plot_layout(widths=c(1,1,0.3, 0.3))
 p1 | p2
 ```
-
 :::
 
 # Diagnostic Plots
