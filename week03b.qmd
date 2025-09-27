@@ -12,6 +12,9 @@ format-links:
     href: week03b.qmd
     icon: file-text
 engine: knitr
+execute: 
+  echo: true
+  warning: false
 ---
 
 ```{r}
