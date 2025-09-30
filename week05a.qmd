@@ -49,7 +49,7 @@ amu2 <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A
 
 ## About "resampling" methods.
 
--   We'll be using "resampling" methods" to introduce statistical inference.
+-   We'll be using "resampling" methods to introduce statistical inference.
 -   These are extraordinarily powerful, and many people find them more intuitive than traditional methods, but in our fields the traditional methods are most common.
 -   We're introducing them because they help us understand the ideas more clearly than by starting with the traditional methods.
 
@@ -128,6 +128,8 @@ Why not?
 
 Still have 14 large, 17 medium, and 19 with protocols, but proportions change.
 
+Now (most likely) a smaller difference...
+
 ```{r}
 #| echo: false
 amu_permuted1 <- amu2 |> mutate(Size = sample(Size))
@@ -137,24 +139,56 @@ amu_count1 <- amu_permuted1 |> count(Size, AntimicrobialProtocols) |>
   select(-AntimicrobialProtocols)
 amu_diff1 <- tibble(Size="Difference", proportion=diff(rev(amu_count1$proportion)))
 bind_rows(amu_count1, amu_diff1) |>
-  as_gt() |> fmt_number("proportion", decimals=3) |>
+  gt() |> fmt_number("proportion", decimals=3) |>
   tab_options(table.font.size = "100%") |>
   sub_missing(missing_text="") |>
-  tab_header("Proportion with Antibiotic Protocols, by Size")
+  tab_header("Randomly Permuted Proportions, by Size")
 ```
 
-Now (most likely) a smaller difference...
 
 What do you get, though?
 
-## The "expected" test statistic
 
-We get a range of expected test statistics.
+::: {.content-hidden unless-format="html"}
+
+*Run this code, and don't worry about how it works...*
+
+```{r}
+#| eval: false
+library(conflicted)
+library(tidyverse)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::select)
+amu2 <- readxl::read_excel(here::here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, Size, AntimicrobialProtocols) |> 
+  filter(Size!="Small")
+amu_permuted1 <- amu2 |> mutate(Size = sample(Size))
+amu_count1 <- amu_permuted1 |> count(Size, AntimicrobialProtocols) |>
+  mutate(N=sum(n), proportion=n/N, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes") |>
+  select(-AntimicrobialProtocols)
+amu_diff1 <- tibble(Size="Difference", proportion=diff(rev(amu_count1$proportion)))
+bind_rows(amu_count1, amu_diff1) |>
+  gt() |> fmt_number("proportion", decimals=3) |>
+  tab_options(table.font.size = "100%") |>
+  sub_missing(missing_text="") |>
+  tab_header("Randomly Permuted Proportions, by Size")
+```
+:::
+
+
+
+## The "expected" test statistic
+```{r}
+#| echo: false
+N <- 1000
+```
+I'll do this random resampling `r N` times; here's a histogram showing those result, with a range of expected test statistics.
 
 ```{r}
 #| echo: false
-
-diffs <- replicate(1000, {
+set.seed(16)
+diffs <- replicate(N, {
 amu_permuted1 <- amu2 |> mutate(Size = sample(Size))
 amu_count1 <- amu_permuted1 |> count(Size, AntimicrobialProtocols) |>
   mutate(N=sum(n), proportion=n/N, .by=Size) |>
@@ -163,9 +197,19 @@ amu_count1 <- amu_permuted1 |> count(Size, AntimicrobialProtocols) |>
 diff(rev(amu_count1$proportion))
 })
 tmp <- tibble(diff=diffs)
-
-ggplot(tmp) + aes(diffs) + geom_histogram(binwidth = 0.05, boundary=0) +
-  geom_vline(xintercept=c(-.445, .445))
+tmpx <- count(tmp, diff) |> arrange(diff) |>
+  mutate(p=sprintf("%0.0f%%", n/sum(n)*100))
+mm <- median(tmpx$diff)
+ww <- min(tmpx |> mutate(dx=diff-lag(diff)) |> pull(dx),
+          na.rm=TRUE)
+ggplot(tmp) + aes(diffs) + 
+  geom_histogram(binwidth = ww/2, center=mm) +
+  geom_text(aes(x=diff, y=n, label=n), data=tmpx, size=8,
+            vjust=-0.3,
+            size.unit = "pt") +
+  geom_vline(xintercept=c(-.445, .445)) +
+  labs(y="Count of permuted differences", 
+       x="permuted difference between group")
 ```
 
 ## How surprising?
@@ -174,10 +218,12 @@ How surprised would you be to observe a difference of 44.5 percentage points, if
 
 ```{r}
 #| include: false
-tmp |> summarize(n=sum(abs(diff) > 0.445), N=n(), p=n/N)
+tmpp <- tmp |> summarize(n=sum(abs(diff) > 0.445), N=n(), p=n/N)
+pnum <- sprintf("%d/%d", tmpp$n, tmpp$N)
+ptxt <- sprintf("%0.1f", tmpp$p*100)
 ```
 
--   only about 2.1% of the time did we observed a difference that large
+-   only about `r ptxt`% of the time did we observed a difference that large (in `r pnum` simulations)
 
 What does that mean?
 
@@ -185,11 +231,16 @@ What does that mean?
 
 ## Direction of Evidence
 
+Which of these described what we just did?
+
 -   P(observing test statistic \| null is true)
 
 Or...
 
 -   P( null is true \| observed test statistic)
+
+*Time for discussion...*
+
 
 # Recap
 
@@ -247,36 +298,46 @@ ggplot(goats2, mapping=aes(x=trt, y=ADG)) +
   geom_beeswarm()
 ```
 
-What is test statistic?
+What could we use as atest statistic?
 
-What is null hypothesis?
+What would the null hypothesis be?
 
 ## computing test statistic
 
 ```{r}
-goats2 |> summarize(n=n(), meanADG=mean(ADG), .by=trt) |>
+#| echo: false
+tmp <- goats2 |> summarize(n=n(), meanADG=mean(ADG), .by=trt) 
+tmp |> bind_rows(tibble(trt="Difference", meanADG=diff(tmp$meanADG))) |>
   as_gt() |> fmt_number("meanADG", decimals=3) |>
-  tab_options(table.font.size = "100%")
+  sub_missing(missing_text="") |>
+  tab_options(table.font.size = "100%") |>
+  tab_header("Means of actual data")
 ```
 
-The test statistic is the difference in the averages, so 0.008.
+I'll choose the difference in the averages as my test statistic, so 0.008.
 
-But how often would we expect that if the null hypothesis were true?
+How often would we expect that if the null hypothesis were true?
 
 ## simulate sampling distribution once
 
 ```{r}
+#| echo: false
 tmp <- goats2 |> mutate(trt=sample(trt)) |>
    summarize(n=n(), meanADG=mean(ADG), .by=trt)
-tmp
-diff(tmp$meanADG)
+tmp |> bind_rows(tibble(trt="Difference", meanADG=diff(tmp$meanADG))) |>
+  as_gt() |> fmt_number("meanADG", decimals=3) |>
+  sub_missing(missing_text="") |>
+  tab_options(table.font.size = "100%") |> 
+  tab_header("Means of permuted data")
 ```
 
 ## simulate sampling distribution many times
 
 ```{r}
 #| echo: false
-diffsim <- replicate(1000, {
+set.seed(12)
+N <- 1000
+diffsim <- replicate(N, {
   sim1 <- goats2 |> mutate(trt=sample(trt)) |>
     summarize(meanADG=mean(ADG), .by=trt)
   diff(sim1$meanADG)
@@ -286,9 +347,12 @@ ggplot(tmp, mapping=aes(x=diff)) + geom_histogram(bins=30) +
   geom_vline(xintercept=c(-0.0078, +0.0078))
 ```
 
+
 ```{r}
 #| include: false
-tmp |> summarize(p=mean(abs(diff) > 0.0078))
+tmp |> summarize(n = sum(abs(diff) > 0.0078),
+                 N=n()) |>
+  mutate(p=n/N)
 ```
 
 -   We see differences larger than 0.008 in 31% of our simulations,

@@ -10,6 +10,8 @@ From our two texts:
 
 Selected articles on improving interpretation and use of *p*-values. Most links are through [lib.umn.edu](http://www.lib.umn.edu), you may have to log in. Also see the library page on [using a bookmark to log in](https://www.lib.umn.edu/services/remote-access#s-41441).
 
+-   **2025 article in JVIM**: Weng H-Y, Messam LLM. **Reporting and interpreting statistical results in veterinary medicine: Calling for change.** *J Vet Intern Med*. 2025; 39(1):e17258. doi:[10.1111/jvim.17258](https://doi.org/10.1111/jvim.17258 "Link to external resource: 10.1111/jvim.17258")
+
 -   Nature article on [Scientific Method: Statistical Errors](https://www-nature-com.ezp2.lib.umn.edu/articles/506150a); "*P* values, the 'gold standard' of statistical validity, are not as reliable as many scientists assume..."
 
 -   [Editorial in Nature](https://www.nature.com/articles/d41586-019-00874-8) (2019) about "ditching statistical significance"
