@@ -104,6 +104,7 @@ ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) +
 ```
 
 ::: {.content-hidden unless-format="revealjs"}
+
 ------------------------------------------------------------------------
 :::
 
@@ -305,7 +306,7 @@ ggplot(data=possum, mapping=aes(scale(foot_len), scale(total_len))) +
   theme(aspect.ratio=1, legend.position="none")
 ```
 
-## "Least squares" fit  {.nostretch}
+## "Least squares" fit {.nostretch}
 
 -   y = beta_0 + beta_1 \* x + e
 
