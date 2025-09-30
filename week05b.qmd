@@ -1,0 +1,377 @@
+---
+title: "Confidence Intervals"
+format:
+  html: default
+  revealjs:
+    output-file: week05b_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week05b.qmd
+    icon: file-text
+  - text: Wildlife Data
+    href: "data/AMU_wildlife_survey_v1.xlsx"
+    icon: file-bar-graph
+  - text: Goat Diet Data
+    href: "data/fishoilgoats.xlsx"
+    icon: file-bar-graph    
+engine: knitr
+execute: 
+  echo: false
+  warning: false
+---
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(readxl)
+library(here)
+library(gt)
+library(umncvmstats)
+conflicts_prefer(dplyr::filter, dplyr::select, 
+                 dplyr::lag, umncvmstats::as_gt)
+```
+
+# Review of Hypothesis Testing 
+
+## The process
+
+-   Test Statistic
+-   Null vs Alternative Hypothesis
+-   Sampling Variability
+-   Compute and Compare
+-   Interpret...
+
+## Terminology
+
+-   *p*-value: the probability of obtaining data as extreme or more extreme than our actual sample data, assuming the null hypothesis is true.
+    -   "extreme"? favorable to the alternative hypothesis
+    -   "data"? as summarized by a test statistic
+
+## Interpretation
+
+-   smaller p-value: evidence in favor of the alternative
+
+-   larger p-value: data is compatible with null hypothesis
+
+    -   but might be compatible with alternative too..
+
+## Significance Testing
+
+Don't have to make a decision! But if you want to...
+
+-   set a predefined level of evidence you want (ie, p<0.05)
+    -   this is the **significance level**, denoted with alpha
+    -   that is, we set alpha=0.05
+-   make a decision based on that cutoff
+    -   "Reject" null hypothesis if p < alpha
+    -   "Fail to reject" null hypothesis if p > alpha
+    -   **statistically significant** just means that p < alpha
+
+# Review stories...
+
+```{r}
+#| include: false
+amu2 <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, Size, AntimicrobialProtocols) |> 
+  filter(Size!="Small")
+# ## eventually we'll do this...
+# one_proportion_inference(AntimicrobialProtocols ~ Size, data=amu2)
+# two_proportion_inference(AntimicrobialProtocols ~ Size, data=amu2)
+goats2 <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
+  mutate(ADG = (bw6 - bw0) / 180) |>
+  filter(trt %in% c("fiofio", "rpfrpf")) |>
+  mutate(trt=factor(trt) |> fct_recode("FIO"="fiofio", "RPF"="rpfrpf"))
+
+```
+
+## Antimicrobial Protocols
+Is the size of the facility associated with whether or not they have antimicrobial protocols?
+
+```{r}
+#| fig.width: 6
+#| fig.height: 2
+amu_p <-amu2 |> count(Size, AntimicrobialProtocols) |>
+  mutate(N=sum(n), p=n/N, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes")
+ggplot(amu_p, mapping=aes(x=Size, y=p)) +
+  geom_col() + coord_flip() +
+  geom_text(aes(label=sprintf("%0.0f%%\n%d/%d", p*100, n, N)), hjust=0.5, nudge_y=0.06) +
+  scale_y_continuous(labels=scales::label_percent(), name="Percent with Antimicrobial Protocols", limits=c(0,1))
+```
+
+-   observed a difference of 45 percentage points
+-   using permutation test, got p-value of about 0.03
+-   This is evidence that the size of the center is associated with usage of antimicrobial protocols.
+
+## Goat Diet and Kid Growth
+```{r}
+#| echo: false
+#| fig.width: 6
+#| fig.height: 2
+box1 <- ggplot(goats2, mapping=aes(x=trt, y=ADG)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm() +
+  coord_flip()
+box1
+goats2 |> summarize(n=n(), mean_ADG=mean(ADG), sd_ADG=sd(ADG), .by=trt) |>
+  as_gt() |>
+  fmt_number(c("mean_ADG", "sd_ADG"), decimals=3) |>
+  tab_options(table.font.size = "100%")
+```
+
+-   observed an average difference of 0.008
+-   using permutation test, got p-value of about 0.31
+-   We don't have evidence (yet) that there's an association.
+
+# Confidence interval
+
+## Big idea:
+
+-   In our last example we had a "large" p-value, so data is compatible with no difference
+
+-   but could also be compatible with a difference!
+
+*What values for the difference (in the population) would be believable?*
+
+Also ...
+
+*What values for the treatment means (in the population) would be believable?*
+
+## Sampling variability
+
+Remember the idea of sampling variability...
+
+-   Each potential sample will be different, so we'll get a different sample mean each time. We call this the *sampling distribution* of the sample mean.
+
+. . .
+
+We only observed one sample mean (for each group)...
+
+-   But that sample mean is hopefully "close" to the population mean.
+
+-   The sampling distribution of our sample mean describes how close.
+
+. . .
+
+To make inference about the population mean...
+
+-   Using information about the sampling distribution of our sample mean, 
+
+-   what values for the population mean are plausible given our sample mean?
+
+## Using resampling...
+
+-   Assuming the sample is representative of the population, we can resample *from the observed data* to estimate the sampling variability.
+-   That is, pretend the sample is really the population, take a bunch of samples from the sample, and calculate the mean of each.
+-   This is called the *bootstrap*.
+-   Feels like we're "lifting ourselves up by our bootstraps" by using observed data, but is well supported by theory. 
+
+*Though to do it right, it can be more complicated than the book makes it sound.*
+
+## Let's try it for each mean separately
+
+First for RPF group...
+
+-   the sample mean was 0.118.
+
+```{r}
+#| echo: false
+goats2_RPF <- goats2 |> filter(trt=="RPF")
+goats2_FIO <- goats2 |> filter(trt=="FIO")
+
+bmeans <- replicate(5, {
+  boot.rows <- sample(nrow(goats2_RPF), replace=TRUE)
+  new_sample <- goats2_RPF[boot.rows,]
+  mean(new_sample$ADG)
+})
+list5 <- paste(sprintf("%0.4f", sort(bmeans)), collapse=", ")
+```
+
+-   five bootstrap means are... `r list5`
+
+```{r}
+#| include: false
+boot.means <- tibble(
+  RPF = replicate(1000, {
+    boot.rows <- sample(nrow(goats2_RPF), replace=TRUE)
+    new_sample <- goats2_RPF[boot.rows,]
+    mean(new_sample$ADG)
+  }),
+  FIO = replicate(1000, {
+    boot.rows <- sample(nrow(goats2_FIO), replace=TRUE)
+    new_sample <- goats2_FIO[boot.rows,]
+    mean(new_sample$ADG)
+  })
+) |> mutate(Diff=RPF-FIO)
+boot.means.long <- boot.means |> select(RPF, FIO) |>
+  pivot_longer(c(RPF, FIO), names_to="trt", values_to="ADG")
+```
+
+## bootstrapped means
+
+as histograms...
+
+```{r}
+#| echo: false
+#| fig.width: 7
+#| fig.height: 4
+ggplot(data=boot.means.long,
+       mapping=aes(ADG)) + 
+  geom_histogram() +
+  facet_wrap(~trt)
+```
+
+as boxplots...
+
+```{r}
+#| echo: false
+box2 <- ggplot(boot.means.long, mapping=aes(x=trt, y=ADG)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm(alpha=0.05) +
+  coord_flip()
+box2
+```
+
+## compare to data of GR2 means
+
+```{r}
+#| echo: false
+#| fig.width: 7
+#| fig.height: 7
+p1 <- box1 + labs(title="Sample Data") + ylim(c(0.07, 0.15))
+p2 <- box2 + labs(title="Bootstrap means") + ylim(c(0.07, 0.15))
+p1/p2
+```
+
+Why are the bootstrapped means less variable than the sample data?
+
+## Standard Deviation vs Standard Error
+
+Compare SD of the data with SD of the bootstrap means.
+```{r}
+#| echo: false
+tmp <- bind_rows(goats2 |> mutate(data="data"),
+                 boot.means.long |> mutate(data="bootstrap"))
+tmp |> summarize(mean=mean(ADG), SD=sd(ADG), .by=c(data, trt)) |>
+  gt(groupname_col = "data", row_group_as_column = TRUE) |>
+  fmt_number(c("mean", "SD"), decimals=3) |>
+  tab_options(table.font.size = "100%")
+```
+
+The standard deviation of the sampling distribution of a statistic is called the **standard error**.
+
+-   The standard deviation (of a sample) tells us about the range of the data.
+-   The standard error (of a sample mean) tells us about how precisely we've can estimate the population mean.
+
+## so what are believable values for the population means?
+
+-   say we want to be 95% confident our interval includes population mean
+-   intuitive answer: take middle 95% of bootstrap means!
+    -   (works well in simple cases, sometimes more complexity needed)
+
+```{r}
+#| echo: false
+tmp1 <- goats2 |> group_by(trt) |> summarize(mean=mean(ADG))
+tmp2 <- boot.means.long |> group_by(trt) |>
+  summarize(lwr95=quantile(ADG, 0.025),
+            upr95=quantile(ADG, 0.975))
+out1 <- full_join(tmp1, tmp2, by="trt")
+out1 |> as_gt() |>
+  fmt_number(c("mean", "lwr95", "upr95"), decimals=3) |>
+  tab_options(table.font.size = "100%")
+
+m1 <- out1$mean[1]
+lwr1 <- out1$lwr95[1]
+upr1 <- out1$upr95[1]
+
+ci1 <- sprintf("%0.3f (95%% CI: %0.3f, %0.3f)", 
+               out1$mean[1], out1$lwr95[1], out1$upr95[1])
+ci2 <- sprintf("%0.3f (95%% CI: %0.3f, %0.3f)", 
+               out1$mean[2], out1$lwr95[2], out1$upr95[2])
+```
+
+Writing confidence intervals; usually prefer commas rather than dash.
+
+-   The mean ADG for the FIO group was `r ci1`.
+-   The mean RPF for the RPF group was `r ci2`.
+
+That is, the sample mean for FIO was `r m1` and so we are 95% confident the population mean is between `r lwr1` `r upr1`.
+
+This is not about the data! Using the rule of thumb, 95% of the RPF data will be between 0.090 and 0.146 (0.118 ± 2 × 0.014).
+
+```{r}
+#| echo: false
+#| fig.width: 8
+#| fig.height: 3
+p1a <- (p1 %+% goats2_FIO) + geom_hline(yintercept=c(0.090, 0.146), col="red") +
+  ggtitle("Sample Data (red lines estimate 95% of data)")
+tmpd <- boot.means.long |> filter(trt=="FIO")
+p2a <- (p2 %+% tmpd) + geom_hline(yintercept=c(lwr1, upr1), col="red") +
+  ggtitle("Bootstrap means (red lines at 95% CI)")
+p1a / p2a
+```
+
+## what about for the difference in means?
+
+```{r}
+#| echo: false
+#| fig.width: 7
+#| fig.height: 4
+tmp3 <- boot.means |> summarize(lwr95=quantile(Diff, 0.025),
+                        upr95=quantile(Diff, 0.975)) |>
+  mutate(mean=diff(out1$mean), trt="Diff")
+ggplot(data=boot.means, mapping=aes(x=Diff)) + geom_histogram(bins=30) +
+  geom_vline(xintercept=c(tmp3$lwr95, tmp3$upr95))
+```
+
+Putting all in one table...
+
+```{r}
+#| echo: false
+bind_rows(out1, tmp3) |> as_gt() |>
+  fmt_number(c("mean", "lwr95", "upr95"), decimals=3) |>
+  tab_options(table.font.size = "100%")
+```
+
+-   Tells the same story as the p-value!
+    -   (No difference is plausible.)
+-   Any difference between -0.005 and +0.022 is plausible.
+
+## interpreting a confidence interval
+
+-   loosely... the range of plausible values for the value of interest
+
+-   formally... if we took many new samples, and computed a 95% CI for each, then 95% of those samples would include the true mean
+
+But ...
+
+-   can't say that there's a 95% probability that the CI includes the mean
+
+## what is probability?
+
+-   traditional definition: how often does a random thing happen in the long run
+    -   called "frequentist"
+-   Also a "Bayesian" definition, about how likely *we think* something may be
+
+## Contrast...
+
+-   what is probability Twins win a randomly selected playoff game?
+-   what is probability Twins win yesterday's playoff game?
+
+or...
+
+-   what is probability it rains on a randomly selected day like this?
+-   what is probability that it rains today?
+
+## Back to CIs
+
+-   So can say that *the process* will capture true mean 95% of the time...
+
+-   But this particular sample either did or didn't (we don't know)
+
+    -   The word **confidence** refers to that kind of uncertainty.
