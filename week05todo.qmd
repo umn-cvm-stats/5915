@@ -1,0 +1,256 @@
+---
+title: "Homework 5"
+---
+
+# Reading
+
+-   IMS text [Chapter 11](https://openintro-ims.netlify.app/foundations-randomization) and [Chapter 12](https://openintro-ims.netlify.app/foundations-bootstrapping), and also [Section 19.1](https://openintro-ims.netlify.app/inference-one-mean#sec-boot1mean); see in particular
+
+    -   11.1, which has an example similar to what we did in class
+
+    -   12.1, which has an example of a confidence interval
+
+    -   11.4 and 12.4, which have summaries of the conceptual ideas of p-values and confidence intervals and how to use sampling processes to form and understand the conclusions.
+
+    -   19.1, which applies bootstrap to numerical data and considers SD vs SE.
+
+-   [MDSR text Chapter 9](https://mdsr-book.github.io/mdsr3e/09-foundations.html); see in particular,
+
+    -   the introductory paragraphs to the whole chapter and also to section 9.1
+
+    -   section 9.7 on the [perils of p-values](https://mdsr-book.github.io/mdsr3e/09-foundations.html#sec-p-perils).
+
+-   See these [additional resources](week05resources.qmd) too.
+
+# Suggested Exercises
+
+From the IMS book, [Chapter 11 Exercises](https://openintro-ims.netlify.app/foundations-randomization.html#chp11-exercises)
+
+-   Exercise 11.7 walks you through some potential conclusions and then a randomization test. 
+
+From the IMS book, [Chapter 12 Exercises](https://openintro-ims.netlify.app/foundations-bootstrapping.html#chp12-exercises)
+
+-   Exercise 12.1. I didn't focus on notation in class; see [12.1.1](https://openintro-ims.netlify.app/foundations-bootstrapping.html#observed-data).
+
+-   Exercise 12.5
+
+-   Exercise 12.7
+
+See answers in the [IMS Appendix](https://openintro-ims.netlify.app/exercise-solutions.html) for these exercises.
+
+# To Turn In...
+
+## Part 1) Heart Transplants (Hypothesis Testing)
+
+(This is based on [IMS Exercise 11.8](https://openintro-ims.netlify.app/foundations-randomization.html#chp11-exercises).)
+
+The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was designated an official heart transplant candidate, meaning that they were gravely ill and would most likely benefit from a new heart. Some patients got a transplant (the treatment group) and some did not (the control group). The survival status of the patients was recorded (alive or dead). ([Turnbull, Brown, and Hu 1974](https://openintro-ims.netlify.app/references#ref-Turnbull+Brown+Hu:1974))
+
+Here is a 2x2 table of the results:
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(umncvmstats)
+d <- openintro::heart_transplant |> 
+  count(transplant, survived) |>
+  pivot_wider(names_from=survived, values_from=n)
+d |> as_gt()
+```
+
+One test statistic you might use to answer this question is the absolute difference in proportion survival between the two groups.
+
+1.  Compute the value of this test statistic.
+
+2.  What are the null and alternate hypotheses?
+
+To test this hypothesis, I randomized the treatment status of all the individuals in the data set, calculated the new test statistic, and repeated 1000 times.
+
+3.  Explain (in 1-3 sentences) why assuming that the null hypothesis is true allows one to randomize the treatment status like this. (Hint: See [11.1.2](https://openintro-ims.netlify.app/foundations-randomization.html#variability-of-the-statistic).)
+
+4.  Here is a histogram of the simulation results. Why is it centered around 0?
+
+5.  Considering your answer to #1 (the value of the test statistic), what does the histogram suggest about the effectiveness of heart transplants, and why?
+
+```{r}
+#| echo: false
+#| fig.width: 6
+#| fig.height: 2.5
+dosim <- FALSE
+if(dosim) {
+  set.seed(15)
+  ps <- replicate(1000, {
+    foo <- openintro::heart_transplant |>
+      mutate(transplant=sample(transplant)) |>
+      count(transplant, survived) |>
+      pivot_wider(names_from=survived, values_from=n) |>
+      mutate(p=alive/(alive+dead))
+    diff(foo$p)
+  })
+  ps <- tibble(p=ps)
+  write_rds(ps, file="hw05sim.rds")
+}
+ps <- read_rds("hw05sim.rds")
+ggplot(ps) + aes(p) + 
+  geom_histogram(binwidth = 0.044, center=0.0107) +
+  labs(x="difference in randomized proportions of deceased\nbetween treatment and control")
+```
+
+*Note: A more sophisticated analysis is really needed here; the original article explains why.*
+
+> Since the transplantations are not done on a randomized basis, the data constitute what has been called by Wold an observational study. The control group to be used as a basis for comparing survival experience among transplanted patients is not at all clear. In previous publications, \[the authors\] used as the control group those patients selected for surgery who did not receive a heart. ... This was not a fair control group since the principal reason a transplant candidate does not receive a heart is that he dies before a donor can be found. The analyses presented in this article were developed to take care of this bias, to provide a fair assessment of the extension of lifetime effected through heart transplantation."
+
+## Part 2) Heart Transplants (Confidence Intervals)
+
+Let's look at how long the 24 who got the treatment and survived actually lived.
+
+Here's a boxplot (with beeswarmed points) of their survival time, in years.
+
+```{r}
+#| echo: false
+#| message: false
+#| fig.height: 1.5
+#| fig.width: 6
+#ggplot(openintro::heart_transplant) + 
+#  aes(survived, survtime) + geom_boxplot() + facet_wrap(~transplant)
+x <- openintro::heart_transplant |> 
+  filter(transplant=="treatment" & survived=="alive") |>
+  mutate(survtime=survtime/365.25)
+ggplot(x) + aes(x=survtime, y=1) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm(spacing=3) +
+  hide_y_axis() +
+  labs(x="Survival Time (years)")
+```
+
+Here's a histogram of the same data.
+
+```{r}
+#| echo: false
+#| fig.height: 2
+#| fig.width: 6
+ggplot(x) + aes(survtime) +
+  geom_histogram(binwidth=0.5, boundary=0) +
+  labs(x="Survival Time (years)")
+```
+
+I then took 1000 bootstrap samples from this data, and calculate the means for each, and displayed them in a histogram.
+
+```{r}
+#| echo: false
+#| fig.height: 2
+#| fig.width: 6
+set.seed(20)
+bb <- replicate(1000, mean(sample(x$survtime, replace=TRUE)))
+ggplot() + aes(bb) +
+  geom_histogram(binwidth=0.125, boundary=0) +
+  labs(x="Mean Survival Time (years)\nof Bootstrapped Samples") +
+  xlim(0,5)
+```
+
+Estimate the following from visual assessment of these plots, and briefly share your reasoning for each.
+
+1.  the mean survival time
+
+2.  the standard deviation of the survival time
+
+3.  a range that includes 95% of the survival times of these patients
+
+4.  the standard error of the mean survival time
+
+5.  a 95% confidence interval for the mean survival time
+
+Additionally,
+
+6.  Explain why the variability in the third plot (the histogram from the bootstrap) is less than the variability in the second plot (the histogram of the data).
+
+7.  Explain the difference between your answer in #3 (95% of the survival times) and your answer in #5 (95% confidence interval). Which would a potential patient be more interested in?
+
+## Part 3) Interpreting bootstrap distributions
+
+*Based on [IMS Exercise 12.6](https://openintro-ims.netlify.app/foundations-bootstrapping#sec-chp12-exercises).*
+
+Each of the following three bootstrap distributions was created using a different sample. Each sample had the exactly same proportion of successes (p=0.4) but a different sample size. For each, I'll ask what values of the population proportion are plausible.
+
+```{r}
+#| echo: false
+set.seed(18)
+s1 <- rbinom(1000, 10, 0.4)/10
+s2 <- rbinom(1000, 35, 0.4)/35
+s3 <- rbinom(1000, 100, 0.4)/100
+
+hist1 <- function(s, ...) {
+  ggplot() + aes(x=s) + 
+    geom_histogram(..., center=0.5) + 
+    labs(x=NULL, y=NULL) + 
+    scale_y_continuous(expand=expansion(mult=c(0,0.04))) + 
+    scale_x_continuous(breaks=seq(0,1,by=0.1), limits=c(-0.01,1.01)) 
+}  
+```
+
+1.  The first sample had n=10, with 4 successes and 6 failures, so the sample proportion was 0.4. Below is a histogram of 1000 bootstrapped proportions from this sample. Which of the following are plausible values for the population proportion?
+
+    -   p=0.05? p=0.25? p=0.45? p=0.55? p=0.75?
+
+```{r}
+#| echo: false
+#| warning: false
+#| fig.width: 6
+#| fig.height: 3
+hist1(s1, binwidth=0.05) + ggtitle("Bootstrapped proportions, from a sample of n=10")
+```
+
+2.  The second sample had n=35, with 14 successes and 21 failures, so the sample proportion was 0.4. Below is a histogram of 1000 bootstrapped proportions from this sample. Which of the following are plausible values for the population proportion?
+
+    -   p=0.05? p=0.25? p=0.45? p=0.55? p=0.75?
+
+```{r}
+#| echo: false
+#| warning: false
+#| fig.width: 6
+#| fig.height: 3
+hist1(s2, binwidth=0.06) + ggtitle("Bootstrapped proportions, from a sample of n=35")
+```
+
+3.  The third sample had n=100, with 40 successes and 60 failures, so the sample proportion was 0.4. Below is a histogram of 1000 bootstrapped proportions from this sample. Which of the following are plausible values for the population proportion?
+
+    -   p=0.05? p=0.25? p=0.45? p=0.55? p=0.75?
+
+```{r}
+#| echo: false
+#| warning: false
+#| fig.width: 6
+#| fig.height: 3
+hist1(s3, binwidth=0.03) + ggtitle("Bootstrapped proportions, from a sample of n=100")
+```
+
+4.  Explain in 1-3 sentences why the spread of these three histograms changes.
+
+## Part 4) Interpreting p-values
+
+Are each of the following claims correct, or not? Explain in 1-2 sentences.
+
+1.  p=0.02, so given our data, there is a 2% chance that the null hypothesis is true.
+
+2.  p=0.02, so assuming the null hypothesis is true, there is a 2% chance of observing data as extreme as our observed data.
+
+3.  p=0.02, so we have evidence to reject the null hypothesis at the 0.05 significance level.
+
+4.  p=0.30, so we have evidence to accept the null hypothesis at the 0.05 significance level.
+
+5.  p=0.30, so we found no difference between the groups.
+
+## Part 5) Interpreting confidence intervals
+
+*This is mostly [IMS Exercise 12.8](https://openintro-ims.netlify.app/foundations-bootstrapping#sec-chp12-exercises).*
+
+**Waiting at an ER.** An independent group evaluated a local emergency room, and reported a 95% confidence interval for the mean waiting time at an emergency room (ER) of (128 minutes, 147 minutes). Answer the following questions based on this interval. *You can assume that the group's methods are appropriate.*
+
+1.  A local newspaper had claimed that the average waiting time at this ER exceeds 3 hours (180 minutes). Is this claim supported by the confidence interval? Explain your reasoning.
+
+2.  The Dean of Medicine at this hospital had claimed that the average wait time is 2.2 hours (132 minutes). Is this claim supported by the confidence interval? Explain your reasoning.
+
+3.  Without actually calculating the interval, determine if the claim of the Dean from part (b) would be supported based on a 99% confidence interval. *Hint: consider a histogram of the bootstrapped means. How does a 99% CI compare with a 95% CI?*
+
+4.  You happen to go to the emergency room, and only have to wait about 45 minutes! Does this cause you to doubt this confidence interval?
