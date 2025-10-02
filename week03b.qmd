@@ -32,7 +32,7 @@ conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 # Data sets
 
 -   Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
--   Data set 2: <a href="http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv" download>Albumin Level and Renal Disease</a>
+-   Data set 2: [Albumin Level and Renal Disease](%22http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv%22)
 
 # Plotting Mean/SD
 
@@ -43,7 +43,7 @@ Data from a [PLOS ONE paper](https://doi.org/10.1371/journal.pone.0310220): Preg
 ```{r}
 #| message: false
 goats <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
-  mutate(ADG = (bw6 - bw0) / 180) |>
+  mutate(ADG = (bw6 - bw0) / 180 * 1000) |>
   mutate(trt=factor(trt))
 skim(goats)
 ```

@@ -145,12 +145,9 @@ bind_rows(amu_count1, amu_diff1) |>
   tab_header("Randomly Permuted Proportions, by Size")
 ```
 
-
 What do you get, though?
 
-
 ::: {.content-hidden unless-format="html"}
-
 *Run this code, and don't worry about how it works...*
 
 ```{r}
@@ -176,13 +173,13 @@ bind_rows(amu_count1, amu_diff1) |>
 ```
 :::
 
-
-
 ## The "expected" test statistic
+
 ```{r}
 #| echo: false
 N <- 1000
 ```
+
 I'll do this random resampling `r N` times; here's a histogram showing those result, with a range of expected test statistics.
 
 ```{r}
@@ -241,7 +238,6 @@ Or...
 
 *Time for discussion...*
 
-
 # Recap
 
 ## Test Statistic
@@ -290,7 +286,7 @@ Is the average daily gain of the kid associated with the diet of the mother?
 ```{r}
 #| echo: false
 goats2 <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
-  mutate(ADG = (bw6 - bw0) / 180) |>
+  mutate(ADG = (bw6 - bw0) / 180 * 1000) |>
   filter(trt %in% c("fiofio", "rpfrpf")) |>
   mutate(trt=factor(trt) |> fct_recode("FIO"="fiofio", "RPF"="rpfrpf"))
 ggplot(goats2, mapping=aes(x=trt, y=ADG)) +
@@ -298,7 +294,7 @@ ggplot(goats2, mapping=aes(x=trt, y=ADG)) +
   geom_beeswarm()
 ```
 
-What could we use as atest statistic?
+What could we use as a test statistic?
 
 What would the null hypothesis be?
 
@@ -307,14 +303,16 @@ What would the null hypothesis be?
 ```{r}
 #| echo: false
 tmp <- goats2 |> summarize(n=n(), meanADG=mean(ADG), .by=trt) 
-tmp |> bind_rows(tibble(trt="Difference", meanADG=diff(tmp$meanADG))) |>
-  as_gt() |> fmt_number("meanADG", decimals=3) |>
+gdiff <- abs(diff(tmp$meanADG))
+gdifftxt <- sprintf("%0.1f", gdiff)
+tmp |> bind_rows(tibble(trt="Difference", meanADG=gdiff)) |>
+  as_gt() |> fmt_number("meanADG", decimals=1) |>
   sub_missing(missing_text="") |>
   tab_options(table.font.size = "100%") |>
   tab_header("Means of actual data")
 ```
 
-I'll choose the difference in the averages as my test statistic, so 0.008.
+I'll choose the difference in the averages as my test statistic, so `r gdifftxt` grams/day.
 
 How often would we expect that if the null hypothesis were true?
 
@@ -325,7 +323,7 @@ How often would we expect that if the null hypothesis were true?
 tmp <- goats2 |> mutate(trt=sample(trt)) |>
    summarize(n=n(), meanADG=mean(ADG), .by=trt)
 tmp |> bind_rows(tibble(trt="Difference", meanADG=diff(tmp$meanADG))) |>
-  as_gt() |> fmt_number("meanADG", decimals=3) |>
+  as_gt() |> fmt_number("meanADG", decimals=1) |>
   sub_missing(missing_text="") |>
   tab_options(table.font.size = "100%") |> 
   tab_header("Means of permuted data")
@@ -344,19 +342,19 @@ diffsim <- replicate(N, {
 })
 tmp <- tibble(diff=diffsim)
 ggplot(tmp, mapping=aes(x=diff)) + geom_histogram(bins=30) +
-  geom_vline(xintercept=c(-0.0078, +0.0078))
+  geom_vline(xintercept=c(-gdiff, +gdiff))
 ```
-
 
 ```{r}
 #| include: false
-tmp |> summarize(n = sum(abs(diff) > 0.0078),
+ppp <- tmp |> summarize(n = sum(abs(diff) > gdiff),
                  N=n()) |>
-  mutate(p=n/N)
+  mutate(p=n/N) |>
+  mutate(x=sprintf("%d/%d (%0.1f%%)", n, N, p*100))
 ```
 
--   We see differences larger than 0.008 in 31% of our simulations,
--   so the p-value is 0.31
+-   We see differences larger than `r gdiff` in `r ppp$x` of our simulations,
+-   so the p-value is `` r format_pvalue(ppp$p, justify = FALSE, addp=TRUE)` ``
 -   a "large" p-value, so it's plausible that the null hypothesis is true
 -   but that doesn't rule out that there is a difference!
 

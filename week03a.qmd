@@ -26,11 +26,11 @@ library(umncvmstats)
 ## Data sets
 
 -   Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
--   Data set 2: <a href="http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv" download>Albumin Level and Renal Disease</a>
+-   Data set 2: [Albumin Level and Renal Disease]("http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv")
 
 ## Fish Oil data
 
-Data from a [PLOS ONE paper](https://doi.org/10.1371/journal.pone.0310220): Pregnant goats were given either fish oil or standard diet, in first/second half of pregancy (so four groups). The average daily gain of the kid (over the first six months) is of interest.
+Data from a [PLOS ONE paper](https://doi.org/10.1371/journal.pone.0310220): Pregnant goats were given either fish oil or standard diet, in first/second half of pregancy (so four groups). The average daily gain of the kid (over the first six months) is of interest. I'll convert to grams to avoid too many decimals.
 
 ```{r}
 #| message: false
@@ -43,7 +43,7 @@ skim(goats)
 ```{r}
 #| message: false
 goats <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
-  mutate(ADG = (bw6 - bw0) / 180) |>
+  mutate(ADG = (bw6 - bw0) / 180 * 1000) |>
   mutate(trt=factor(trt))
 skim(goats)
 ```
@@ -102,7 +102,7 @@ Can specify using `binwidth` (and optionally `center`/`boundary`) or `bins`
 #| fig.width: 7
 #| fig.height: 4
 ggplot(data=goats, mapping=aes(x=ADG)) + 
-  geom_histogram(binwidth=0.01, boundary=0.10)
+  geom_histogram(binwidth=10, boundary=100)
 ```
 
 ## By treatment group
@@ -111,7 +111,7 @@ ggplot(data=goats, mapping=aes(x=ADG)) +
 #| fig.width: 9
 #| fig.height: 7
 ggplot(data=goats, mapping=aes(x=ADG)) + 
-  geom_histogram(binwidth=0.01, boundary=0.10) +
+  geom_histogram(binwidth=10, boundary=100) +
   facet_wrap(~trt)
 ```
 
