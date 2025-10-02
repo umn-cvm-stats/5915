@@ -36,7 +36,7 @@ conflicts_prefer(dplyr::filter, dplyr::select,
                  dplyr::lag, umncvmstats::as_gt)
 ```
 
-# Review of Hypothesis Testing 
+# Review of Hypothesis Testing
 
 ## The process
 
@@ -64,13 +64,13 @@ conflicts_prefer(dplyr::filter, dplyr::select,
 
 Don't have to make a decision! But if you want to...
 
--   set a predefined level of evidence you want (ie, p<0.05)
+-   set a predefined level of evidence you want (ie, p\<0.05)
     -   this is the **significance level**, denoted with alpha
     -   that is, we set alpha=0.05
 -   make a decision based on that cutoff
-    -   "Reject" null hypothesis if p < alpha
-    -   "Fail to reject" null hypothesis if p > alpha
-    -   **statistically significant** just means that p < alpha
+    -   "Reject" null hypothesis if p \< alpha
+    -   "Fail to reject" null hypothesis if p \> alpha
+    -   **statistically significant** just means that p \< alpha
 
 # Review stories...
 
@@ -90,6 +90,7 @@ goats2 <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
 ```
 
 ## Antimicrobial Protocols
+
 Is the size of the facility associated with whether or not they have antimicrobial protocols?
 
 ```{r}
@@ -109,6 +110,7 @@ ggplot(amu_p, mapping=aes(x=Size, y=p)) +
 -   This is evidence that the size of the center is associated with usage of antimicrobial protocols.
 
 ## Goat Diet and Kid Growth
+
 ```{r}
 #| echo: false
 #| fig.width: 6
@@ -160,7 +162,7 @@ We only observed one sample mean (for each group)...
 
 To make inference about the population mean...
 
--   Using information about the sampling distribution of our sample mean, 
+-   Using information about the sampling distribution of our sample mean,
 
 -   what values for the population mean are plausible given our sample mean?
 
@@ -169,7 +171,7 @@ To make inference about the population mean...
 -   Assuming the sample is representative of the population, we can resample *from the observed data* to estimate the sampling variability.
 -   That is, pretend the sample is really the population, take a bunch of samples from the sample, and calculate the mean of each.
 -   This is called the *bootstrap*.
--   Feels like we're "lifting ourselves up by our bootstraps" by using observed data, but is well supported by theory. 
+-   Feels like we're "lifting ourselves up by our bootstraps" by using observed data, but is well supported by theory.
 
 *Though to do it right, it can be more complicated than the book makes it sound.*
 
@@ -253,6 +255,7 @@ Why are the bootstrapped means less variable than the sample data?
 ## Standard Deviation vs Standard Error
 
 Compare SD of the data with SD of the bootstrap means.
+
 ```{r}
 #| echo: false
 tmp <- bind_rows(goats2 |> mutate(data="data"),
