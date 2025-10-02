@@ -1,5 +1,5 @@
 ---
-title: "TODO 1: September Meeting"
+title: "TODO 1: Meeting 1"
 format: html
 ---
 
