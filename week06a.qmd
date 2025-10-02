@@ -1,0 +1,159 @@
+---
+title: "Interpretation Review"
+format:
+  html: default
+  revealjs:
+    output-file: week06a_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week06a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: false
+  warning: false
+---
+
+## Review
+
+From "[Understanding Statistics](http://users.stat.umn.edu/~rend0020/UnderstandingStats/)" Part 3
+
+Three levels of interpretation
+
+-   Is there evidence of a difference (or generally, a relationship), on average?
+
+-   How big might the average difference be?
+
+-   What does this mean for an individual?
+
+## p-values
+
+p-values have become a standard way of reporting scientific results, but are notorious for being difficult to interpret properly
+
+-   Assuming there is no average difference in the population, the p-value is the probability of observing an average difference in the sample that is as large or larger than the average difference that was observed in our sample.
+
+The observed average difference is not equal to the population difference!
+
+-   A small p-value means that either a rare coincidence happened,\
+    or there's a real relationship.
+
+-   How much would a skeptic be surprised? 
+
+-   How much of an "outlier" is our data?
+
+## p-values are incomplete
+
+-   P-values only test for compatibility of the data with the null hypothesis.
+
+-   That is, how often could a truth of no difference have produced our data?
+
+-   Does not test for compatibility with another other hypothesis!
+
+Therefore cannot use p-values to rule out another hypothesis.
+
+-   A significant p-value is evidence of a difference.
+
+-   A non-significant p-value (alone) is NOT evidence of no difference.
+
+    -   Absence of evidence, not evidence of absence.
+
+Also not the probability of no difference (consider a study on ESP)
+
+## Check your thinking
+
+What's wrong with each of the following four statements?
+
+-   We obtained p=0.03. So there's a 97% chance that there is a true difference.
+
+-   There was not a difference between the groups (p=0.36).
+
+-   We found that the treatment had different effects for each sex; it made a difference for females (p=0.03) but not for males (p=0.42)
+
+## Confidence intervals
+
+In addition to a p-value, use a confidence interval to tell you about the various sizes of the difference that are supported by the data.
+
+Helps answer "how big could the difference be?"\
+not just "is there evidence of any difference?
+
+Usually, this is much more of interest!
+
+## Interpreting confidence intervals...
+
+"95% confidence is a confidence that in the long-run 95 % of the CIs will include the population mean. It is a confidence in the algorithm and not a statement about a single CI."
+
+See <https://rpsychologist.com/d3/ci/>
+
+## Statistical vs Practical Significance
+
+The confidence interval (CI) gives us a range of plausible values for the true population difference.
+
+How big of a difference do you care about?
+
+-   Is that difference (or larger) in the CI?\
+    Then a practically significant difference is plausible.
+
+-   Are smaller differences in the CI?\
+    Those differences are also plausible!
+
+Is no difference in the CI? If so, p\>0.05 and it's\
+"not statistically significant"; no difference is plausible.
+
+## Check your thinking
+
+Read and compare the following four statements, from four different studies.
+
+1.  Dogs with treatment A had a statistically significant decrease in tumor size,
+    (p = 0:01); the average decrease was 10 percent (95% CI: 2.8, 17.2).
+
+2.  Dogs with treatment B had a statistically significant decrease in tumor size,
+    (p = 0:01); the average decrease was 2.0 percent (95% CI: 0.6, 3.4).
+
+3.  Dogs with treatment C did not have a statistically significant decrease in tumor size, (p = 0:20); the average decrease was 10 percent (95% CI: -5.9, 25.9).
+
+4.  Dogs with treatment D did not have a statistically significant decrease in tumor size, (p = 0:20); the average decrease was 2.0 percent (95% CI: -1.2, 5.2).
+
+## Confidence intervals are also incomplete!
+
+However, confidence intervals only help us understand the possible average effect!
+
+They don't tell us
+
+-   how much an effect really matters clinically.
+
+-   the likely benefit or harm an individual might expect.
+
+Individuals are not average!
+
+## About individual differences
+
+Two useful ways:
+
+-   **Percentiles:**\
+    What percent of individuals have a response bigger (or smaller) than this?
+
+-   **Standard deviation (SD)**\
+    Gives a measure of the spread between individuals.\
+    Rule of thumb: 65% within 1 SD of mean, 95% within 2 SD of mean.
+
+One not useful way:
+
+-   **Standard error (SE):**\
+    Not about individual spread! Instead about precision of\
+    estimate of the average. A 95% CI is \~2 SE around the mean.
+
+## Check your thinking...
+
+Read and compare the following statements, from two different studies.
+
+1.  Dogs with treatment X had a statistically significant increase in activity,\
+    (p = 0:01); the average increase was 5.0 percent (95% CI: 1.4, 8.6). Of all the dogs in the study, the middle 50% had increases between 0.6 and 9.4 percent.
+
+2.  Dogs with treatment Y had a statistically significant increase in activity,\
+    (p = 0:01); the average increase was 5.0 percent (95% CI: 1.4, 8.6). Of all the dogs in the study, the middle 50% had changes between a 7.4 percent decrease and a 17.4 percent increase.
+
+What do you notice? What is the likely benefit or harm an individual can expect?

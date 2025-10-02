@@ -1,0 +1,191 @@
+---
+title: "TODO 6: Homework 3"
+format: html
+engine: knitr
+---
+
+Due by start of class on Thu Oct 16.
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(infer)
+library(umncvmstats)
+conflicts_prefer(dplyr::filter, dplyr::lag)
+```
+
+# Reading
+
+Review [IMS Chapter 13](https://openintro-ims.netlify.app/foundations-mathematical.html){target="_blank"}. The first three sections we covered pretty well in class, and then 13.4-13.6 are case studies about how one can use these ideas to do statistical inference. There's not a lot of exercises in this section, but the odd ones are recommended, remember they have answers in the appendix.
+
+# To Turn In
+
+## Part 0: Recap from Last Week
+
+Anything from last week we talked about in our meeting that I asked you to complete or follow up on as part of this assignment.
+
+## Part 1: Two Proportions
+
+```{r}
+#| include: false
+p1 <- 0.25
+p2 <- 0.5
+n1 <- n2 <- 50
+set.seed(50)
+k1 <- rbinom(1, n1, prob=p1)
+k2 <- rbinom(1, n2, prob=p2)
+
+mm <- matrix(c(k1, k2, n1-k1, n2-k2), nrow=2)
+phat1 <- k1/n1
+phat2 <- k2/n2
+est <- phat2-phat1
+phat1
+phat2
+est
+
+pp <- (k1+k2)/(n1+n2)
+se <- sqrt(pp*(1-pp)/n1 + pp*(1-pp)/n2)
+se
+z <- (phat2-phat1)/se
+pnorm(abs(z), lower.tail=FALSE)*2
+
+
+prop.test(c(k1, k2), c(n1, n2), correct=FALSE)
+est + c(-1, 1) * qnorm(1-0.05/2) * se
+
+
+d <- tibble(a=c(1,1,2,2),b=c(1,2,1,2))[rep(1:4,as.vector(mm)),] |>
+  mutate(across(c(a,b), factor))
+xtabs(~a+ b, d)
+d |> group_by(b) |> summarize(k=sum(a==1), n=n(), p=k/n)
+dsim <- d |> specify(a ~ b, success = "2") |>
+  hypothesize("independence") |>
+  generate(reps = 1000, type = "permute") |>
+  calculate("diff in props", order=c("1", "2"))
+sd(dsim$stat)
+```
+
+Suppose we had two groups, 50 observations in each group, and a binary (success/failure) outcome variable, and we wanted to explore if the rate of success differed between the groups.
+
+Suppose group A had 14/50 successes and group B had 24/50 successes.
+
+1.  What is the test statistic (in words) we would use to do this comparison?
+
+2.  Compute the numeric value of this test statistic.
+
+3.  What would the null and alternative hypotheses be?
+
+4.  Explain in words why we'd expect the observed test statistic to not be equal to the hypothesized null value, even if it turned out that the null hypothesis was true.
+
+I simulated the sampling distribution our test statistic would have using shuffling; the results are shown in the histogram below. I also included a normal curve using the theoretical standard error of the sampling distribution; in this case the standard error is 0.097.
+
+5.  How many standard errors (using the theoretical value given above) away from the null value is the observed value? (the Z-score)
+
+6.  Use `pnorm` to calculate how often you would expect to have a Z-score that far away from the null value (or more)? Remember to make this two-tailed, so for example, if the Z-score was 2.0, we'd want the probability of greater than 2.0 plus the probability of less than -2.0.
+
+-   Check to make sure your value makes sense, given the plot. (No need to respond in the HW about this.)
+
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+ggplot(dsim) + aes(stat) + geom_histogram(aes(y = after_stat(density)), bins=15) +
+  stat_function(fun=dnorm, n=101, args=list(mean=0, sd=se)) +
+  scale_y_continuous(breaks=NULL, name="counts of simulated differences using shuffling (bars)\ntheoretical distribution (line)") +
+  xlab("Observed difference between proportions, under null")
+```
+
+Let's now dig deeper and determine what some plausible values for the true population parameter could be by making a 90% confidence interval, again using the normal distribution.
+
+7.  First, use qnorm to determine the z\* such that the range -z\* to z\* includes 90% of the distribution. That is, the probability of \> z\* will be 0.05 and the probability of \< -z\* will be 0.05, leaving 90% in the middle.
+
+8.  Using the theoretical standard error given above, calculate the margin of error for our 90% confidence interval. (That is, z\* × the standard error.)
+
+9.  Then calculate the bounds of the 90% confidence interval.
+
+## Part 2: A single mean
+
+Suppose we are measuring a single numerical variable, and we want to 1) find a confidence interval for the population mean and 2) test for evidence that our mean is not equal to 50.
+
+Here is a boxplot (with swarmed points) of the data.
+
+Our test statistic will simply be the sample mean; for this data set it is 52.4
+
+```{r}
+#| echo: false
+#| fig.width: 6
+#| fig.height: 2
+set.seed(50)
+d <- tibble(x=rnorm(50, mean=53.7, sd=10) |> round(2))
+# t.test(d, mu = 50)
+ggplot(d) + aes(x=1, y=x) + geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm(pch=21, fill="white") +
+  coord_flip() + scale_x_continuous(breaks=NULL, name=NULL) +
+  scale_y_continuous(name=NULL, breaks=seq(0,100,by=10))
+
+```
+
+I'll simulate the sampling distribution of the sample mean using a bootstrap, and overlay the theoretical sampling distribution; the theoretical standard error is 1.37.
+
+```{r}
+#| echo: false
+#| fig.width: 8
+#| fig.height: 5
+dsim <- d |> specify(response=x) |>
+  generate(reps = 1000, type = "bootstrap") |>
+  calculate("mean")
+# sd(dsim$stat)
+m <- mean(d$x)
+se <- sd(d$x)/sqrt(nrow(d))
+
+ggplot(dsim) + aes(stat) + geom_histogram(aes(y = after_stat(density)), bins=20) +
+  stat_function(fun=dnorm, n=101, args=list(mean=m, sd=se)) +
+  scale_y_continuous(breaks=NULL, name="counts of simulated means using bootstrap\ntheoretical distribution (line)") +
+  xlab("sample mean") +
+  scale_x_continuous(breaks=seq(40,60,by=2))
+```
+
+1.  What does the boxplot represent?
+
+2.  What does the histogram represent?
+
+3.  Why does the data in the boxplot have more variability than the data in the histogram? (Compare the values on the x-axis...)
+
+The null hypothesis here is that the population mean is equal to 50; the alternative hypothesis is that it is not equal to 50.
+
+4.  Explain in words why we'd expect our sample mean to not be exactly equal to 50, even if it turned out that the population mean was exactly 50.
+
+5.  How many standard errors (using the theoretical value of 1.37) away from the null value is the observed value? (that is, what is the Z-score?)
+
+6.  Use `pnorm` to calculate how often you would expect to have a Z-score that far away from the null value (or more)? Remember to make this two-tailed, so for example, if the Z-score was 2.0, we'd want the probability of greater than 2.0 plus the probability of less than -2.0.
+
+This time let's make a 95% confidence interval for the mean.
+
+7.  First, use `qnorm` to determine the z\* such that the range -z\* to z\* includes 95% of the distribution. That is, the probability of \> z\* will be 0.025 and the probability of \< -z\* will be 0.025, leaving 95% in the middle.
+
+8.  Using the theoretical standard error given above, calculate the margin of error for our 95% confidence interval. (That is, z\* × the standard error.)
+
+9.  Then calculate the bounds of the 95% confidence interval.
+
+-   Check to make sure your value makes sense, given the plot above. (No need to respond in the HW about this.)
+
+# More practice (Not to be turned in)
+
+[Answers will be available here.](week06todo_notes.qmd)
+
+For each of the following, assume the CLT applies and the sampling distribution of the test statistic is normally distributed with the given standard error. When asked to compute a confidence interval, report the margin of error as well as the bounds, and when asked to compute a p-value, report the Z-score as well as the p-value.
+
+You haven't seen some of these tools yet; the idea is realize that all of them are basically going to be using this same idea to compute p-values and confidence intervals.
+
+1.  A study reports an average value of 80 in group A and of 86 in group B. Both groups have a standard deviation of 10, and the sample size is 25 per group. Compute the SE and 95% CI for each group.
+
+2.  In the same study, the average difference in mean between the two groups is 6 with a standard error of 2.83. Compute a 95% CI and a two-sided p-value for a null hypothesis of no difference.
+
+-   Compare the two intervals from 1) with your answer from 2). Are you surprised?
+
+3.  In a regression, the estimated slope is 1.4 with a standard error of 0.9. Compute a 99% CI and a two-sided p-value for a null hypothesis of a zero slope.
+
+4.  In a multiple regression, we sometimes compute the slopes separately for two groups, and then compare them, to test a null hypothesis that the slopes are the same in the two groups. Suppose we estimate a slope of 1.4 for one group and a slope of 3.5 in another group. The difference is therefore 1.7, and the SE of the difference is reported to be 1.3. Compute a 90% CI and a two-sided p-value.
+
+5.  In a logistic regression, the parameter we're interested in will be the odds ratio, however, the log of the odds ratio is what the CLT applies to. We estimate the log of the odds ratio to be 0.4 with a SE of 0.25. Compute a 95% CI and a two-sided p-value, and then back-transform to report a CI for the odds ratio.

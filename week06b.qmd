@@ -1,0 +1,203 @@
+---
+title: "On the Normal Distribution"
+format:
+  html: default
+  revealjs:
+    output-file: week06b_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week06b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+---
+
+## The Central Limit Theorem
+
+-   We've simulations of the sampling distribution using resampling
+
+    -   They've looked roughly normally distributed...
+
+-   The CLT says this is true!\
+    The sampling distribution of a mean approaches a normal distribution as the sample size increases.
+
+-   Let's introduce some ideas for working with the normal distribution.
+
+# The Normal Distribution
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(patchwork)
+conflicts_prefer(dplyr::filter)
+shownorm <- function(q = -Inf, gt=FALSE) {
+  n <- tibble(xx=seq(-4, 4, by=0.05)) |> mutate(yy=dnorm(xx))
+  if(gt) {
+    n2 <- filter(n, xx > q)
+  } else {
+    n2 <- filter(n, xx < q)
+  }
+  ggplot(n) + aes(xx, yy) + 
+    theme_classic() +
+    theme(axis.line.y = element_blank(), axis.line.x=element_blank()) +
+    geom_area(data=n2, fill="gray80") +
+    geom_line() + 
+    geom_hline(yintercept=0, color="gray50") +
+    umncvmstats::hide_y_axis() +
+    scale_y_continuous(expand=expansion(mult=c(0,0.01))) +
+    scale_x_continuous(breaks=c(-4:4), name=NULL)
+}
+```
+
+```{r}
+#| echo: false
+#| fig.width: 6
+#| fig.height: 2.5
+shownorm()
+```
+
+## Notation and Z-scores
+
+-   The mean (mu, μ) and SD (sigma, σ) specify a normal distribution
+
+    -   N(μ, σ)
+
+**Z-score**
+
+-   How many SD's away from the mean is a value?
+
+    -   Z = (value - mean) / SD
+
+## An example...
+
+Head lengths of brushtail possums follow a nearly normal distribution with 
+-   mean 92.6 mm and 
+-   standard deviation 3.6 mm. 
+
+Compute the Z scores for possums with head lengths of 95.4 mm and 85.8 mm.
+
+Use Z = (value - mean) / SD.
+
+::: {.content-hidden unless-format="revealjs"}
+
+. . .
+
+```{r}
+(95.4 - 92.6) / 3.6
+(85.8 - 92.6) / 3.6
+```
+
+95.4 has a Z-score of 0.78; it is 0.78 SDs above the mean.
+
+85.8 has a Z-score of -1.89; it is 1.89 SDs below the mean.
+
+:::
+
+
+## Probabilities and Z-scores
+
+Can use `pnorm` to get the probability of getting value less than a given Z-score.
+
+Checking our 68% rule of thumb...
+
+```{r}
+pnorm(-1)
+pnorm(1)
+0.841 - 0.159
+```
+
+
+What percent of possums have...
+-   head length \< 85.8 mm? (Z=-1.89)\
+-   head length \> 95.4? (Z=0.78) *Note change to >!*
+
+::: {.content-hidden unless-format="revealjs"}
+
+. . .
+
+```{r}
+#| fig.width: 6
+#| fig.height: 2.5
+#| echo: false
+shownorm(-1.89) 
+```
+
+```{r}
+pnorm(-1.89)
+1 - pnorm(0.78)
+```
+
+A head length < 85.8: 2.9% of possums
+
+```{r}
+#| fig.width: 6
+#| fig.height: 2.5
+#| echo: false
+shownorm(0.78, gt=TRUE)
+```
+
+```{r}
+1 - pnorm(0.78)
+```
+
+A head length > 95.4: 21.8% of possums
+
+:::
+
+
+
+## Quantiles and Z-scores
+
+Can also get the Z-score associated with a given probability
+
+Checking our 95% rule of thumb.
+
+```{r}
+qnorm(0.025)
+qnorm(0.975)
+```
+
+Can then convert back to an actual value, if desired.
+
+-   value = Z × SD ＋ mean
+
+What is the 25th percentile of possum head length?
+
+Remember that \~N(92.6, 3.6).
+
+::: {.content-hidden unless-format="revealjs"}
+
+. . .
+
+```{r}
+#| echo: false
+#| fig.width: 6
+#| fig.height: 2
+shownorm(qnorm(0.25))
+```
+
+```{r}
+qnorm(0.25) 
+qnorm(0.25) * 3.6 + 92.6
+```
+
+The 25th percentile is at Z=-0.67; that's a length of 90.2.
+
+:::
+
+
+## Using for p-values and confidence intervals
+
+-   These examples used the standard deviation of the data, to make a claim about individuals in the population.
+
+-   To use for p-values and confidence intervals, need to use the standard deviation of the sampling distribution of the test statistic (the ***standard error***) instead.

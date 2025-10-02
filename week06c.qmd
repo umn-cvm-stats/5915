@@ -1,0 +1,367 @@
+---
+title: "Inference using Normality"
+format:
+  html: default
+  revealjs:
+    output-file: week06c_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week06c.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+---
+
+## The Central Limit Theorem
+
+-   We've simulations of the sampling distribution using resampling
+
+-   Can often approximate these sampling distributions using a normal distribution
+
+-   The sampling distribution of a sample mean is roughly normally distributed, with
+
+    -   mean equal to the population mean
+    -   standard deviation (which we call the standard error)\
+        equal to the standard deviation (of the data) / sqrt(sample size)
+
+## Example: Binary variable, p=0.5
+
+Imagine taking multiple samples of size n of a binary variable with p=0.5.
+
+Here are histograms for the data, and for sample proportions for 3 values of n.
+
+-   The distribution is fairly normal for all.
+-   The standard error decreases proportionally to the sqrt of sample size.
+
+```{r}
+#| echo: false
+#| fig.width: 8
+#| fig.height: 2
+library(ggplot2)
+library(patchwork)
+set.seed(20)
+
+p0 <- ggplot() + geom_col(aes(factor(x=c(0,1)), y=c(0.5, 0.5)), width=0.2) +
+    scale_x_discrete(expand=expansion(mult=c(0.2, 0.2))) +
+    labs(title="Data", subtitle="SD = 0.5", x="outcomes", y=NULL)
+p1 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 10, 0.5)/10), binwidth=1/20, center=0.5) +
+  labs(title="N = 10", subtitle="SE = 0.16", x="sample proportions", y=NULL)
+p2 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 40, 0.5)/40), binwidth=1/30, center=0.5) +
+  labs(title="N = 30", subtitle="SE = 0.08", x="sample proportions", y=NULL)
+p3 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 100, 0.5)/100), binwidth=1/100, center=0.5) +
+  labs(title="N = 100", subtitle="SE = 0.050", x="sample proportions", y=NULL)
+p4 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 400, 0.5)/400), binwidth=1/200, center=0.5) +
+  labs(title="N = 500", subtitle="SE = 0.025", x="sample proportions", y=NULL)
+
+p0 | p1 | p2 | p3
+```
+
+## Example: Binary variable, p=0.1
+
+Imagine taking multiple samples of size n of a binary variable with p=0.1.
+
+Here are histograms for the data, and for sample proportions for 3 values of n.
+
+-   The distribution is skewed for small n, but becomes more normal as n increases.
+-   The standard error decreases proportionally to the sqrt of sample size.
+
+```{r}
+#| echo: false
+#| fig.width: 8
+#| fig.height: 2
+library(ggplot2)
+library(patchwork)
+set.seed(15)
+
+p0 <- ggplot() + geom_col(aes(factor(x=c(0,1)), y=c(0.9, 0.1)), width=0.2) +
+    scale_x_discrete(expand=expansion(mult=c(0.2, 0.2))) +
+    labs(title="Data", subtitle="SD = 0.3", x="outcomes", y=NULL)
+p1 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 10, 0.1)/10), binwidth=1/20, center=0.1) +
+  labs(title="N = 10", subtitle="SE = 0.095", x="sample proportions")
+p2 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 40, 0.1)/40), binwidth=1/30, center=0.1) +
+  labs(title="N = 30", subtitle="SE = 0.047", x="sample proportions")
+p3 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 100, 0.1)/100), binwidth=1/100, center=0.1) +
+  labs(title="N = 100", subtitle="SE = 0.030", x="sample proportions")
+p4 <- ggplot() + geom_histogram(aes(x=rbinom(1000, 400, 0.1)/500), binwidth=1/250, center=0.1) +
+  labs(title="N = 500", subtitle="SE = 0.015", x="sample proportions")
+
+p0 | p1 | p2 | p3
+```
+
+## Example: Roughly normal data
+
+Imagine taking multiple samples of size n of a normally distributed variable.
+
+Here are histograms of the data, and sample means for 3 values of n.
+
+-   The distribution is fairly normal for all.
+-   The standard error decreases proportionally to the sqrt of sample size.
+
+```{r}
+#| echo: false
+#| fig.width: 8
+#| fig.height: 2
+library(ggplot2)
+library(patchwork)
+set.seed(15)
+
+p0 <- ggplot() + geom_histogram(aes(x=rnorm(1000, mean=10, sd=2))) +
+    labs(title="Data", subtitle="SD = 2", x="outcomes", y=NULL)
+p1 <- ggplot() + geom_histogram(aes(x=rnorm(1000, mean=10, sd=2/sqrt(10)))) +
+  labs(title="N = 10", subtitle="SE = 0.632", x="sample means")
+p2 <- ggplot() + geom_histogram(aes(x=rnorm(1000, mean=40, sd=2/sqrt(40)))) +
+  labs(title="N = 40", subtitle="SE = 0.316", x="sample means")
+p3 <- ggplot() + geom_histogram(aes(x=rnorm(1000, mean=100, sd=2/sqrt(100)))) +
+  labs(title="N = 100", subtitle="SE = 0.200", x="sample means")
+p0 | p1 | p2 | p3
+```
+
+## Example: Skewed data
+
+Imagine taking multiple samples of size n of a skewed variable.
+
+Here are histograms of the data, and sample means for 3 values of n.
+
+-   The distribution is skewed for small n, but becomes more normal as n increases.
+-   The standard error decreases proportionally to the sqrt of sample size.
+
+```{r}
+#| echo: false
+#| fig.width: 8
+#| fig.height: 2
+library(ggplot2)
+library(patchwork)
+set.seed(14)
+
+dx <- exp(rnorm(1000, mean=1, sd=0.9))
+p0 <- ggplot() + geom_histogram(aes(x=dx), boundary=0, bins=30) +
+    labs(title="Data", subtitle="SD = 4.6", x="outcomes", y=NULL)
+dx1 <- replicate(1000, mean(sample(dx, 10, replace=TRUE)))
+p1 <- ggplot() + geom_histogram(aes(x=dx1), boundary=0, bins=30) +
+    labs(title="N = 10", subtitle="SD = 1.42", x="sample means", y=NULL)
+dx2 <- replicate(1000, mean(sample(dx, 40, replace=TRUE)))
+p2 <- ggplot() + geom_histogram(aes(x=dx2), boundary=0, bins=30) +
+    labs(title="N = 40", subtitle="SD = 0.71", x="sample means", y=NULL)
+dx3 <- replicate(1000, mean(sample(dx, 100, replace=TRUE)))
+p3 <- ggplot() + geom_histogram(aes(x=dx2), boundary=0, bins=30) +
+    labs(title="N = 100", subtitle="SD = 0.46", x="sample means", y=NULL)
+
+p0 | p1 | p2 | p3
+```
+
+## So when is the CLT approximation okay?
+
+-   For statistics based on mean (and other measures of center)
+
+    -   If data is normally distributed, always works
+
+    -   If data is symmetric and mostly in middle, works if sample size "large" (30?)
+
+    -   If data is binary, and at least 10 expected "yes" and 10 expected "no" in the sample
+
+    -   actually works all the time... if sample size is REALLY large
+
+-   We'll see improvements to it for specific cases later
+
+## Using for *p*-values and confidence intervals
+
+-   Last class, used the standard deviation of the data, to make a claim about individuals in the population.
+
+-   To use for *p*-values and confidence intervals, need to use the standard deviation of the sampling distribution of the test statistic (the ***standard error***) instead.
+
+## Back to CLT (SE vs SD)
+
+Suppose we want to estimate the mean possum head length in the population.
+
+How do the standard deviation and the standard error depend on the sample size?
+
+-   The standard deviation does not change (on average).
+
+-   The standard error of the sample mean gets smaller as the sample size increases (by sqrt(n)).
+
+------------------------------------------------------------------------
+
+Suppose the true population is \~ N(37, 2).
+
+-   No matter the sample size, the SD (on average) will be 2.
+
+-   But the SE of the sample mean will change. On average, ...
+
+    -   For n=10, SE = 2/sqrt(10) = 0.63.
+
+    -   For n=20, SE = 2/sqrt(20) = 0.45.
+
+    -   For n=50, SE = 2/sqrt(50) = 0.28.
+
+    -   For n=100, SE = 2/sqrt(100) = 0.20.
+
+Our individual data points stay just about as spread out, no matter how many we take. Our sample mean, however, we can expect to be closer to the true mean for studies with more samples.
+
+## Computing CIs using normality
+
+-   We know the sample mean will fall within \~2 SEs of the mean 95% of the time.
+
+-   So if we go out 2 SEs from our sample mean, we'll include the true mean 95% of the time.
+
+-   Can use some other confidence level; use z\* to denote how many SEs to go out.
+
+-   CI: Estimate ± z\* × SE
+
+-   The part after the ± is called the **margin of error**
+
+## Remember
+
+These are all different...
+
+-   standard deviation (SD)
+
+-   standard error (SE)
+
+-   margin of error (ME)
+
+-   the range of the data
+
+------------------------------------------------------------------------
+
+Suppose we have a sample mean of 37.0, and SE of 0.45\
+and want a 95% confidence interval
+
+-   Estimate ± z\* × SE
+
+1)  Exactly how many SEs should we go out (z\*)? Use `qnorm`.
+
+    We want 95% in the middle, so 2.5% on each side.
+
+    `qnorm(0.025) = -1.96`\
+    `qnorm(0.975) = +1.96`
+
+2)  Then compute the margin of error, z\* × SE
+
+    `1.96 \* 0.45 = 0.882`
+
+3)  And then the bounds of the confidence interval.
+
+    `37.0 - 0.882 = 36.12 37.0 + 0.882 = 36.88`
+
+## Confidence vs Precision
+
+-   Suppose we want to make a 99% CI. How many SEs should we go out?
+
+. . .
+
+-   Is that surprising?
+
+    -   More confidence =\> Less precision
+
+    -   More precision =\> Less confidence
+
+-   Analogy: Think of a confidence interval as a net.
+
+    -   More likely to catch "true" value in a bigger net.
+
+## Computing *p*-values using normality
+
+-   How "strange" is our observed value? Decide by ...
+
+    -   Compute how many SEs away from the null it is
+
+        -   Z = (Estimate - Null) / SE
+
+    -   Find how often that will happen (using normal dist)
+
+-   Important detail: if we believe the null is true, we believe direction is random, so want to ask how often we are that many SEs in *either* direction away.
+
+    -   Can just double the single direction, as normal is symmetric.
+
+    -   This is a *two-tailed* test. You need a good reason to use anything else.
+
+------------------------------------------------------------------------
+
+Suppose we are interested in the mean difference in tail length between Victoria and other. We observed a mean difference of 1.0 and estimated an SE of 0.34 for this difference.
+
+-   What is the Z-score?
+
+    `1.0 / 0.34 = 2.94`
+
+-   Use `pnorm` to get the *p*-value. Remember to double to do a two-tailed test.
+
+    `1 - pnorm(2.94) = 0.0016` *for one side*\
+    `0.0016 * 2 = 0.0032` \* the two-sided p-value
+
+-   Suppose we calculated a 99% confidence interval. Would it include zero? Try it.
+
+## Back to beginning...
+
+The CLT is an approximation...
+
+We'll see various ways to improve this approximation in specific circumstances.
+
+But the big ideas of
+
+-   how many SEs from null (Z-score) to get a *p*-value
+
+-   how many SEs from the truth (± z\* × SE) to get a CI
+
+are essential for understanding the big picture of inference.
+
+# Some examples
+
+## Antimicrobial Protocols
+
+In our sample, we found that 28/45 (62%) of the centers had antimicrobial protocols.
+
+Using a SE of 0.072, compute a 95% CI for this proportion.
+
+Also compute 90% CIs and 99% CIs and compare.
+
+-   CI is Estimate ± z\* × SE
+-   z\* is `qnorm(1 - alpha/2)`, where alpha = 1 - confidence level
+
+## Antimicrobial Protocols by Size
+
+In our sample, we found that 7/17 (41%) of medium-sized centers had antimicrobial protocols, and 12/14 (86%) of large-sized centers had antimicrobial protocols.
+
+We'll use the absolute difference in proportion (0.445) as our test statistic. It has a SE of about 0.15.
+
+Compute a 95% CI for the difference in proportion.
+
+-   Same idea as before...
+
+Compute a *p*-value testing the
+
+-   p-value is `2 * (1 - pnorm(Z))` for a two-tailed test (and positive Z-score)
+
+-   The Z-score is `Z = (Estimate - Null) / SE`
+
+## Albumin Data
+
+From a sample size of 7632, the mean Albumin value was 45.8, with an SD of 311.
+
+-   Using \`SE = SD / sqrt(n)\`, compute a 95% CI for the mean albumin level.
+
+The mean log-Albumin value (using natural log) was 2.35, with an SD of 1.26.
+
+-   Using \`SE = SD / sqrt(n)\`, compute a 95% CI for the mean log-albumin level.
+
+-   Back-transform these bounds to get a 95% CI for the geometric mean.
+
+## Least squares fit, Total Length \~ Foot Length
+
+We previously fit a linear regression to estimate total length (of a possum) with foot length.
+
+-   We found a slope of 0.436.
+
+    -   That is, on average, the total length increases by 0.436 cm for every 1 mm increase in foot length.
+
+-   The SE for this estimate is 0.087.
+
+Compute a 95% CI for the slope, and a p-value for the null hypothesis that the slope equals zero.
