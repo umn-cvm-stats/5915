@@ -122,7 +122,7 @@ box1 <- ggplot(goats2, mapping=aes(x=trt, y=ADG)) +
 box1
 goats2 |> summarize(n=n(), mean_ADG=mean(ADG), sd_ADG=sd(ADG), .by=trt) |>
   as_gt() |>
-  fmt_number(c("mean_ADG", "sd_ADG"), decimals=3) |>
+  fmt_number(c("mean_ADG", "sd_ADG"), decimals=1) |>
   tab_options(table.font.size = "100%")
 ```
 
@@ -183,7 +183,7 @@ To make inference about the population mean...
 
 First for RPF group...
 
--   the sample mean was 0.118.
+-   the sample mean was 118.3
 
 ```{r}
 #| echo: false
@@ -195,7 +195,7 @@ bmeans <- replicate(5, {
   new_sample <- goats2_RPF[boot.rows,]
   mean(new_sample$ADG)
 })
-list5 <- paste(sprintf("%0.4f", sort(bmeans)), collapse=", ")
+list5 <- paste(sprintf("%0.1f", sort(bmeans)), collapse=", ")
 ```
 
 -   five bootstrap means are... `r list5`
@@ -249,8 +249,9 @@ box2
 #| echo: false
 #| fig.width: 7
 #| fig.height: 7
-p1 <- box1 + labs(title="Sample Data") + ylim(c(0.07, 0.15))
-p2 <- box2 + labs(title="Bootstrap means") + ylim(c(0.07, 0.15))
+rr <- range(goats2$ADG)
+p1 <- box1 + labs(title="Sample Data") + expand_limits(y=rr)
+p2 <- box2 + labs(title="Bootstrap means") + expand_limits(y=rr)
 p1/p2
 ```
 
@@ -266,7 +267,7 @@ tmp <- bind_rows(goats2 |> mutate(data="data"),
                  boot.means.long |> mutate(data="bootstrap"))
 tmp |> summarize(mean=mean(ADG), SD=sd(ADG), .by=c(data, trt)) |>
   gt(groupname_col = "data", row_group_as_column = TRUE) |>
-  fmt_number(c("mean", "SD"), decimals=3) |>
+  fmt_number(c("mean", "SD"), decimals=1) |>
   tab_options(table.font.size = "100%")
 ```
 
@@ -289,17 +290,23 @@ tmp2 <- boot.means.long |> group_by(trt) |>
             upr95=quantile(ADG, 0.975))
 out1 <- full_join(tmp1, tmp2, by="trt")
 out1 |> as_gt() |>
-  fmt_number(c("mean", "lwr95", "upr95"), decimals=3) |>
+  fmt_number(c("mean", "lwr95", "upr95"), decimals=1) |>
   tab_options(table.font.size = "100%")
 
 m1 <- out1$mean[1]
 lwr1 <- out1$lwr95[1]
 upr1 <- out1$upr95[1]
 
-ci1 <- sprintf("%0.3f (95%% CI: %0.3f, %0.3f)", 
+ci1 <- sprintf("%0.1f (95%% CI: %0.1f, %0.1f)", 
                out1$mean[1], out1$lwr95[1], out1$upr95[1])
-ci2 <- sprintf("%0.3f (95%% CI: %0.3f, %0.3f)", 
+ci2 <- sprintf("%0.1f (95%% CI: %0.1f, %0.1f)", 
                out1$mean[2], out1$lwr95[2], out1$upr95[2])
+
+msd <-goats2 |> summarize(m=mean(ADG), s=sd(ADG), .by=trt) |>
+  mutate(lo=m-2*s, hi=m+2*s) |>
+  filter(trt=="RPF") |>
+  #mutate(across(c(m, s, lo, hi), \(x) sprintf("%0.1f", x))) |>
+  mutate(txt=sprintf("%0.1f and %0.1f (%0.1f ± 2 × %0.1f)", lo, hi, m, s))
 ```
 
 Writing confidence intervals; usually prefer commas rather than dash.
@@ -309,13 +316,14 @@ Writing confidence intervals; usually prefer commas rather than dash.
 
 That is, the sample mean for FIO was `r m1` and so we are 95% confident the population mean is between `r lwr1` `r upr1`.
 
-This is not about the data! Using the rule of thumb, 95% of the RPF data will be between 0.090 and 0.146 (0.118 ± 2 × 0.014).
+This is not about the data! Using the rule of thumb, 95% of the RPF data will be between `r msd$txt`.
 
 ```{r}
 #| echo: false
 #| fig.width: 8
 #| fig.height: 3
-p1a <- (p1 %+% goats2_FIO) + geom_hline(yintercept=c(0.090, 0.146), col="red") +
+qq <- quantile(goats2_FIO$ADG, c(0.025, 0.975))
+p1a <- (p1 %+% goats2_FIO) + geom_hline(yintercept=qq, col="red") +
   ggtitle("Sample Data (red lines estimate 95% of data)")
 tmpd <- boot.means.long |> filter(trt=="FIO")
 p2a <- (p2 %+% tmpd) + geom_hline(yintercept=c(lwr1, upr1), col="red") +
@@ -341,13 +349,14 @@ Putting all in one table...
 ```{r}
 #| echo: false
 bind_rows(out1, tmp3) |> as_gt() |>
-  fmt_number(c("mean", "lwr95", "upr95"), decimals=3) |>
+  fmt_number(c("mean", "lwr95", "upr95"), decimals=1) |>
   tab_options(table.font.size = "100%")
+dtxt <- tmp3 |> mutate(x=sprintf("%+0.1f and %+0.1f", lwr95, upr95)) |> pull(x)
 ```
 
 -   Tells the same story as the p-value!
     -   (No difference is plausible.)
--   Any difference between -0.005 and +0.022 is plausible.
+-   Any difference between `r dtxt` is plausible.
 
 ## interpreting a confidence interval
 
@@ -368,7 +377,7 @@ But ...
 ## Contrast...
 
 -   what is probability Twins win a randomly selected playoff game?
--   what is probability Twins win yesterday's playoff game?
+-   what is probability Twins win yesterday's playoff game? [if today was Oct 4 2023...]
 
 or...
 
