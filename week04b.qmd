@@ -257,12 +257,12 @@ A "qq" plot: points should fall close to the line. This plot has
 ```{r}
 #| fig.width: 5
 #| fig.height: 5
-ggplot(possum_aug) + aes(sample=.fitted) + geom_qq() + geom_qq_line()
+ggplot(possum_aug) + aes(sample=.resid) + geom_qq() + geom_qq_line()
 ```
 
-This data has actual data points (on y) closer to the middle than expected. It's symmetric, though, that's happening on both ends.
+There's some slight skew to the left here; the lower points are lower than the line (farther out), while the upper points are also lower than the line (so closer in).
 
-We're most worried about skew, slightly heavier (farther out) tails or lighter (closer in) tails aren't as much of a problem if the pattern is symmetric.
+Probably not enough to worry about, though skew does worry us more than slightly heavier (farther out) tails or lighter (closer in) tails; they aren't as much of a problem if the pattern is symmetric.
 
 ## outliers and "influential" points {.smaller}
 
