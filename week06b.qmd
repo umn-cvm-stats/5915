@@ -80,16 +80,13 @@ shownorm()
 
 ## An example...
 
-Head lengths of brushtail possums follow a nearly normal distribution with 
--   mean 92.6 mm and 
--   standard deviation 3.6 mm. 
+Head lengths of brushtail possums follow a nearly normal distribution with - mean 92.6 mm and - standard deviation 3.6 mm.
 
 Compute the Z scores for possums with head lengths of 95.4 mm and 85.8 mm.
 
 Use Z = (value - mean) / SD.
 
 ::: {.content-hidden unless-format="revealjs"}
-
 . . .
 
 ```{r}
@@ -100,9 +97,7 @@ Use Z = (value - mean) / SD.
 95.4 has a Z-score of 0.78; it is 0.78 SDs above the mean.
 
 85.8 has a Z-score of -1.89; it is 1.89 SDs below the mean.
-
 :::
-
 
 ## Probabilities and Z-scores
 
@@ -111,18 +106,23 @@ Can use `pnorm` to get the probability of getting value less than a given Z-scor
 Checking our 68% rule of thumb...
 
 ```{r}
-pnorm(-1)
-pnorm(1)
-0.841 - 0.159
+pnorm(-1) # prob of a value less than mean - 1 * SD 
+pnorm(1)  # prob of a value less than mean + 1 * SD
+0.841 - 0.159 # prob of a value between -1 * SD and +1 * SD
 ```
 
+To get probability greater than a value, either use less than the negative (because it's symmetric), or use `lower.tail=FALSE`.
+```{r}
+pnorm(-2)
+pnorm(2, lower.tail=FALSE)
+```
 
-What percent of possums have...
--   head length \< 85.8 mm? (Z=-1.89)\
--   head length \> 95.4? (Z=0.78) *Note change to >!*
+What percent of possums have... 
+
+- head length \< 85.8 mm? (Z=-1.89)
+- head length \> 95.4? (Z=0.78) *Note change to \>!*
 
 ::: {.content-hidden unless-format="revealjs"}
-
 . . .
 
 ```{r}
@@ -137,7 +137,7 @@ pnorm(-1.89)
 1 - pnorm(0.78)
 ```
 
-A head length < 85.8: 2.9% of possums
+A head length \< 85.8: 2.9% of possums
 
 ```{r}
 #| fig.width: 6
@@ -150,11 +150,8 @@ shownorm(0.78, gt=TRUE)
 1 - pnorm(0.78)
 ```
 
-A head length > 95.4: 21.8% of possums
-
+A head length \> 95.4: 21.8% of possums
 :::
-
-
 
 ## Quantiles and Z-scores
 
@@ -176,7 +173,6 @@ What is the 25th percentile of possum head length?
 Remember that \~N(92.6, 3.6).
 
 ::: {.content-hidden unless-format="revealjs"}
-
 . . .
 
 ```{r}
@@ -192,9 +188,7 @@ qnorm(0.25) * 3.6 + 92.6
 ```
 
 The 25th percentile is at Z=-0.67; that's a length of 90.2.
-
 :::
-
 
 ## Using for p-values and confidence intervals
 

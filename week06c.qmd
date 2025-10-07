@@ -256,7 +256,9 @@ and want a 95% confidence interval
 
 -   Suppose we want to make a 99% CI. How many SEs should we go out?
 
+::: {.content-hidden unless-format="revealjs"}
 . . .
+:::
 
 -   Is that surprising?
 
@@ -346,11 +348,11 @@ Compute a *p*-value testing the
 
 From a sample size of 7632, the mean Albumin value was 45.8, with an SD of 311.
 
--   Using \`SE = SD / sqrt(n)\`, compute a 95% CI for the mean albumin level.
+-   Using `SE = SD / sqrt(n)`, compute a 95% CI for the mean albumin level.
 
 The mean log-Albumin value (using natural log) was 2.35, with an SD of 1.26.
 
--   Using \`SE = SD / sqrt(n)\`, compute a 95% CI for the mean log-albumin level.
+-   Using `SE = SD / sqrt(n)`, compute a 95% CI for the mean log-albumin level.
 
 -   Back-transform these bounds to get a 95% CI for the geometric mean.
 
