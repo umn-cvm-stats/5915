@@ -80,7 +80,7 @@ shownorm()
 
 ## An example...
 
-Head lengths of brushtail possums follow a nearly normal distribution with - mean 92.6 mm and - standard deviation 3.6 mm.
+Head lengths of brushtail possums follow a nearly normal distribution with mean 92.6 mm and standard deviation 3.6 mm.
 
 Compute the Z scores for possums with head lengths of 95.4 mm and 85.8 mm.
 
@@ -112,15 +112,16 @@ pnorm(1)  # prob of a value less than mean + 1 * SD
 ```
 
 To get probability greater than a value, either use less than the negative (because it's symmetric), or use `lower.tail=FALSE`.
+
 ```{r}
 pnorm(-2)
 pnorm(2, lower.tail=FALSE)
 ```
 
-What percent of possums have... 
+What percent of possums have...
 
-- head length \< 85.8 mm? (Z=-1.89)
-- head length \> 95.4? (Z=0.78) *Note change to \>!*
+-   head length \< 85.8 mm? (Z=-1.89)
+-   head length \> 95.4? (Z=0.78) *Note change to \>!*
 
 ::: {.content-hidden unless-format="revealjs"}
 . . .

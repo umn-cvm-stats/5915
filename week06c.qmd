@@ -246,11 +246,11 @@ and want a 95% confidence interval
 
 2)  Then compute the margin of error, z\* × SE
 
-    `1.96 \* 0.45 = 0.882`
+    `1.96 * 0.45 = 0.882`
 
 3)  And then the bounds of the confidence interval.
 
-    `37.0 - 0.882 = 36.12 37.0 + 0.882 = 36.88`
+    `37.0 - 0.882 = 36.12;   37.0 + 0.882 = 36.88`
 
 ## Confidence vs Precision
 
