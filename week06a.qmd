@@ -105,15 +105,50 @@ Is no difference in the CI? If so, p\>0.05 and it's\
 
 ## Check your thinking
 
-Read and compare the following four statements, from four different studies.
+Read and compare the following statements, each about a different feed. Suppose farmers need a 0.5 percent average increase to outweigh the cost of the new feed. What should you conclude about each?
 
-1.  Dogs with treatment A had a statistically significant decrease in tumor size, (p = 0:01); the average decrease was 10 percent (95% CI: 2.8, 17.2).
+1.  Pigs fed diet A had a statistically significant increase in feed efficiency, (p = 0.01); the average increase was 1 percent (95% CI: 0.28, 1.72).
 
-2.  Dogs with treatment B had a statistically significant decrease in tumor size, (p = 0:01); the average decrease was 2.0 percent (95% CI: 0.6, 3.4).
+2.  Pigs fed diet B had a statistically significant increase in feed efficiency, (p = 0.01); the average increase was 0.2 percent (95% CI: 0.06, 0.34).
 
-3.  Dogs with treatment C did not have a statistically significant decrease in tumor size, (p = 0:20); the average decrease was 10 percent (95% CI: -5.9, 25.9).
+3.  Pigs fed diet C did not have a statistically significant increase in feed efficiency, (p = 0.20); the average increase was 1 percent (95% CI: -0.59, 2.59).
 
-4.  Dogs with treatment D did not have a statistically significant decrease in tumor size, (p = 0:20); the average decrease was 2.0 percent (95% CI: -1.2, 5.2).
+4.  Pigs fed diet D did not have a statistically significant increase in feed efficiency, (p = 0.20); the average increase was 0.2 percent (95% CI: -0.12, 0.52).
+
+```{r}
+#| include: false
+#| eval: false
+# pigs average 1.7 lb / day, or 770 grams / day
+# suppose 1% increase, that would be 7.7 grams / day
+# .01 10 ( 2.8, 17.2)
+# .01  2 ( 0.6,  3.4)
+# .20 10 (-5.9, 25.9)
+# .20  2 (-1.2,  5.2)
+
+pval <- 0.01
+m <- 10
+getci <- function(pval, m) {
+  se <- m/qnorm(pval/2, lower.tail=FALSE)
+  zs <- qnorm(0.05/2, lower.tail=FALSE)
+  c(m, se, m +c(-1,1)*zs*se)
+}
+getci(0.01, 10)
+getci(0.01, 2)
+getci(0.20, 10)
+getci(0.20, 2)
+
+
+getci <- function(p, lwr) {
+  z <- qnorm(p, lower.tail=FALSE) # how many z-scores mean is above zero
+  zstar <- qnorm(0.025, lower.tail = FALSE) # margin of error (in z-scores)
+  lwrZ <- z - zstar  # how many z-scores lower bound is above zero
+  se <- lwr/lwrZ
+  lwrZ*se
+  uprZ <- z + zstar
+  uprZ*se
+}
+getci(0.01, 0.28)
+```
 
 ## Confidence intervals are also incomplete!
 
