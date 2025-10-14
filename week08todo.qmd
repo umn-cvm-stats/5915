@@ -1,0 +1,83 @@
+---
+title: "TODO 8"
+---
+
+```{r}
+#| include: false
+library(here)
+library(tidyverse)
+library(readxl)
+library(umncvmstats)
+```
+
+This week's assignment will include some of the 2024 assignment from both last week and this week.
+
+## 2024's assignment:
+
+This assignment should follow the same guidelines as [HW7](week08work.html), except that I would like you to include a Details section (unless otherwise specified), in addition to a Methods and Results sections. While I will ask Kirsten to focus on the Methods and Results, she may go back to the Details section when needed to understand what you did better.
+
+In your Details section:
+
+-   read in the data
+-   make exploratory plot or two about the variables of interest to make sure they look okay
+-   write a note to "future you" about what tests you think are appropriate and why
+-   you might also choose to calculate some descriptive statistics and/or do the analyses here
+
+In your Methods section:
+
+-   include a "complete" writeup of the methods, as described [here](http://users.stat.umn.edu/~rend0020/5915_2024/week07b.html#writing-it-up)
+
+In your Results section:
+
+-   include a "complete" writeup of the results, as described [here](http://users.stat.umn.edu/~rend0020/5915_2024/week07b.html#writing-it-up)
+-   present plot(s) that tell the story, with appropriate labels (unless otherwise specified)
+
+## Part 1A: Rat Microbiome
+
+A recent study explored how the gut microbiome of rats changed when exposed to stress.
+
+They had 24 rats, and exposed 12 to stress and kept 12 as a control. The Shannon diversity index of their gut microbiome was assessed twice, at day 0 (before any stress), and after 24 days of stress.
+
+(The rats were actually from two strains, 12 of each; we'll ignore that in the data file for now.)
+
+For this assignment, I want you to explore two scientific questions; we want to compare the diversity between day 0 and day 24 in the control rats, and we want to compare how the change between day 0 and day 24 differs between the control group and the stressed group.
+
+The code below will read in the data, make a new column with the difference, and then make a subset of the data with just the control rats.
+
+```{r}
+#| message: false
+rats <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/stressedrats.csv", skip=6) |> 
+  mutate(diff = d24 - d0)
+ratsC <- rats |> filter(treatment=="control")
+```
+
+You'll need to do two analyses here; a paired t-test on diversity between day 0 and day 24 in the just the control rats, and a two-sample t-test on the difference between the groups. (You should find in your explorations that using normal based tests are appropriate.) Please also include means and CIs for the two days (for the control rats) and the differences (for each group).
+
+Even though there are two analyses, please only write one methods and one results section, just like in a journal article. However, do please include two plots in your results section, one for each question of interest.
+
+## Part 1B: Rats, continued
+
+We decided above that the CLT was likely good enough to use normal based inference, but let's go back and say for some reason we weren't comfortable with that and instead chose to do non-parametric analyses.
+
+To give a sense of the size of the differences we observed, report medians instead of means. See [notes from Week 3](http://users.stat.umn.edu/~rend0020/5915_2024/week03a.html#numerical-exploration).
+
+For this part, the Details section can be brief (probably just the calculations of the medians) and you don't need to create any additional plots.
+
+## Part 2A: Bears
+
+A recent study investigated seasonal patterns in bears in the Polish Carpathian Mountains. They collected samples of bear scat during two seasons; in the spring, when bears are leaving their dens and have lower food intake, and in the fall, when they are increasing their intake in preparation for hibernation. On each sample, they measured the faecal cortisol metabolites (FCM), a "well-established tool to quantify stress in captive and free-ranging species," and two measures of diet quality, faecal nitrogen (FN) and faecal carbon (FC). We'll focus here on the FCM.
+
+The bears also came from two areas; we'll ignore that for now.
+
+When you explore the data, you should first discover that it's skewed; then try [plotting the data on the log scale](http://users.stat.umn.edu/~rend0020/5915_2024/week03b.html#log-transformations) and you should find that it's mostly normal.
+
+For this analysis, you'll need a two-sample t-test; as indicated by your plots, perform it on the log scale.
+
+```{r}
+#| message: false
+bears <- read_csv("http://www.stat.umn.edu/~rend0020/data/bear_scat.csv")
+```
+
+## Part 2B: Bears, again
+
+As we did with the rats, let's redo this using non-parametric analyses. Use medians again to give a sense of the differences, and again, the Details section can be brief and you don't need to create any additional plots. For this analysis, don't do any log-transformations; for medians and non-parametric tests it wouldn't matter anyway.

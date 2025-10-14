@@ -1,0 +1,190 @@
+---
+title: "Review and Nonparametric"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week08b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(umncvmstats)
+library(gt)
+```
+
+# Review: Types of *t*-test
+
+-   one-sample t-test
+-   paired t-test
+-   two-sample t-test
+
+## paired *t*-test example
+
+Consider the number of vessels in inner and outer portion of meniscus.
+
+-   one-sample *t* for number of vessels on each side (separately)
+
+-   paired *t* for comparing the two sides
+
+```{r}
+#| message: false
+mdat <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/vessels.csv") 
+m1 <- one_t_inference(Outer + Inner ~ 1, data=mdat)
+m2 <- paired_t_inference(Outer - Inner ~ 1, data=mdat)
+combine_tests(m1, m2)
+```
+
+```{r}
+#| fig.width: 4
+#| fig.height: 6
+ggplot(as_tibble(m1), mapping=aes(.y, mean)) +
+  geom_point() +
+  geom_errorbar(aes(ymin=conf.low, ymax=conf.high), width=0.5) +
+  labs(x="Location", y="Mean Vessel Count (95% CI)")
+```
+
+## two-sample t-test example
+
+In an experiment to determine whether seeding clouds with silver iodide increases rainfall, 52 clouds were randomly assigned to be seeded or not. The amount of rain they generated was then measured (in acre-feet).
+
+-   one-sample *t* for amount of rain with each treatment
+
+-   paired *t* for comparing the two treatments
+
+For this one we also log-transformed before running the test, as the data was very skewed.
+
+```{r, message=FALSE}
+cdat <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/clouds.csv", skip=4)
+c1 <- one_t_inference(log(Rain) ~ Trt, data=cdat)
+c2 <- two_t_inference(log(Rain) ~ Trt, data=cdat)
+combine_tests(c1, c2)
+```
+
+## writing up results...
+
+-   **Methods:** scientific question, analysis type, variables used and how, results used, assumptions check
+
+-   **Results:** In context, direction clear, estimate and CI in addition to p-values. Careful with language.
+
+-   **Plot:** Tells your story, appropriate labels
+
+# Choosing a test
+
+What are the types and roles of the variables of interest?
+
+```{r}
+#| echo: false
+tmp <- tibble(expl=c("no explanatory<br>variable", 
+                     "paired response variables",
+                     "binary<br>explanatory", 
+                     "categorical<br>explanatory", 
+                     "numerical<br>explanatory"), 
+              cat=c("one-proportion test", 
+                    "paired proportion test<br>(McNemar's)",
+                    "two-proportion test",
+                    "independence test<br>(Also pairwise tests)", 
+                    "logistic regression"),
+              num=c("one-sample t-test", 
+                    "paired t-test",
+                    "two-sample t-test", 
+                    "ANOVA",
+                    "correlation,<br>linear regression"),
+              num2=c("one-sample Wilcoxon test", 
+                    "paired Wilcoxon test",
+                    "two-sample Wilcoxon test", 
+                    "Kruskal-Wallis<br>(Also pairwise tests)",
+                    "non-parametric correlation"))
+tmp[,1:3] |> gt() |>  tab_options(table.font.size = "90%") |>
+  fmt_markdown(columns = everything()) |>
+  cols_label(
+    expl = " ",
+    cat = "binary<br>response",
+    num = "numerical<br>response<br>(sufficiently normal)",
+    .fn = md
+  )
+```
+
+Can you think of an examples of each situation from your areas of interest?
+
+# Non-parametric tests
+
+What if the data is not sufficiently normal to be comfortable doing a *t*-test?
+
+## Two-sample Wilcoxon test
+
+-   Also called "rank sum" test
+
+-   Usually just a *p*-value reported
+
+-   Computes the difference between all possible pairs of individuals, one from each group
+
+    -   Null is that that difference is equally likely to be positive than negative
+
+    -   Can consider the median of these differences (called the psuedomedian)
+
+-   Usually percentiles (median) reported to give idea of effect size, though test is not technically about the median
+
+```{r}
+two_wilcoxon_inference(Rain ~ Trt, data=cdat)
+```
+
+Note that the *p*-value doesn't change at all if we log-transform
+
+```{r}
+two_wilcoxon_inference(log(Rain) ~ Trt, data=cdat)
+```
+
+## Paired Wilcoxon test
+
+-   Also called "signed rank" test
+
+-   Usually just a *p*-value reported
+
+-   First computes the difference for each individual (like paired *t*)
+
+    -   Then computes the difference (in the differences) for all possible pairs of individuals
+
+    -   Null is that that difference is equally likely to be positive than negative
+
+    -   Can consider the median of these differences (called the psuedomedian)
+
+-   Usually percentiles (median) reported to give idea of effect size, though test is not technically about the median
+
+```{r}
+paired_wilcoxon_inference(Outer - Inner ~ 1, data=mdat)
+```
+
+## Other non-parametric tests
+
+-   one-sample Wilcoxon; like one-sample *t*-test, rarely used
+
+-   Kruskal-Wallis test: omnibus test for differences between two or more groups
+
+    -   we'll see an example when we do ANOVA
+
+## The toolbox (again)
+
+```{r}
+#| echo: false
+tmp |> gt() |>  tab_options(table.font.size = "90%") |>
+  fmt_markdown(columns = everything()) |>
+  cols_label(
+    expl = " ",
+    cat = "binary<br>response",
+    num = "numerical<br>response<br>(sufficiently normal)",
+    num2 = "numerical<br>explanatory<br>(not normal enough)",
+    .fn = md
+  )
+```
+

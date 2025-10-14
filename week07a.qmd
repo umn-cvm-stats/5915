@@ -1,0 +1,259 @@
+---
+title: "Inference on Proportions"
+format:
+  html: default
+  revealjs:
+    output-file: week07a_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week07a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+---
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+conflicts_prefer(dplyr::filter, dplyr::lag)
+```
+
+For today...
+
+-   Be able to compute SE for a single proportion, and a difference between proportions
+
+-   Use R to compute p-values and confidence intervals for a single proportion (and know which method to choose)
+
+-   Use R to compute p-values and confidence intervals for a difference in proportions
+
+## Inference on proportions
+
+If the central limit theorem is good enough ...
+
+-   p-value is computed from Z-score of `(estimate - null) / SE`
+
+-   CI is computed using ME of `± z* × SE`
+
+What is the SE? Is the CLT good enough?
+
+## The Standard Error
+
+The SE for a single proportion is `p(1-p)/n`, where `p` is the true proportion.
+
+What is the SE when...
+
+-   p=0.5, n=20?
+
+-   p=0.1, n=20?
+
+-   p=0.9, n=20?
+
+-   p=0.05, n=20?
+
+-   p=0.5, n=200?
+
+-   p=0.1, n=100?
+
+What do you notice?
+
+------------------------------------------------------------------------
+
+What is the SE when...
+
+-   p=0.5, n=20? 0.11
+
+-   p=0.1, n=20? 0.067
+
+-   p=0.9, n=20? 0.067
+
+-   p=0.05, n=20? 0.049
+
+-   p=0.5, n=200? 0.035
+
+-   p=0.1, n=100? 0.03
+
+What do you notice?
+
+## Three issues when doing proportions!
+
+First issue:
+
+-   We don't know the true proportion!
+
+-   for p-value, not a problem, we assume the null proportion is true
+
+-   for CI, what to do?? Have to estimate using data
+
+Second issue:
+
+-   SE is different for different values of the true proportion
+
+-   smaller when near 0/1, larger when near 0.5
+
+Third issue:
+
+-   only certain observed values (and therefore certain CIs) are possible!
+
+-   ie, probability of being close to true proportion is not smooth, but has jumps
+
+## The Easy Option (Asymptotic Method)
+
+This method works when the CLT is good enough
+
+-   require at least 10 successes and 10 failures to proceed (rule of thumb)
+-   use null proportion for hypothesis testing
+-   use estimated proportion as best guess for making a CI
+
+However...
+
+-   CIs and p-values won't always agree (ie CI might include null when p\<0.05)
+-   CIs can be outside of (0,1) range
+
+**This works fine for p-values, but many better fixes exist for CI, especially with modern software.**
+
+## Improved Method 1: Wilson (1927)
+
+-   ok if at least 5 successes and 5 failures (rule of thumb)
+
+-   gives correct confidence on average (sometimes a little more confident, sometimes a little less)
+
+-   based on computing p-value (using normal distribution) for all possible null values, and making an interval of those that meet p \< desired level.
+
+## Improved Method 2: "exact"; Clopper-Pearson (1934)
+
+-   always ok
+
+-   always gives at least the desired confidence (so on average is too conservative)
+
+-   based on mathematics of proportions
+
+## To do in R:
+
+For `k` successes out of `n` trials, or for
+
+Wilson method:
+
+-   `one_proportion_inference(k, n, method="wilson")`
+
+Exact (Clopper-Pearson) method:
+
+-   `one_proportion_inference(k, n, method="exact")`
+
+Let's try it using all three methods ...
+
+-   10/20 ?
+-   2/20 ?
+-   18/20 ?
+-   100/200 ?
+-   10/100 ?
+
+## Two proportions
+
+To get SE of a difference, need to add variances and then sqrt
+
+-   sqrt(SE1 + SE2)
+-   sqrt( p1(1 - p1) / n1 + p2(1 - p2) / n2 )
+
+What is SE when...
+
+-   p1=0.2 and p2=0.6, n1=n2=30?
+-   p1=0.9 and p2=0.95, n1=n2=30?
+
+## Does this work?
+
+Usual asymptotics aren't too bad, except don't know the true proportions again!
+
+In practice, we use our data to estimate this, in two ways:
+
+-   When doing hypothesis test, estimate a single "pooled proportion" (total successes/total trials), and use this for both p1 and p2
+
+-   When doing confidence intervals, estimate separately
+
+Using two methods means that p-values and CIs don't always agree, but they usually do...
+
+## To do "by hand": p-value
+
+Compare 15/50 with 25/50
+
+```{r}
+p_pooled <- (15+25)/(50+50)
+se <- sqrt(p_pooled*(1-p_pooled)/50 + p_pooled*(1-p_pooled)/50)
+diff <- (25/50)-(15/50)
+z <- diff/se
+pnorm(-abs(z))*2
+```
+
+## To do "by hand": CI
+
+Compare 15/50 with 25/50
+
+```{r}
+p1 <- 15/50
+p2 <- 25/50
+se <- sqrt(p1*(1-p1)/50 + p2*(1-p2)/50)
+diff <- (25/50)-(15/50)
+z <- qnorm(1-0.05/2)
+diff + c(-1,1)*z*se
+```
+
+## To do in R
+
+For `k1/n1` and `k2/n2`:
+
+-   `two_proportion_inference( c(k1, k2), c(n1, n2) )`
+
+Let's try it (just letting R do the math)...
+
+Compare 15/50 with 25/50
+
+## The "Continuity correction"
+
+-   an option (on by default) to have better behavior with small sample sizes
+
+Compare 15/50 with 25/50
+
+```{r}
+two_proportion_inference(c(15, 25), c(50, 50), correct=FALSE)
+two_proportion_inference(c(15, 25), c(50, 50))
+```
+
+## More on the `umncvmstats` inference functions
+
+These functions can also use the *formula* notation.
+
+Generally, this looks like this:
+
+-   `FUN( response ~ explanatory, data=dat)`
+
+where `response` and `explanatory` are variables in the data set `dat`
+
+For a proportion test, this will do the count and do the test in one step.
+
+## Use cases:
+
+For a one-sample test (so no explanatory variable), use `1`:
+
+-   `one_proportion_inference(response ~ 1, data=dat)`
+
+To separately by groups (as defined by another variable `groups`):
+
+-   `one_proportion_inference(response ~ groups, data=dat)`
+
+For a two-sample test,
+
+-   `two_proportion_inference(response ~ groups, data=dat)`
+
+Often useful to combine results into a single table:
+
+-   `combine_tests(test1, test2, ...)`

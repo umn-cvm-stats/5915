@@ -1,0 +1,49 @@
+---
+title: "Proportion Tests Summary"
+format:
+  html: default
+  docx: default
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+---
+
+## for one proportion
+
+-   `one_proportion_inference`
+    -   for a single binary variable
+    -   just confidence intervals by default
+        -   uses Wilson method if CLT good enough
+        -   uses Clopper-Pearson method if not
+        -   can override default if desired
+    -   can ask for a hypothesis test if specify a null value
+
+## for two proportions
+
+-   `two_proportion_inference`
+    -   compares proportions between two groups
+    -   gets CI for absolute difference in proportion
+    -   gets p-value for null of no difference
+    -   uses "continuity correction" to improve CLT
+    -   okay when expect \>5 successes/failures in both groups under null
+
+## for categorical variables with ≥ 2 levels
+
+-   `independence_test`
+    -   for how two categorical variables are related
+    -   an omnibus test for any difference, so just a p-value
+    -   use chi-squared when expect \>5 successes/failures in all groups under null
+    -   otherwise use Fisher's
+-   `pairwise_proportion_test`
+    -   two proportion tests for all pairs of groups
+    -   need to adjust *p*-values for multiple comparisons
+
+## for paired proportions
+
+-   `paired_proportion_test`
+    -   compares proportions of two variables in same group
+    -   also called "McNemar's test"
