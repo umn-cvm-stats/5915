@@ -49,7 +49,7 @@ What is the SE? Is the CLT good enough?
 
 ## The Standard Error
 
-The SE for a single proportion is `p(1-p)/n`, where `p` is the true proportion.
+The SE for a single proportion is `sqrt(p(1-p)/n)`, where `p` is the true proportion.
 
 What is the SE when...
 
@@ -67,6 +67,7 @@ What is the SE when...
 
 What do you notice?
 
+::: {.content-hidden unless-format="revealjs"}
 ------------------------------------------------------------------------
 
 What is the SE when...
@@ -84,6 +85,7 @@ What is the SE when...
 -   p=0.1, n=100? 0.03
 
 What do you notice?
+:::
 
 ## Three issues when doing proportions!
 
@@ -140,7 +142,7 @@ However...
 
 ## To do in R:
 
-For `k` successes out of `n` trials, or for
+For `k` successes out of `n` trials:
 
 Wilson method:
 
@@ -150,7 +152,7 @@ Exact (Clopper-Pearson) method:
 
 -   `one_proportion_inference(k, n, method="exact")`
 
-Let's try it using all three methods ...
+Let's try it using all three methods (SE=`sqrt(p(1-p)/n)`)...
 
 -   10/20 ?
 -   2/20 ?
