@@ -1,5 +1,5 @@
 ---
-title: "TODO 8"
+title: "TODO 8: Homework 4"
 ---
 
 ```{r}
@@ -10,29 +10,17 @@ library(readxl)
 library(umncvmstats)
 ```
 
-This week's assignment will include some of the 2024 assignment from both last week and this week.
+# Homework 4
 
-## 2024's assignment:
+For homework 4 (due Thu Oct 30), please choose one Part from the [Week 7 (Proportion Inference Analyses)](week07todo.html#proportion-inference-analyses) to write up and one Part from [Week 8 (Mean Inference Analyses)](http://users.stat.umn.edu/~rend0020/5915_2025/week08todo.html#mean-inference-analyses) to write up.
 
-This assignment should follow the same guidelines as [HW7](week08work.html), except that I would like you to include a Details section (unless otherwise specified), in addition to a Methods and Results sections. While I will ask Kirsten to focus on the Methods and Results, she may go back to the Details section when needed to understand what you did better.
+Use the [Guidelines for Writing Up Analyses](week07todo_guidelines.qmd) for this assignment.
 
-In your Details section:
+Note that I expect you to know how to do all of these analyses, even though I'm only asking you to submit one from each week.
 
--   read in the data
--   make exploratory plot or two about the variables of interest to make sure they look okay
--   write a note to "future you" about what tests you think are appropriate and why
--   you might also choose to calculate some descriptive statistics and/or do the analyses here
+# Mean Inference Analyses
 
-In your Methods section:
-
--   include a "complete" writeup of the methods, as described [here](http://users.stat.umn.edu/~rend0020/5915_2024/week07b.html#writing-it-up)
-
-In your Results section:
-
--   include a "complete" writeup of the results, as described [here](http://users.stat.umn.edu/~rend0020/5915_2024/week07b.html#writing-it-up)
--   present plot(s) that tell the story, with appropriate labels (unless otherwise specified)
-
-## Part 1A: Rat Microbiome
+## Part 1: Rat Microbiome
 
 A recent study explored how the gut microbiome of rats changed when exposed to stress.
 
@@ -55,15 +43,15 @@ You'll need to do two analyses here; a paired t-test on diversity between day 0 
 
 Even though there are two analyses, please only write one methods and one results section, just like in a journal article. However, do please include two plots in your results section, one for each question of interest.
 
-## Part 1B: Rats, continued
+### Part 1 (extra): Rats, continued
+
+*I would like you to be comfortable doing non-parametric analyses, and I may include an analysis that needs an analysis like this on the final, so please try this, but you don't need to turn it in.*
 
 We decided above that the CLT was likely good enough to use normal based inference, but let's go back and say for some reason we weren't comfortable with that and instead chose to do non-parametric analyses.
 
-To give a sense of the size of the differences we observed, report medians instead of means. See [notes from Week 3](http://users.stat.umn.edu/~rend0020/5915_2024/week03a.html#numerical-exploration).
+To give a sense of the size of the differences we observed, report medians instead of means. See [notes from Week 3](http://users.stat.umn.edu/~rend0020/5915_2025/week03a.html#numerical-exploration).
 
-For this part, the Details section can be brief (probably just the calculations of the medians) and you don't need to create any additional plots.
-
-## Part 2A: Bears
+## Part 2: Bears
 
 A recent study investigated seasonal patterns in bears in the Polish Carpathian Mountains. They collected samples of bear scat during two seasons; in the spring, when bears are leaving their dens and have lower food intake, and in the fall, when they are increasing their intake in preparation for hibernation. On each sample, they measured the faecal cortisol metabolites (FCM), a "well-established tool to quantify stress in captive and free-ranging species," and two measures of diet quality, faecal nitrogen (FN) and faecal carbon (FC). We'll focus here on the FCM.
 
@@ -78,6 +66,8 @@ For this analysis, you'll need a two-sample t-test; as indicated by your plots, 
 bears <- read_csv("http://www.stat.umn.edu/~rend0020/data/bear_scat.csv")
 ```
 
-## Part 2B: Bears, again
+### Part 2 (extra): Bears, continued
 
-As we did with the rats, let's redo this using non-parametric analyses. Use medians again to give a sense of the differences, and again, the Details section can be brief and you don't need to create any additional plots. For this analysis, don't do any log-transformations; for medians and non-parametric tests it wouldn't matter anyway.
+*I would like you to be comfortable doing non-parametric analyses, and I may include an analysis that needs an analysis like this on the final, so please try this, but you don't need to turn it in.*
+
+As we did with the rats, let's redo this using non-parametric analyses. Use medians again to give a sense of the differences, and again For this analysis, don't do any log-transformations; for medians and non-parametric tests it wouldn't matter anyway.

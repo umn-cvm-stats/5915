@@ -1,14 +1,20 @@
 ---
-title: "TODO 7"
+title: "TODO 7: Quiz 2"
 ---
 
-## Quiz 2
+# Quiz 2
 
-The main assignment for this week is a Quiz; it will be available on Canvas and will focus on the ideas from the last two weeks about statistical inference. I will add more review here.
+The main assignment for this week is a Quiz; it will be available on Canvas and will focus on the ideas from the last two weeks about statistical inference, including:
 
-Next week's assignment will be a homework with analyses; it will likely include some of this assignment from last year.
+-   interpreting p-values and confidence intervals; see especially the examples and class discussion from the interpretation review on Tuesday.
 
-## 2024's assignment from this week:
+-   computing z-scores, p-values, standard errors, margin of errors, and confidence intervals
+
+-   understanding the relationship between p-values and confidence intervals
+
+Next week's assignment will be a homework with analyses; I will ask you to turn in one of the following analyses from this week, and one from a similar list for next week. Here are the [guidelines for writing up analysis](week07todo_guidelines.html).
+
+# Proportion Inference Analyses
 
 ```{r}
 #| include: false
@@ -22,35 +28,7 @@ library(gt)
 conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 ```
 
-For each part, do an appropriate analysis and write "complete" methods and results, including at least one plot.
-
-I suggest you also include a "Details" section where you show your work. Think of this audience for this section as the next researcher in your lab (possibly future you...) who needs to understand what you did.
-
-For this assignment, of course, it'll help Kirsten in troubleshooting any issues you had or assessing where you might have gotten off track. I'll require this section for the take-home final, but because I'm only adding these guidelines now, it's optional for this assignment.
-
-Here's a rough checklist of how to accomplish this.
-
--   Read in the data and make sure it looks okay. Note that the code below skips the meta data and converts the categorical variables to factors. Make sure you know how to do that, I may not always provide that code.
-
--   Determine how the variables in the data set relate to the questions of interest. What types are they, and what roles do they play? In this assignment, I'm usually only giving you the variables you'll need. In the future, there may be other variables in the data set that relate to other questions.
-
--   Make exploratory plot(s) about the variables of interest. Confirm that everything looks as you expect it to and start building some intuition about the question of interest.
-
--   If appropriate, also calculate some descriptive statistics, for the same reasons. These may be reported as part of the analysis output, if so, no need to do so here.
-
--   Decide what kind of analysis is appropriate by using your decisions above about what types of variables they are and what roles they play. For this assigment, I'll tell you what analyses to do, but make sure you consider for yourself why those methods are appropriate here. If necessary, check any assumptions.
-
--   Determine what output you're going to need to answer the question. Note that I try to phrase the questions intentionally to ask you to consider how big the difference is, rather than simply asking something like "is there an association."
-
-All of the above can go in the optional "details" section. Remember, the idea is to explain enough so that you could understand what you did and why when you go back to it six months from now. Once you've done the above...
-
--   You should now have enough information to begin writing the methods section, though you may have to add information later based on exactly which version of the test is chosen.
-
--   And then do the analysis and write up the results. You'll probably include the R output from the analyses here, but it could also go in the "details" section if that makes more sense in a particular situation.
-
--   Finally, make a plot to accompany your analysis. This could either be a plot from the raw data or a plot that used the output from the analysis. I'll make suggestions below for this assignment.
-
-# Part 1: Cow Isolation
+## Part 1: Cow Isolation
 
 It is believed that some cows prefer isolation when calving, and will move to an individual pen when it is time to give birth. This study tested if they would be more likely to that when the individual pen had a gate on it for additional isolation. In this study, cows either were placed in a location where the individual pen had a gate, or where it did not, and their choice of whether or not to use the pen was recorded.
 
@@ -70,7 +48,7 @@ For this question, you'll use a two-sample proportion test. Be sure also report 
 
 For a plot, consider either a bar plot of the counts (see [these examples](http://users.stat.umn.edu/~rend0020/5915_2024/week02a.html#plotting-counts)) or a plot of the estimated proportions for each group with 95% CI error bars (see [this example](http://users.stat.umn.edu/~rend0020/5915_2024/week07b.html#using-umncvmstats-output)), and be sure to label the axes meaningfully.
 
-# Part 2: Cat Dental Procedures
+## Part 2: Cat Dental Procedures
 
 Overuse of antimicrobial products is a growing problem. In this study, records on dental procedures in cats were accessed, the number of extractions performed (None, 1-2, or 3+) and whether or not antimicrobial was used (Yes/No).
 
@@ -91,7 +69,7 @@ For this question, you'll use an independence test and a pairwise proportion tes
 
 -   Also, for this question, be sure to consider what your results mean, and interpret the statistical significance appropriately. I've chosen this data set on purpose so that the results should feel odd. Make sure you think about how you might explain these results to a member of your research group who hasn't had a statistics class.
 
-# Part 3: Dog Jealousy
+## Part 3: Dog Jealousy
 
 30 dogs were tested to see if they had jealous responses while their owner was playing with either a stuffed dog or a stuffed pumpkin (actually a jack-o-lantern).
 
