@@ -1,0 +1,177 @@
+---
+title: "Non-parametrics and Coefficients"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week09b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(readxl)
+library(here)
+library(umncvmstats)
+```
+
+```{r}
+#| message: false
+aldrin <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/aldrin.csv") |>
+  mutate(depth=factor(depth))
+```
+
+## Non-parametric alternatives
+
+The Kruskal-Wallis test is the non-parametric alternative to an ANOVA.
+
+It is again an "omnibus" test looking for any differences between the groups.
+
+```{r}
+kruskal_wallis_test(aldrin ~ depth, data=aldrin)
+```
+
+Like the Wilcoxon test, it only depends on the ordering of the data points, so log-transforming the data has no effect.
+
+```{r}
+kruskal_wallis_test(log(aldrin) ~ depth, data=aldrin)
+```
+
+Another option is to do pairwise Wilcoxon tests. Again, we should adjust for multiple comparisons.
+
+You may also run into "Dunn's" test; this is another pairwise non-parametric test.
+
+```{r}
+pairwise_wilcoxon_inference(aldrin ~ depth, data=aldrin)
+```
+
+## Model coefficients
+
+We've only looked at the Anova table and model means before; now we're also going to look at the coefficients, as that will help us understand more complex models.
+
+```{r}
+m_aldrin <- lm(aldrin ~ depth, data=aldrin)
+```
+
+Here are the model means and the pairwise differences.
+
+```{r}
+model_means(m_aldrin, ~depth)
+pairwise_model_means(m_aldrin, ~depth)
+```
+
+But what's going on behind the scenes in the model?
+
+-   It's fitting an equation, similar to a regression:
+
+    y = b0 + b1 · x1 + b2 · x2 + ...
+
+-   b0, b1, b2, ... are the "coefficients" and x1, x2, ... are variables from the data
+
+Here are the coefficients from this model:
+
+```{r}
+model_coefs(m_aldrin)
+```
+
+-   Similar to a regression, the "intercept" is the estimated mean when all other variables in the model are zero.
+
+-   But what's "depthmiddepth"?
+
+    -   R turns a categorical predictor into "indicator" variables. An indicator variable is 0 or 1, depending if some condition is met. Here "depthmiddepth" is 1 if the depth variable is "middepth" and 0 otherwise.
+
+    -   These are new columns in the data set, consisting only of 0s and 1s. (This happens behind the scenes, they're not actually added to the version of the data set we see.)
+
+    -   The notation `I`(…) is often used, for example, `I`(depth is "middepth").
+
+-   Similarly "depthsurface" is `I`(depth is "surface")
+
+-   Note that "depthbottom" is missing!
+
+    -   It's not needed as we know that depth is "bottom" whenever "depthmiddepth" and "depthsurface" are 0.
+
+    -   There's always one level that is missing; this level is called the "baseline" level.
+
+-   We can now write out a mathematical equation for the estimated mean:
+
+    -   Aldrin = 6.04 - 0.99 · `I`(depth is "middepth") - 1.84 · `I`(depth is "surface")
+
+-   From this we could compute the means for all the groups
+
+    -   bottom: 6.04 - 0.99 · 0 - 1.84 · 0 = 6.04
+
+    -   middepth: 6.04 - 0.99 · 1 - 1.84 · 0 = 6.04 - 0.99 = 5.05
+
+    -   surface: 6.04 - 0.99 · 0 - 1.84 · 1 = 6.04 - 1.84 = 4.20
+
+-   Checking with `model_means`:
+
+```{r}
+model_means(m_aldrin, ~depth)
+```
+
+-   We could also check with `pairwise_model_means`:
+
+-   The `depthmiddepth` term was -0.99; that should be the difference between bottom and middepth.
+
+-   The `depthsurface` term was -1.84; that should be the difference between borrom and surface.
+
+```{r}
+pairwise_model_means(m_aldrin, ~depth)
+```
+
+Looks good!
+
+Let's go back and compare with the coefficients table again:
+
+```{r}
+model_coefs(m_aldrin)
+```
+
+-   These coefficients is often part of the output and can be very helpful in understanding what's happening behind the scenes.
+
+-   But usually not useful for inference...
+
+    -   Missing some of the pairwise comparisons, only compares against "baseline"
+
+    -   Doesn't adjust p-values for multiple comparisons
+
+## Another example
+
+Let's go back to the goat data we looked at on Tuesday.
+
+```{r}
+#| message: false
+goats2 <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/fishoilgoats2.csv")
+ggplot(goats2) + aes(trt, ADG) + geom_beeswarm()
+```
+
+Here are the coefficients for the ANOVA model we built with the goats data on Tuesday.
+
+```{r}
+m1_goats <- lm(ADG ~ trt, data=goats2)
+model_coefs(m1_goats) |> set_digits(decimals=1)
+```
+
+Which level is R using as the "baseline" level?
+
+Can you use that to check that the model means are correct?
+
+```{r}
+model_means(m1_goats, ~ trt)
+```
+
+Can you find which coefficients appear in the pairwise model means output?
+
+```{r}
+pairwise_model_means(m1_goats, ~ trt) |> set_digits(decimals=1)
+```

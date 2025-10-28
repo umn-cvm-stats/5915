@@ -1,0 +1,386 @@
+---
+title: "One-way ANOVA"
+format:
+  html:
+    css: custom.css
+  docx: default
+format-links:
+  - text: Quarto
+    href: week09a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(readxl)
+library(here)
+library(umncvmstats)
+library(gt)
+library(patchwork)
+```
+
+```{r}
+#| include: false
+# readLines("~/Downloads/GMT20241029-152204_Recording.transcript.vtt") |>
+#   str_subset("^$", negate=TRUE) |>
+#   str_subset("^[0-9:. ->]+$", negate=TRUE) |>
+#   str_replace("^Aaron Rendahl: ", "") |>
+#   writeLines("transcript2024-10-29.txt")
+```
+
+Note: version 1.0.3 has improved ANOVA table output. Update with:
+
+```{r}
+#| eval: false
+devtools::install_github("AaronRendahl/umncvmstats", upgrade="never")
+```
+
+::: transcript
+So the big story, of course, is where we are in our toolbox; we are continuing with numerical response variables. We were comparing means when we had two different groups. So we had an explanatory variable with an explanatory binary variable. So just 2 levels in that. And so we could get the mean for one group, the mean for the other group, get the difference of the means, get the standard error of the difference, and do the kinds of things that we saw how to do with a normal inference.
+:::
+
+## ANOVA
+
+ANalysis Of VAriance:
+
+-   compares variability between groups to variability within groups
+    -   between groups: how different are group means than overall mean?
+    -   within groups: how different are data points than group mean?
+
+::: transcript
+Many times we have more than two levels in an explanatory factor; there's more than two groups. So we need something a little bit different when we have more than two groups, and that thing is called ANOVA. ANOVA stands for analysis of variance; AN is from "analysis", O is from "of", VA is from variance.
+
+Variance is a word that talks about the variability, and anova is comparing the variability within each of the groups (that is, the data points within each group) to the variability between the groups. And if the variability between the groups is more than you might expect, this is evidence that the groups are different. So it's sometimes helpful to just see a picture of loosely what this looks like.
+:::
+
+```{r}
+#| echo: false
+#| fig.width: 8
+#| fig.height: 4
+set.seed(1)
+tmp <- tibble(g=rep(1:4, each=15)) |> 
+  mutate(e = rnorm(n()), 
+         y1 = 10 + g + e*2, 
+         y2 = 10 + g + e/2,
+         g=factor(g))
+p1 <- ggplot(tmp) + aes(g, y1) + geom_beeswarm() +
+  labs(title="Weaker Evidence")
+p2 <- ggplot(tmp) + aes(g, y2) + geom_beeswarm() +
+  labs(title="Stronger Evidence")
+p1 | p2
+```
+
+::: transcript
+In the groups on the left, the variability within the groups is bigger compared with the variability within the groups than in the groups on the right; there's more overlap, one could say. The variability within the groups is smaller compared with the variability between the groups. So this is more evidence, stronger evidence that the groups are different from one another. Though overlap isn't a great way to think about this, because the sample size matters, too. The smaller your sample size, the more separation you need in order to have evidence for a difference. This is the big idea as we're thinking about: how different are my groups from one another, and comparing this with how different the data points are within each group.
+:::
+
+### "Assumptions"
+
+-   Independent data points
+-   (roughly) Normally distributed within groups
+-   Equal variance in all groups
+
+Can use model diagnostic plots, but usually with simple anova, just use boxplots.
+
+::: transcript
+We're starting to do what's called modeling. Now, you can make a case that everything we've done up until now is a model as well. But we're starting to have some stronger assumptions about what's going on when we're building these models. And the first one is one we've had all the time throughout the semester that the data points are independent from one another. Each individual observation has to give you a unique piece of information about your scientific question of interest. We also need within the groups the data points to be roughly normally distributed, and the new one that we started talking about a little bit when we were doing diagnostic plots for regressions is that the variability within each of the groups needs to be about the same.
+
+So when we are looking here, what we're looking for is that the variability in group 1 is similar to Group 2, is similar to Group 3, and is similar to Group 4. And these don't have to be exactly perfect for ANOVA to work. The normally distributed one in particular; the bigger your sample size, the less important it is that it's normally distributed to make an inference about the mean. But if it's mostly in the middle, coming out evenly on both sides, we should be okay; the skew is really what can cause us more problems. This one's probably fine.
+
+The equal variance. I didn't put a rule of thumb on the slides, because I don't have any justification for it that I've heard. But some people say, if the standard deviation is within a factor of 2 between the biggest and the smallest, you're probably fine. There's probably literature out there, but I don't know it.
+
+And we could do more formal things. We could make some diagnostics plots like we did for regression. But more often when you're just doing a simple ANOVA, like we're going to be doing today, people just normally just use box plots and look at it and say, Is it mostly normally distributed? Is the variance about equal? There are formal tests for these kinds of things, but they can be too sensitive when the sample size is too big and not sensitive enough when the sample size is too small. And we don't really care if there's statistically significant evidence of unequal variance; we instead care about how different the variances are. So just a p-value from a test isn't the right thing to be looking at, anyway. Just visually looking at if the variance seems to be about the same in all the groups is usually much more appropriate.
+:::
+
+## Pollution
+
+::: transcript
+Okay, so I've got a couple examples of things for today; first I'm going to walk through this example, and then I've got an example that we'll pull from that we did earlier in the semester, and then we'll come back to this one.
+:::
+
+```{r}
+#| message: false
+aldrin <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/aldrin.csv") |>
+  mutate(depth=factor(depth))
+```
+
+How does the level of pollution depend on the depth in the water?
+
+::: transcript
+We have a data set here on pollution; it's on the website, so you can just read it in like this. It has two variables that we're going to be interested in. On the horizontal axis I have the depth of the water; did they take the sample at the bottom of the river, in the middle of the river, or at the surface of the river. And on the vertical axis, the other variable we're interested in is the Aldrin concentration, and the higher the concentration, the more pollution is. And they're looking to see how does the concentration of Aldrin vary between the surface, the mid depth, and the bottom of the river.
+:::
+
+```{r}
+ggplot(data=aldrin, mapping=aes(x=depth, y=aldrin)) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm()
+```
+
+::: transcript
+And so the first thing we do is we make an exploratory plot. Look at it to make sure the data looks reasonable that we don't have anything crazy going on and try to build some intuition for what's going on. So without being subject matter experts, we don't really know what kind of values to expect, but there aren't any crazy outliers in this data set, and they are mostly normally distributed. So I'm not too worried about that. I also don't see a lot of skew. The variance kind of looks like I've got more variability at the bottom of the river than I do at the top of the river. This is probably just fine to continue with for an ANOVA. If it was more than this, maybe I would start to worry. But just from the box plots it seems to be within a factor of two, for how spread out it is at the surface compared with the bottom.
+
+As we'll see later, as is often the case when the data is more spread out when the mean is higher, if we log transform this, the data will get more equally distributed (more equal variance) between the groups, and maybe we can make a case that that's just as reasonable to talk about how much times more pollution there tends to be at the bottom than the surface rather than in terms of absolute units. But I'm going to do it in absolute units, now, and then we'll come back to this one and do it on the log transform scale and see what happens.
+:::
+
+```{r}
+aldrin |> summarize(n=n(), mean=mean(aldrin), sd=sd(aldrin), .by=depth) |>
+  mutate(se=sd/sqrt(n)) |> as_gt() |> fmt_number(c("mean", "sd", "se"), decimals=2)
+```
+
+::: transcript
+Okay. So we've explored our data made sure it looks okay, and we've sort of visually checked our assumptions that they're mostly normally distributed. The variance isn't too different between the groups. So we can go on and do some numerical exploration. So here I'm just using the summarize function to compute the mean and the standard deviation and the standard error in each of the three groups. So the mean is bigger at the bottom than is the surface. This matches what we saw in the plot, we should be expecting that when we do our modeling, the standard deviation is bigger at the bottom than the surface. It's a little over twice as much. So this is maybe on the edge of being worried. And I computed a standard error there as well.
+:::
+
+### Building a linear model
+
+```{r}
+m <- lm(aldrin ~ depth, data=aldrin)
+```
+
+::: transcript
+So an Anova is an example of what's called a linear model; we briefly saw this earlier when we were introducing regression. And so we're going to use the same "lm" function that we used when we were starting to explore regression, so this formula notation is hopefully starting to be familiar. We're putting our response variable on the left side, and then a tilde, and then our explanatory variable on the right side. So we read this as: I'm building a linear model to see how aldrin depends on depth, and these variables are coming from the aldrin data set.
+
+So I have the same name (aldrin) there twice; this is because I've named the data set aldrin, and within the aldrin data set I also have a variable named aldrin. So the first "aldrin" here is referring to the variable aldrin, and the second one is referring to the data set aldrin. I'm building that linear model and just storing it in a variable. It's nice when the variables have some meaning. I'm lazier than perhaps I should be, and often just make it "m" for model.
+
+As we started to see when we were introducing regression, when you're building a linear model in R, the way it works is you build your model, and then you sort of ask questions about your model, you say, Well, tell me this about the model. Tell me that about the model. Tell me this about the model. Make some plots this way about the model. But it all starts with just building the model, and then you proceed to do some other things to get some more output about the model.
+:::
+
+### Anova table
+
+```{r}
+model_anova(m)
+```
+
+-   df: number of independent data points estimating that term
+-   sumsq (Sum of Squares): total variability explained by that term
+-   meansq (Mean Squares): average variability explained by each independent data point for that term
+-   F: ratio of average variability explained between-group to within-group
+-   p.value: the p-value for how often that large a ratio would happen if the null was true
+
+::: transcript
+So one thing we might do is we might make an anova table. This function is one from our umncvmstats package that says, make an anova table for the model called m. So model_anova on m prints out a table that looks like this. For a standard ANOVA with just one variable. It's going to have 2 rows in it. It's going to have a row for the variable of interest, and it's going to have a row for the residuals. (This is sometimes called the error, which isn't a great term, because it gets mixed up with there being something wrong. There's nothing wrong with it.) The residuals are just how different the data points are from the group means. So these two rows here are getting at the two kinds of variability we want to compare when we're doing an Anova.
+
+The first row is going to tell us about the variability between the groups, the 3 depth levels, so the variability of the 3 depths. The second row is going to tell us about the variability of the groups of the data points within the groups. And what the anova is going to do is compare the variability of these 2 rows.
+
+So in this table you see a few things, you first see a degrees of freedom term. We talked about this before when we were doing just a T-test. Each of these terms is going to have a degrees of freedom and the degrees of freedom is, in a big picture sense, the number of independent pieces of information that give us information about that variability. Here I've got 3 depths, so in order to talk about how variable the 3 depths are. I need 2 pieces of information. If I know how different it is between 1 and 2, and how different it is between 2 and 3, that completely defines how variable my 3 things are. So the degrees of freedom there for depth is 2, because I have 3 depths. For the residuals, it's the variability of the points around the group means. There's 10 data points in each group, so I've got 9 pieces of information telling me about the variability in each group. Add those up to get 27 total pieces of information telling me about the variability.
+
+If you think about why we're adding up the degrees of freedom from the three groups, it's because we're estimating just one variability term for within the groups. This is why we should have roughly equal variance in all the groups, because we're just coming up with one measure of how variable the data points are within the groups. We don't have different variances in each group, they're instead all the same; a classic ANOVA says all the groups have roughly the same variability, which we call the variability within the groups.
+
+The sum of the squares column adds up the total variability explained by that term. And so just like in a regression, we did least squares, this is doing least squares also. So for the between group variability, that's looking at how different the group means are from the total mean and squaring those and adding them up. And for the within group variability, that's looking at how different the data points are from the group means and squaring those and adding them up. And what's going to matter for our inference is how much of the variability is explained by each and if I have more or less of that than I would expect. But the number of data points matter too; I have 27 pieces of information about residuals, so I should expect the sum of the squares to be bigger, because I'm adding up more things.
+
+So the next column is the mean of the squares; it takes that sum of squares and divides by the degrees of freedom. So this tells us how much variability, on average, is explained by each independent data point for that term. And so for depth, the mean of the squares is 8.48, and for residuals, it's 1.38. I could go more into the theory, but if those two things are about the same, then I'm getting about as much variability between the depths as I would expect, given how much within group variability there is. And in fact, we're going to make a ratio of those. That's what the F column, and an F statistic is when you've got a ratio of variances. And if that F statistic is big, where 1 is sort of our default; if it's 1, that's exactly what we'd expect if there were no differences between the groups. But of course there's sampling variability, so sometimes it's going to be bigger than one, and there's an F distribution just like there's a normal distribution that we'll use to get the p-values here.
+
+The F is 6.13; we see roughly 6 times as much variability explained by each piece of information for depth than we do for the residuals. How rare is that if I really was assuming the null hypothesis was true that all the groups were equal? That's going to happen 6 times in a thousand; the P value is .0064. This is pretty strong evidence that the depths are different, which. judging by our plot, we were seeing pretty strong differences between the depths we kind of would have expected to see that that shouldn't surprise us.
+
+This anova table, though. only really gives us a p-value. It's really not that interesting. It's what we call an omnibus test, just like the independence test, the chi-squared and the fisher's test that we saw when we had multiple groups and were comparing proportions. This is an omnibus (all at once), test for differences between groups.
+
+So it just tells us, something like, yeah, there's differences between the groups. But how big are those differences? And what are those differences? Which groups are bigger? How much bigger? Now, that's usually what we're much more interested in.
+:::
+
+### Some summary statistics
+
+“R-squared” is the percent of the total variation explained by the grouping variable. It’s the sum of squares (SS) for the grouping variable divided by the total sum of squares
+
+```{r}
+model_glance(m)
+```
+
+::: transcript
+One piece of information that is useful in describing how strong the relationship is, or how important this term is, is called the R-squared value, and R-squared is something that you probably have heard of before, and it gives us a sense of how much variability is explained by our term of interest. If we look back up at our anova table, the sum of squares is the variability of each term. So this shows that 17 units of variability are explained by the depth and 37 units of variability is explained by variability in the data points. So the ratio of 17 to the whole, that's the R squared, and is the percent of the total variation explained by the grouping variable.
+
+And this model_glance function outputs the R-squared along with a whole bunch of other sort of summary statistics about a model, which I won't talk about today. So 31% of the variability in our pollution levels, we can explain by how deep the sample was taken; 69% of the variability is just variability from sample to sample within the 3 depths.
+
+This is related to the p-value, in that the higher the R-squared, the smaller the p-value -- but it also depends on the sample size. So you could have a relatively small R-squared, like we do here, but if the sample size is big enough, that's going to be statistically significant. You could also have a bigger R-squared, and if the sample size is too small it will not be statistically significant. So this R-squared is a measure of the size of the effect of the variables.
+:::
+
+### The model means
+
+```{r}
+model_means(m, ~depth)
+```
+
+::: transcript
+But the R-squared doesn't tell us which one is bigger or smaller or how much bigger or smaller. So for that, we need to look at the means for each level of the variable. And we sort of know how to do this; we know how to compute the mean for each value. we know how to compute the standard deviation, and we know how to compute the standard error for each level; we did that earlier.
+
+The difference here is that this model_means function uses the variability estimated by the model to compute the standard error, rather than a separate standard error for each group. Remember the model is assuming the variability is the same in all the groups. So it's computing one standard deviation, and so here the standard error from model_means is the same for all the depths, because the sample size is the same for all the depths. That is, we assume the standard deviation is the same for all the 3 groups and dividing it by the square root of 10, because there were 10 sample sizes in each 10 data points in each group, so the standard error, according to the model, is the same in all the groups. If we believe that's a reasonable assumption, this is exactly what we should be doing - if we think, yeah, the spread of the data is roughly equal in all the groups. If that's true and I were to compute the standard deviation separately for each group, well, then, I'm sort of adding random noise to it, because one's going to be bigger or smaller just by random chance. So if I really believe the variability is the same in all groups, just getting one measure of variability for all the groups like it's doing here results in a better estimate of that variability.
+
+We'll do more with this model means function later as we build more complex models. For now, the notation here feels a little extraneous. You have to add this extra term here. So I want the model means for my model that I named m, and I want the model means for the variable depth. So that's what this is telling me here, this tilde depth: give me the model means for my model m for the variable depth. It feels extraneous here, because we only have depth in the model. But for models where we have more things going on, we might want means for just one variable at a time, averaging over the rest. And this is going to help us get there.
+
+So what's showing in this table? It's showing us the 3 depths. It's showing us the means for each of the 3 depths, the standard error from the model, the degrees of freedom that that was used to calculate that standard error, and then confidence bounds for the 3 means from the model themselves from the model. So again, these will be different than if you did t confidence intervals on these, because the standard error is different if I calculate it from group to group, than if I calculate one.
+
+So this is giving us model based confidence intervals for the means. This says that the bottom had a mean of 6.04 units of pollution, with a 95% confidence interval between 5.28 and 6.80. The surface had a mean of 4.20 units of pollution, with a confidence interval between 3.44 and 4.96. And it's using a 95% confidence interval. And there's one other column here (cld.group), but I need to show you another table, and then we'll come back and show you what those are.
+:::
+
+### Pairwise differences
+
+Can do “pairwise differences”; need to adjust for “multiple comparisons” using Tukey “Honest Significant Difference” (HSD) method.
+
+Don’t need significant overall ANOVA to do the pairwise with Tukey!
+
+```{r}
+pairwise_model_means(m, ~depth)
+```
+
+::: transcript
+o I also want to know how different are these means. We when we were doing 2 sample t-tests, we computed the difference, and calculated a confidence interval for the difference in a p-value for the null hypothesis that the difference was different from 0. That's exactly what we're going to do here, except now I've got the differences.
+
+So I've got how different is the bottom from the mid-depth, how different is the bottom from the surface, and how different is the mid -epth from the surface. And so we've got a command that's called the pairwise_model_means; it's going to take those model means that it computed earlier and just do the pairwise differences for all of them. We again have to specify which variable we're interested in doing the differences for. And this tells us the difference, the standard error of that difference, a confidence interval for that difference and the p-value. So the only difference that is statistically significant is the bottom and the surface within average difference of 1.84 and a 95% confidence interval of 0.54 to 3.14. So those I'm confident, or I have evidence that they're different at the 0.05 significance level. For the bottom to the mid-depth and the mid-depth to the surface, the p-value is bigger than 0.05 and the confidence interval for those differences includes 0.
+
+There's one tweak that's important to know is that these p-values and confidence intervals are what's called "adjusted" for multiple comparisons. This came up when we were doing pairwise proportion tests and comes up here again; the more tests I do, the more likely it is that I get a p-value less than 0.05, just by random chance. If I did 20 tests, and the null hypothesis was true for all of them, on average, one of them would give me a p-value less than 0.05. So the overall chance of having a false positive in that sense is bigger than 5%. Most of the time, when we do science like this, we say, well, in my experiment, I want the chance of having a false positive in that sense to be 5%. So we have to do some adjustment here, and the kind of adjustment you can do when you're doing an anova is called the Tukey HSD, or Honest Significant Difference. And so these p-values here, as it says in the footnote, are all are adjusted using that Tukey method.
+:::
+
+Back to model means and letters...
+
+```{r}
+model_means(m, ~depth)
+```
+
+::: transcript
+Okay, so we can go back to the model means and the letters. Now, between the bottom and the surface, the p-value was less than 0.05, at the 0.05 significance level, I've got sufficient evidence to claim that those are different. But I don't have evidence at that level to claim that the bottom and the mid, or that the mid and the surface, are different.
+
+So the more comparisons you have, the harder it is to look at all those pairwise differences. So, there's a simpler way that is often used, especially in our fields, to present this kind of pairwise differences, which is called a compact letter display (CLD), and it's this grouping variable over here. And it says, surface is in group "A", mid-depth is in group "A" and group "B", and Bottom is in Group "B". If groups share a letter, this tells you that the p-value comparing those 2 groups was bigger than 0.05. So surface and mid depth share a letter; they're both in group A, so the p-value for those is bigger than 0.05, and I don't have sufficient evidence to claim that the surface and the mid-depth are different. Mid-depth and bottom are both share a letter, they're both in group B, so again, this means I don't have evidence at the 0.05 level that mid-depth and bottom are different. The surface and the bottom, however, don't share a letter. Surface is only in A and bottom is only in B. This means that I do have evidence at the 0.05 significance level that the surface and the bottom are different.
+
+This kind of output, if you haven't really internalized what a p-value means, can feel really weird because it feels like it's saying, well, the surface and the mid-depth are the same, and the mid-depth and the bottom are the same. But then, somehow, the surface and the bottom are different. The thing that's wrong with that statement is that A and B sharing a group does not mean that they're the same; it just means the p-value is bigger than 0.05, and so I shouldn't be saying that they're the same, I just don't have evidence yet that they're different. So the surface and the mid depth, those are close enough that I don't have evidence to say that they're different, and the mid depth and the bottom, yeah, I don't have evidence for those, but the ones on the ends, the surface and the bottom, those I do have enough evidence enough to say that they're different.
+
+Oh, another misconception that a lot of people have about these pairwise differences is that you can only do them if you find a significant difference in the anova table first. That's not true, because the Tukey is adjusting for the multiple comparisons. You don't have to have that significant Anova first. If you do that, you're actually double correcting. So your actual level of significance that you're using is hard to actually compute, but it is actually less than 0.05. You don't need say first, oh, I have a significant Anova -- now I can do Tukey. Instead, if you're interested in these pairwise differences, you don't even need to do an ANOVA test, you can just jump right into the pairwise differences, and there's nothing wrong with that.
+
+That said, most of the time, they'll give you the same answer with the same level of significance. If you have a significant difference in the anova table, you'll most likely find a pairwise one of these Tukey pairwise differences to be statistically significant and vice versa. But every so often there are patterns in the differences such that you might have a significant Anova, so you've got evidence that that some of the groups are different from another, but you can't really pick out which ones they are, or you might have a pattern where they Tukey comparison is able to pick out that one is different from the rest, but the anova might miss that, because all the rest of them are so similar. The moral of the story is, if you care about the pairwise differences. Tukey adjusts for the multiple comparison. So you can just run them. Just do it.
+:::
+
+## Goat Diets
+
+::: transcript
+Next I want to set you loose to try this with the goat's diet data set we talked about bery early on in the semester. We had a bunch of pregnant goats that got different diets, and we measured the body weight after 6 months, and the body weight when they're born, and computed the average daily gain. (Here I'm just computing the ADG and changing the units to be in grams instead of kilograms so the numbers are on a reasonable scale, and also making the diet into a factor.) We have 4 different treatments and the average daily gain for each, which is a classic ANOVA case.
+:::
+
+```{r}
+#| message: false
+goats <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
+  mutate(ADG = (bw6 - bw0) / 180  * 1000) |>
+  mutate(trt=factor(trt))
+```
+
+```{r}
+ggplot(data=goats, mapping=aes(x=trt, y=ADG)) + geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm()
+```
+
+::: transcript
+So we're starting with a plot of the average daily gain for each treatment. And I don't have any crazy outliers. Maybe in this group the variability is bigger in the second and the fourth groups. Is it enough for me to really worry? It feels good enough, but if it was more than this, maybe I'd start worrying. But this, this feels okay. Looking at the numerical summaries, it's about double the standard deviation in one group than the other. So by that rule of thumb. you know, we're maybe okay.
+:::
+
+```{r}
+goats |> summarize(n=n(), mean=mean(ADG), sd=sd(ADG), .by=trt) |>
+  mutate(se=sd/sqrt(n)) |> 
+  as_gt() |> fmt_number(c("mean", "sd", "se"), decimals=1)
+```
+
+```{r}
+m <- lm(ADG ~ trt, data=goats)
+```
+
+::: transcript
+Now we're doing a linear model where the average daily gain (ADG) depends on the treatment (trt), and these variables are coming from the goats data set.
+:::
+
+```{r}
+model_anova(m)
+```
+
+::: transcript
+I can compute an anova table; the p-value is 0.51. So tthe amount of variability between the groups isn't that much more than I would expect given the amount of variability within the groups. When you look at these plots, they don't really look that different. So the p-value is telling me that I don't have evidence yet to claim that they're different. So onward.
+:::
+
+```{r}
+model_means(m, ~trt)
+```
+
+::: transcript
+We could then compute the means. So the rpffio group has the smallest mean. The rpfrpf group has the biggest mean, and I've got 95% confidence intervals for each of those, and they all are in the same compact letter display group. They all are in group A, which means that the p-value for all the pairwise comparisons is going to be bigger than 0.05.
+:::
+
+```{r}
+pairwise_model_means(m, ~trt)
+```
+
+::: transcript
+And I could actually compute these differences. And see here, I've got 4 groups, so I have 6 comparisons. The biggest difference is between rpffio and rpfrpf, with an estimate of -15 and a standard error between -42 and +13. So not statistically significant, the p-value for that particular comparison is 0.48. The Tukey comparisons here and the overall anova table agree. All of these are not statistically significant at the 0.05 level, so all of those letters are all exactly the same.
+:::
+
+## Pollution, but log-transformed
+
+```{r}
+ggplot(data=aldrin, mapping=aes(x=depth, y=aldrin)) + geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm() + scale_y_log10()
+```
+
+::: transcript
+We could go back then to the pollution data, this is the last thing I want to do. What if I were to think about this on the log scale? So I'm going to start with the same plot as before, but on the log scale. And it's not that much different here. But here's 3 to 5, and here's 5 to 7, 5 and 7 are closer together on the log scale than 3 and 5. And the variability looks more equal here. So from a data perspective, I'm probably a little bit more comfortable log transforming. I'd want to also be comfortable with this from a science perspective and saying, Okay, does it make sense scientifically to say to talk about the differences between the depths in terms of a ratio or a percent change instead of an absolute units change? And it probably does make sense, to say, oh, I've got 35% more pollution at the bottom than I do at the surface rather than 3 more units on average of pollution.
+:::
+
+```{r}
+m2 <- lm(log(aldrin) ~ depth, data=aldrin)
+```
+
+::: transcript
+And so we're going to do the same thing as before, build a linear model and store it in a variable. I'm going to use a different name here, m2, so I don't get them mixed up. It's almost the same as before, except now I'm using the log of aldrin as my response variable.
+:::
+
+```{r}
+## the relocate just moves the term column...
+model_anova(m2) |> relocate(term, .before=1)
+```
+
+::: transcript
+The anova table is not guaranteed to be the same as before, the variability within the groups and between the groups will be somewhat different if I log transform it. In this case it didn't change the picture that much; I still get the same story roughly from this anova table as I did before. I've got evidence that there are differences between the 3 depths.
+:::
+
+```{r}
+model_means(m2, ~depth, backtransform=FALSE)
+```
+
+::: transcript
+But what are those differences for those I need to look at the model means. And just as with the t-test, if we don't back transform, we get the mean on the log scale. So on the log scale on the surface, it's 1.424, with a confidence interval of 1.281 to 1.567. It' hard to know what that means on the log scale, so if we back transform this, we get estimates of the geometric mean with confidence intervals. You could do this by hand, just by exponentiating these numbers.
+:::
+
+```{r}
+model_means(m2, ~depth)
+```
+
+::: transcript
+If we back transform (which is the default), we get them here. So this is the geometric mean on the surface, an average of 4.15, with a confidence interval of 3.60 to 4.79.
+:::
+
+```{r}
+pairwise_model_means(m2, ~depth, backtransform = FALSE)
+```
+
+::: transcript
+We could do pairwise model means, and again, if we don't back transform, we get these on the log scale. These are basically telling the same story as the original model not on the log scale, in that I've got evidence of the bottom being different from the surface, but not evidence yet of the bottom and the mid-depth or the mid-depth and the surface. On the log scale, it's a difference of 0.345.
+:::
+
+```{r}
+pairwise_model_means(m2, ~depth)
+```
+
+::: transcript
+I don't know what a difference on the log scale means in context, but if I exponentiate 0.345 to backtransform it this gives the ratio here that the bottom has 1.41 times as much pollution on average, as the surface. With a confidence interval of 1.11 times to 1.80 times and a p-value of point 0.0045.
+:::
+
+A full write-up...
+
+::: transcript
+For a full write-up, this should be pretty much the same as all the write-ups you've been doing for this week, with both a methods section and a results section. The method section is going to start with our scientific story, and the talk about the method we used and the variables we used in it. So here, I'd say something like "To study how the concentration of Aldrin depended on the depth, I fit an ANOVA model with the log of Aldrin as the response variable and depth as the explanatory variable." I then want to talk about what output I'm going to use for this. I'd say something like, "I'm going to look at the overall ANOVA table, and means and pairwise differences for the three depths. I'll back transform to present geometric means and ratios, and report 95% confidence intervals and p-values." Then we're starting to do things that have enough assumptions that we want to make sure we remember how we checked the assumptions. So we then would add something like "The assumptions of equal variance and normality were checked by using a box plot."
+
+For the results section, we're gonna talk about the actual levels of each value in addition to the differences, because that kind of context is usually important. With 3 levels, we can probably all fit it in text, but as you get more and more levels going on, there'd be a point at some point where, when you're writing a paper, you would put it in a table rather than in in a paragraph, depending on your journal and your preference. You might even put three levels in a table. So we might say, "On the surface, the geometric mean was were 4.15 units of pollution (95% CI: 3.60 to 4.79), compared with 4.94 (95% CI: 4.28, 5.69) in the mid-depth and 5.86 (95% CI: 5.08, 6.76) at the bottom. The difference between the surface and the bottom was statistically significant (p=0.0045), with the bottom having 1.41 times as much pollutant (95% CI: 1.11, 1.80). The difference between the bottom and mid-depth and between the mid-depth and the surface were not statistically significant (p=0.21 and p=0.20, respectively; the mid-depth had 1.19 times as much as the surface (95% CI: 0.93, 1.52) and the bottom had 1.19 times as much as the mid-depth (95% CI: 0.93, 1.52)."
+
+Isn't that funny? They've got exactly the same ratios and confidence intervals. I didn't remember that. I didn't use this one last year, but I used it a couple of years ago. So that's a complete Results section, including all of that information. Your journal, your field, your advisor, might almost certainly will have you include less. But you're going to want all of that when you come back to it 6 months from now, or however long it is to actually write up your paper. So you want to make sure you have all that information so that you can use it. And if they let you put all that in the paper, people reading the paper will be really thankful, they'll say, oh, I can know exactly what they did, I don't have to read between the lines and figure it out!
+:::
