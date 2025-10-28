@@ -14,7 +14,7 @@ execute:
   warning: false
 knitr:
   opts_chunk: 
-    prompt: true
+    prompt: false
 ---
 
 ```{r}
@@ -27,23 +27,9 @@ library(gt)
 library(patchwork)
 ```
 
-```{r}
-#| include: false
-# readLines("~/Downloads/GMT20241029-152204_Recording.transcript.vtt") |>
-#   str_subset("^$", negate=TRUE) |>
-#   str_subset("^[0-9:. ->]+$", negate=TRUE) |>
-#   str_replace("^Aaron Rendahl: ", "") |>
-#   writeLines("transcript2024-10-29.txt")
-```
-
-Note: version 1.0.3 has improved ANOVA table output. Update with:
-
-```{r}
-#| eval: false
-devtools::install_github("AaronRendahl/umncvmstats", upgrade="never")
-```
-
 ::: transcript
+Text in this format is the transcript from 2024.
+
 So the big story, of course, is where we are in our toolbox; we are continuing with numerical response variables. We were comparing means when we had two different groups. So we had an explanatory variable with an explanatory binary variable. So just 2 levels in that. And so we could get the mean for one group, the mean for the other group, get the difference of the means, get the standard error of the difference, and do the kinds of things that we saw how to do with a normal inference.
 :::
 
@@ -258,7 +244,7 @@ That said, most of the time, they'll give you the same answer with the same leve
 ## Goat Diets
 
 ::: transcript
-Next I want to set you loose to try this with the goat's diet data set we talked about bery early on in the semester. We had a bunch of pregnant goats that got different diets, and we measured the body weight after 6 months, and the body weight when they're born, and computed the average daily gain. (Here I'm just computing the ADG and changing the units to be in grams instead of kilograms so the numbers are on a reasonable scale, and also making the diet into a factor.) We have 4 different treatments and the average daily gain for each, which is a classic ANOVA case.
+Next I want to set you loose to try this with the goat's diet data set we talked about very early on in the semester. We had a bunch of pregnant goats that got different diets, and we measured the body weight after 6 months, and the body weight when they're born, and computed the average daily gain. (Here I'm just computing the ADG and changing the units to be in grams instead of kilograms so the numbers are on a reasonable scale, and also making the diet into a factor.) We have 4 different treatments and the average daily gain for each, which is a classic ANOVA case.
 :::
 
 ```{r}
@@ -296,7 +282,7 @@ model_anova(m)
 ```
 
 ::: transcript
-I can compute an anova table; the p-value is 0.51. So tthe amount of variability between the groups isn't that much more than I would expect given the amount of variability within the groups. When you look at these plots, they don't really look that different. So the p-value is telling me that I don't have evidence yet to claim that they're different. So onward.
+I can compute an anova table; the p-value is 0.51. So the amount of variability between the groups isn't that much more than I would expect given the amount of variability within the groups. When you look at these plots, they don't really look that different. So the p-value is telling me that I don't have evidence yet to claim that they're different. So onward.
 :::
 
 ```{r}
