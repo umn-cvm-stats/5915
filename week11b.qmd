@@ -1,0 +1,356 @@
+---
+title: "Multiple Linear Regression"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week11b.qmd
+    icon: file-text
+  - text: Racehorse Data
+    href: "data/racehorses.csv"
+    icon: file-bar-graph
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+## Can we predict life earnings from fastest mile AND gait type?
+
+```{r}
+#| message: false
+horse <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/racehorses.csv")
+ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
+  geom_point() + geom_smooth(method="lm") + scale_y_log10()
+```
+
+-   life_earnings: continuous response variable
+
+-   fastest_mile: continuous explanatory variable
+
+-   gait: binary explanatory variable
+
+One continuous response variable, several predictor variables: we first consider a **multiple regression**.
+
+We still need the same assumptions to be met as before.
+
+-   Linearity
+
+-   Independence
+
+-   Normally distributed residuals
+
+-   Equal variance
+
+## A scatterplot, with all variables shown
+
+A basic scatterplot, with least squares lines (and 95% CIs) for both sexes.
+
+Is there visual evidence for an "interaction"? Remember we're looking for non-parallel lines.
+
+```{r}
+#| message: false
+ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
+  geom_point() + geom_smooth(method="lm") + scale_y_log10()
+```
+
+## Interaction vs Correlation
+
+Review: Can you describe a correlation you see in this plot? How is that different from an interaction?
+
+## Fitting the regresion
+
+Let's fit a multiple linear regression, including fastest_mile, gait, and their interaction, and check the diagnostic plots.
+
+Code is just like a two-way ANOVA with an interaction.
+
+```{r}
+m1 <- lm(log(life_earnings) ~ fastest_mile * gait, data=horse)
+diag_plots(m1)
+```
+
+Hmm. We're definitely underestimating when the fitted values are low, and there are two especially high-leverage outliers with large residuals.
+
+## A *loess* smooth
+
+Let's go back to our original plot and show both the linear fit, and a *loess* smooth.
+
+-   lowess: locally weighted smoothed scatterplot
+
+-   a type of non-parametric regression
+
+-   great for just one predictor, trickier when have several so I prefer splines
+
+```{r}
+#| message: false
+ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
+  geom_point() + scale_y_log10() +
+  geom_smooth(method="lm") +
+  geom_smooth() # the default is method="loess"
+```
+
+It looks linear up until about 124 seconds, so let's fit a model only on that portion.
+
+Is this removing "outliers" based on the data?
+
+-   Not really, as am choosing data based on the explanatory variable not the response variable
+
+-   It does change the population I can make an inference about;
+
+-   this model is only appropriate for horses with fastest mile times faster than 124 seconds.
+
+Another option later, if time permits...
+
+```{r}
+horse2 <- horse |> filter(fastest_mile < 124)
+m2 <- lm(log(life_earnings) ~ fastest_mile * gait, data=horse2)
+diag_plots(m2)
+```
+
+## ANOVA table
+
+Let's start with the analysis of variance table. Just like in the two-anova, these are testing for overall effects of each variable.
+
+```{r}
+model_anova(m2)
+```
+
+## Exploring the coefficients
+
+Now let's look at the coefficients, and write out the equations.
+
+```{r}
+model_coefs(m2)
+```
+
+The equation is
+
+log(life_earnings) = 69.3
+
+\- 0.518 \* fastest_mile
+
+\+ 0.7 `I`(gait is T) +
+
+0.007 \* fastest_mile \* `I`(gait is T)
+
+Let's use these to...
+
+1\) Get predictions for a trotter and pacer, each with a fastest mile of 115.
+
+2\) Write out separate equations for trotters and paces (that is, what is the intercept and slope for each)?
+
+### Comparing p-values
+
+Notice that the p-value for gait in the ANOVA table is \<0.0001,
+
+but the p-value for gaitT in the coefficient table is 0.87.
+
+Why the difference?
+
+## estimating means
+
+#### estimate means using `model_predictions`
+
+This gives prediction intervals.
+
+You have to specify all the values using `at` (or `newdata`), as it doesn't do any averaging (and also isn't quite as smart).
+
+```{r}
+model_predictions(m2, at=list(fastest_mile=c(115, 120), gait=c("P", "T")))
+```
+
+#### estimate means using `model_means`
+
+This gives confidence intervals.
+
+You have to specify which explanatory variables using a formula.
+
+The defaults for `at` are the mean value (for numerical variables) and all values (for categorical variables).
+
+```{r}
+model_means(m2, ~fastest_mile + gait, 
+            at=list(fastest_mile=c(112, 122)))
+```
+
+To demonstrate, I leave out `at` altogether:
+
+```{r}
+mean(horse2$fastest_mile)
+model_means(m2, ~fastest_mile + gait) |> 
+  set_digits(columns="fastest_mile", decimals=1)
+```
+
+If you leave out a categorical predictor, it gives you the average value across all levels of that predictor. Not useful if there's a meaningful interaction!
+
+```{r}
+model_means(m2, ~fastest_mile, at=list(fastest_mile=c(112, 122))) 
+```
+
+#### differences using `pairwise_model_means`
+
+What's the difference between pacers and trotters, at 112 and 122 seconds?
+
+Get the pairwise model means, using `|` to separate results by `gait`.
+
+```{r}
+pairwise_model_means(m2, ~gait | fastest_mile, at=list(fastest_mile=c(112, 122)))
+```
+
+## estimating slopes
+
+To get slopes, we use the `model_slopes` function.
+
+We could get the average slope by using `~1`. Not useful if there's a really meaningful interaction!
+
+```{r}
+model_slopes(m2, fastest_mile ~ 1)
+```
+
+Here I get slopes for fastest_mile by gait (these should match our calculations from above) and also the pairwise differences.
+
+```{r}
+combine_tests(
+  model_slopes(m2, fastest_mile ~ gait),
+  pairwise_model_slopes(m2, fastest_mile ~ gait))
+```
+
+Why does the difference match the "fastest_mile:gaitT" line from `model_coefs`?
+
+```{r}
+model_coefs(m2)
+```
+
+How to interpret these slopes? (using the average slope of -0.515)
+
+-   The log of the earnings decreases by -0.515 for every second slower.
+
+-   So for every second slower, the earnings decrease to exp(-0.515)=0.60 of what they would have been.
+
+-   That is, a second slower is associated on average with a 40% decrease in earnings.
+
+-   Or, a second faster is associated on average with a 40% increase in earnings.
+
+### What to report?
+
+Usually ANOVA table for initial overall summary, and selected differences/slopes of particular scientific interest.
+
+### How might we write this up?
+
+***For methods:***
+
+*remember: question, method name, variables and roles, output to be used, assumptions.*
+
+***For results:***
+
+*remember: in context, direction clear, size of effect (not just p-values), and confidence intervals (not just estimates). Also helpful to include estimated means to put in context, not just slopes and/or differences.*
+
+### Should we leave the interaction in?
+
+Same story as Tuesday...
+
+Modeling is as much art as science, and there are pitfalls with choosing based on our results.
+
+Some guidelines, though:
+
+-   If our question is about the interaction, yes.
+
+-   If not, do we have reason to believe ahead of time that there might be an interaction? Then yes.
+
+-   If our question isn't about the interaction AND we don't really believe expect there to be an interaction then we might consider not modeling an interaction.
+
+    -   If we also don't really have enough data to model it meaningfully, we might just use an additive model to start with.
+    -   Or if we don't really see either a statistically significant interaction in the ANOVA table or a meaningful interaction in the plot --- then we're maybe okay using the additive model.
+
+## An additive model
+
+Might be appropriate here.
+
+Results will be very similar in this case, as estimated interaction is very subtle.
+
+```{r}
+m2b <- lm(log(life_earnings) ~ fastest_mile + gait, data=horse2)
+diag_plots(m2b)
+model_coefs(m2b)
+```
+
+Interpretation of an additive model is much easier
+
+-   there's a simple overall effect of each explanatory variable, as it doesn't depend on the other one
+
+-   the coefficients are equal to the slope and/or difference of interest
+
+```{r}
+combine_tests(
+  model_slopes(m2b, fastest_mile~1),
+  pairwise_model_means(m2b, ~gait, backtransform=FALSE))
+```
+
+## Back to the whole data set...
+
+```{r}
+#| message: false
+ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
+  geom_point() + scale_y_log10() +
+  geom_smooth(method="lm") +
+  geom_smooth() # the default is method="loess"
+```
+
+Prefer to fit this model with a spline fit.
+
+I'll just do an additive model, could do an interaction model as well.
+
+```{r}
+library(splines)
+m3 <- lm(log(life_earnings) ~ ns(fastest_mile, 3) + gait, data=horse)
+diag_plots(m3)
+```
+
+Diagnostic plots are much better!
+
+Let's plot the fitted values with confidence intervals
+
+-   Get the fitted values with `model_means`
+
+-   Have each `geom` use its own `aes`thetics and `data` as needed.
+
+-   For `ribbon`, set `fill=gait` to set the fill color for the ribbon, and `alpha` to set the transparency.
+
+```{r}
+m3fit <- model_means(m3, ~fastest_mile + gait, at=list(fastest_mile=seq(108, 130, by=1)))
+ggplot(horse, aes(x=fastest_mile)) + 
+  geom_point(aes(y=life_earnings, color=gait)) +
+  geom_line(aes(y=response, color=gait), data=m3fit) +
+  geom_ribbon(aes(ymin=conf.low, ymax=conf.high, fill=gait), data=m3fit, alpha=0.5) +
+  scale_y_log10()
+```
+
+Since it's an additive model, can easily get the effect of gait.
+
+```{r}
+pairwise_model_means(m3, ~gait)
+```
+
+Trickier to talk about effect of fastest mile time, perhaps best to show graphically and choose some representative values to discuss.
+
+Could get average of pacers and trotters with confidence intervals (or separately, not shown)
+
+```{r}
+model_means(m3, ~fastest_mile, at=list(fastest_mile=seq(110, 130, by=5)))
+```
+
+Or prediction intervals for each type of horse
+
+```{r}
+model_predictions(m3, at=list(fastest_mile=seq(110, 130, by=5), gait=c("T", "P")))
+```

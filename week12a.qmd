@@ -1,0 +1,350 @@
+---
+title: "Logistic Regression"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week12a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+A logistic regression is used when we have...
+
+-   binary response variable
+-   continuous, categorical, or multiple predictors
+
+Similar in form to linear regression, but uses the odds ratio.
+
+## Odds Ratio
+
+COVID prevalence in Belgium: In fall of 2020, collected blood samples from \~60 residents and staff at \~20 nursing homes. Let's characterize the differences between residents and staff.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/SARS-CoV-2-Liantis-study.csv") |>
+  mutate(Group=factor(Group),
+         Status=factor(Status))
+
+d |> count(Group, Status) |> as_gt()
+```
+
+## Conditional Proportions
+
+What is the proportion that are positive, for each group?
+
+```{r}
+one_proportion_inference(Status ~ Group, data=d)
+```
+
+-   The workers were 14.9% positive.
+-   The residents were 18.9% positive.
+
+I'll round to 15% and 19% from now on...
+
+### Comparing Proportions
+
+**Absolute difference:** The residents had a higher proportion of positive individuals than the workers weight group, by 4.0 percentage points (19%, compared to 15%).
+
+```{r}
+19 - 15
+```
+
+**Risk ratio / Relative risk:** We sometimes use "risk" to refer a probability of a "bad" event happening.
+
+The residents were 1.27 times more likely to be positive than the workers (19% compared to 15%).
+
+```{r}
+19/15
+```
+
+**Relative difference:** The residents had a 27% higher risk of being positive than the workers (19% compared to 15%).
+
+**Odds ratio ??**
+
+## Calculating odds
+
+Although **odds** and **probability** are both used to refer to how likely an event is, they are not mathematically equal.
+
+The **odds** of an event happening is not the same as the **probability** of the event happening!
+
+The odds is the ratio of the probability of the event happening (p) to the probability of the event not happening (1-p):
+
+-   odds = p / (1-p)
+
+What are the odds of being positive for individuals in each group?
+
+Start by remembering the proportions:
+
+-   The residents were 19% positive.
+-   The workers were 15% positive.
+
+Then can compute the odds:
+
+-   The odds of being overweight in low birth weight group is 0.19/(1-0.19) = 0.235
+-   The odds of being overweight in the high birth weight group is 0.15/(1-0.15) = 0.176.
+
+```{r}
+0.19/(1-0.19)
+0.15/(1-0.15)
+```
+
+### Odds ratio
+
+The odds ratio is the ratio of these odds.
+
+The odds of being overweight are 1.34 times higher for individuals with low birth weight compared to individuals with high birth weight.
+
+```{r}
+0.235/0.176
+```
+
+### The inverse
+
+We can work out the inverse with algebra:
+
+-   p = odds / (1 + odds)
+
+The odds were 0.235 and 0.176 in the two groups; we see that these calculations give us the proportions back.
+
+```{r}
+0.235 / (1 + 0.235)
+0.176 / (1 + 0.176)
+```
+
+## Practice
+
+-   Suppose we have three groups with proportions of success of 0.01, 0.25, 0.5, and 0.9. What are the odds of success for each group?
+-   Suppose each group increases by an odds ratio of 1.5. What are the new proportions?
+
+```{r}
+#| echo: false
+tibble(p=c(0.01, 0.25, 0.5, 0.9), odds = "", `new odds` = "", `new p` = "") |> as_gt()
+```
+
+### Interpreting odds and odds ratios
+
+-   When *p* is near 0, the odds ratio is close to the risk ratio.
+-   But as *p* gets closer to 0.5, this isn't accurate.
+-   And as *p* gets near 1, one could think about the event "not happening" instead, but that can be tricky scientifically.
+
+Generally, it's tricky to interpret odds and odds ratios; we have much more practice with proportions. So whenever we can, best to convert back to proportions to be clear about the size of any effect.
+
+## The Donner party
+
+The Donner party was an ill-fated group of pioneers to the American West who got caught in the mountains in the winter of 1847. Only 20 of the 45 people survived (in the version of the data set we have). How did survival depend on gender and age?
+
+I'll read in the data and make Gender and Survived factors.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/donner2.csv") |>
+  mutate(Gender = factor(Gender, levels = c("Male", "Female"))) |>
+  mutate(Survived = factor(Survived))
+```
+
+Here's a plot of Status by Gender
+
+```{r}
+ggplot(d, aes(x=Gender, fill=Status)) + geom_bar()
+```
+
+And of Status by Age...
+
+```{r, warning=FALSE}
+#| fig.width: 4
+#| fig.height: 6
+ggplot(d, aes(x = Status, y = Age)) +
+  geom_boxplot() +
+  geom_beeswarm()
+```
+
+But that plot is "backwards", as the convention is to put the response variable on the vertical axis.
+
+```{r}
+#| fig.width: 6
+#| fig.height: 2
+ggplot(d, aes(x = Age, y = Survived)) + 
+  geom_beeswarm() +
+  ylab("Survival Probability")
+```
+
+### What if we fit a linear model?
+
+```{r}
+#| message: false
+#| echo: false
+ggplot(d, aes(x = Age, y = (Survived=="1")*1L)) + 
+  geom_beeswarm() +
+  geom_smooth(method="lm") +
+  ylab("Survival Probability")
+```
+
+It clearly doesn't meet the assumptions of normally distributed residuals, plus
+
+-   This linear model may give predicted values outside of 0 and 1!
+-   An 80 year would have a predicted survival probability of -0.17
+
+## Generalized linear model
+
+We'll instead fit a "logistic regression"; it's a type of "generalized linear model." Instead of
+
+The link function we'll use for logistic regression is referred to as the **logit function**:
+
+-   logit(p) = log ( p / (1 - p) ), for 0 \< p \< 1
+
+We are transforming the above outcome *Pr*(Y=1) such that 0 and 1 maps to -∞ and +∞:
+
+-   *Pr*(Y=1) → values between 0 and 1
+-   Odds(Y), aka *Pr*(Y)/(1-*Pr*(Y)) → values between 0 and +∞
+-   Log odds(Y) → values between -∞ and +∞
+
+```{r}
+log(0/(1-0))
+log(1/(1-1))
+```
+
+and finally, we'll model this function of *p* with a linear function, just like in an ordinary linear model.
+
+-   log(p/(1-p)) = b~0~ + b~1~ X~1~ + ... + b~n~ X~n~
+
+**To summarize,** we logit transform the probability of the outcome and then model that as a linear function of the explanatory variables.
+
+## Model assumptions
+
+There are some assumptions
+
+-   L: Linear; the relationship between the explanatory variables and the **log odds** must be linear.
+-   I: Independent; the observational units must be independent.
+-   No error term
+    -   ~~N: Normally distributed; the residuals must be roughly normally distributed.~~
+    -   ~~Equal variance: the residuals must have roughly equal variance across the range of predicted values.~~
+-   Outcome is dichotomous
+
+## Do the logistic fit
+
+We fit a GLM with `Survived` as the response variable and `Age` as the explanatory variable, using the data set d. We can specify the link function with `family = binomial`.
+
+```{r}
+m <- glm(Survived ~ Age, family = binomial, data = d)
+model_coefs(m)
+```
+
+The coefficients specify an equation relating the two variables.
+
+-   log(p/(1-p)) = 1.8185 - 0.0665 × Age
+
+-   Intercept: The **log odds** of survival for a party member with an age of 0. From this we can calculate the odds or probability, but additional calculations are necessary.
+
+-   Slope: For a one unit increase in age (being 1 year older), the log odds will decrease by -0.0665. This is not particularly intuitive. More often than not we care only about sign and relative magnitude.
+
+```{r, message=FALSE}
+#| fig.width: 7
+#| fig.height: 5
+ggplot(d, aes(x = Age, y = Survived, group=1)) + 
+  geom_beeswarm() +
+  scale_y_binary() +
+  geom_smooth_logistic()
+```
+
+Two umncvmstats functions for easier plotting:
+
+-   `scale_y_binary`: converts factor into 0/1 variable for plotting
+-   `geom_smooth_logistic`: adds a logistic model smooth
+
+Also, need `group=1`, for... reasons.
+
+## The odds ratio for a coefficient
+
+A change on the log odds scale is a ratio on the odds scale, so the odds ratio for Age may be estimated by exponentiating the Age coefficient:
+
+```{r}
+exp(-0.066)
+```
+
+`model_slopes` gives us a CI, as before:
+
+```{r}
+model_slopes(m, Age~1)
+```
+
+So the odds ratio for survival for each additional year of age is 0.936 (95% CI: 0.870, 0.990). That means that the odds decrease by a ratio of 0.936 for every year increase in age.
+
+There's two reasons why that's hard to interpret:
+
+-   Just one year of age isn't that big of a difference; we have a range from 10 to 70.
+
+-   And as before, odds are not probabilities or risks and are difficult to interpret. Odds ratios can give the perception of a bigger effect than there actually exists.
+
+## Converting to probabilities
+
+However, we can convert to probabilities which are more intuitive to understand. We'll calculate this for two representative individuals (I'll pick the two extremes) to see how big a difference this really makes.
+
+All we need to do is to exponentiate to get the odds and then use the equation from before:
+
+-   p = odds / ( 1 + odds)
+
+Alternatively, one can do some algebra to get a slightly simpler form:
+
+-   p = odds / ( 1 + odds) × (1 / odds) / (1 / odds)
+-   p = 1 / (1 + 1 / odds)
+-   p = 1 / ( 1 + exp(-log(odds)))
+
+In general, this is referred to as the inverse logit or **logistic function**. As you may have guessed, the inverse logit maps -∞ and +∞ to a probability between 0 and 1.
+
+So let's see what the probabilities are for a 10-year-old and for a 70-year-old. First we'll calculate the log odds for each
+
+-   For a 10-year-old, the log odds are `1.819 - (0.0665 * 10)` = 1.154
+-   For a 70-year-old, the log odds are `1.819 - (0.0665 * 70)` = -2.836
+
+And so their predicted probabilities (subject to rounding error) are
+
+-   `1/(1 + exp(-1.154))` = 0.760 for the 10-year-old
+-   `1/(1 + exp(-(-2.836)))` = 0.055 for the 70-year-old
+
+## Using R to get these
+
+We can use the `model_means` function to do the backtransformation for us, similarly to when had a log transformed response variable.
+
+```{r}
+model_means(m, ~ Age, at = list(Age = c(10, 70)), backtransform=FALSE)
+model_means(m, ~ Age, at = list(Age = c(10, 70)))
+```
+
+## Hypothesis testing
+
+We can also do the equivalent of an Anova to assess the overall effect of each term in the model using the `car` package.
+
+```{r}
+model_anova(m)
+```
+
+## Back to COVID data??
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/SARS-CoV-2-Liantis-study.csv") |>
+  mutate(Group=factor(Group),
+         Status=factor(Status))
+m <- glm(Status ~ Group, data=d, family=binomial)
+```
+
+-   Try `model_anova`, `model_coefs`, `model_means`, and `pairwise_model_means`.
+
+-   What would one conclude from each?
+
+-   How would one choose between this and a two-proportion test?

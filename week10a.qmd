@@ -1,0 +1,363 @@
+---
+title: "Linear Regression"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week10a.qmd
+    icon: file-text
+  - text: Slides (PDF)
+    href: week10a.pdf
+    icon: file-slides
+  - text: Racehorse Data
+    href: "data/racehorses.csv"
+    icon: file-bar-graph
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+  messages: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+# Regression
+
+## Exploring the Data
+
+**Background:** Standardbreds are a breed of horse that is used for harness racing. They race on tracks for 1 mile, with the time for the whole mile recorded for each horse and the time for the last quarter mile recorded for each horse. This dataset was collected on actively racing horses and includes various measures of performance.
+
+Standardbred have two gaits: Trot and Pace. Individual horses race at only one of these gates and are referred to as trotters and pacers. Trotting races and pacing races are run separately from each other.
+
+We will be exploring some basic questions on performance traits from this dataset.
+
+**Scientific question:** How does the number of races a horse has been entered in depend on how many years the horse has been racing for?
+
+**What are the observational units?** 325 horses
+
+**What are the variables?**
+
+-   `life_starts` : The number of times a horse has been entered in a race in its life (response)
+
+-   `year_raced` : The number of years a horse has been racing (explanatory)
+
+Read in the data:
+
+```{r}
+horse <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/racehorses.csv")
+```
+
+Let's glance at the variable summaries:
+
+```{r}
+skim(horse)
+```
+
+Taking a look at the distribution of the two variables we are working with:
+
+```{r}
+plot1 <- ggplot(horse, aes(x=life_starts)) + geom_histogram()
+plot2 <- ggplot(horse, aes(x=year_raced)) + geom_histogram()
+plot1 + plot2
+```
+
+Both variables have some skew, but it's not too bad. Let's keep going and see how they fit with a model that assumes a linear relationship.
+
+Building a scatterplot:
+
+```{r}
+#Possibly beeswarm?
+ggplot(horse, aes(x=year_raced, y=life_starts)) + geom_point() + geom_smooth(method="lm") + scale_x_continuous(breaks = seq(0, max(horse$year_raced, na.rm = TRUE), by = 1), expand = c(0, 1))
+```
+
+The data looks reasonable. There are no major outliers, with `life_starts` ranging from 1 to 200 and years raced ranging from 1 to 10.
+
+The relationship looks fairly strong and linear, although gets weaker at higher values of `year_raced`.
+
+**Doing a correlation:**
+
+We are assuming a reasonably normal distribution and linear relationship, so we will use a parametric method.
+
+```{r}
+correlation_inference(life_starts ~ year_raced, data=horse)
+```
+
+Pearson's correlation = 0.90 (95% CI: 0.87, 0.92, p\<0.0001).
+
+These variables are strongly correlated
+
+## Fitting and assessing the linear regression model
+
+```{r}
+starts <- lm(life_starts ~ year_raced, data=horse)
+model_coefs(starts)
+```
+
+`life_starts` = -24.5 + 23.3 \* `years_raced`
+
+```{r}
+model_slopes(starts, year_raced~1)
+```
+
+**Slope:** For every 1 additional year raced, lifetime starts increases by an average of 23.3 (95% CI: 21.98, 24.60, p-value\<0.0001) races
+
+```{r}
+diag_plots(starts)
+```
+
+## Making Predictions
+
+**Prediction Intervals** tell us what the value of y might be for *individuals* that have a certain value of x.
+
+```{r}
+model_predictions(starts, at=list(year_raced=c(2,3)))
+```
+
+**Confidence Intervals** estimate the *population mean* for y for certain values of x.
+
+```{r}
+model_means(starts, ~year_raced, at=list(year_raced=c(2,3)), cld = FALSE)
+```
+
+life_starts = -24.5 + 23.3 \* years_raced
+
+**Interpretation of Confidence Intervals:**
+
+For a horse that has raced for 2 years, the average number of starts was 22.1 (CI: 19.8, 24.5). For a horse that has raced for 3 years, this increased to 45.4 (95% CI: 43.4, 47.4).
+
+**Interpretation of Prediction Intervals:**
+
+We estimate that 95% of horses that have raced for 2 years will have had -13 to 57 starts, while 95% of horses that have raced for 3 years will have had 11 to 80 starts.
+
+**Why do we have a negative value in the prediction interval?**
+
+All models are wrong, but some are useful. Prediction intervals are much more sensitive to the assumptions than estimations of CI. The central limit theorem doesn't apply to individual predictions, only to estimations of the population mean. In this case, both the nonlinearity and the unequal variance we noted earlier in the diagnostic plot may be driving this negative value. The model uses one variance for all predictions.
+
+**Why is the prediction interval so much wider than the confidence interval?**
+
+Again, the central limit theorem doesn't apply to individuals; the prediction interval is predicting individual outcomes while the confidence interval estimates the population mean. There is always more variability in individuals than in means.
+
+## Writing it up
+
+**Methods:** To investigate how the number of starts (races) a standardbred horse has had depends on the number of years it has been racing for, a linear regression model was built. Pearson's correlation was used to assess the strength of the relationship with ρ, 95% confidence intervals, and p-value reported. A linear regression was fit with the model coefficients, 95% confidence interval, and p-value reported. The fit of the model was visually assessed through residual plots. Prediction intervals and 95% confidence intervals were calculated for horses that have been raced for 2 and 3 years.
+
+**Results:** The correlation was strong and positive between lifetime starts and years raced, at ρ = 0.90 (95% CI: 0.87, 0.92, p\<0.0001). The linear regression showed that for every 1 additional year raced, lifetime starts increased on average by 23.3 (95% CI: 22.0, 24.6, p\<0.0001). Residual plots showed that a linear regression was appropriate. We estimated that, on average, horses that have raced for 2 years will have 22.1 starts (95% CI: 19.8, 24.1) which increased to 45.4 (95% CI: 43.4, 47.4) when horses were raced for 3 years. We predicted that 95% of horses that have raced for 2 years will have had -13 to 57 starts, while 95% of horses that have raced for 3 years will have had 11 to 80 starts. The prediction interval for horses with 2 years raced extends into the negative range due to unequal variance; a more sophisticated model may be able to improve this estimate. For a horse that has raced for 2 years, the average number of starts was 22.1 (95% CI: 19.8, 24.5) and this increased to 45.4 (95% CI: 43.4, 47.4) for horses raced for 3 years.
+
+# With a log transformation
+
+**Background:** Horses earn money when they do well in races. Faster horses generally earn more money than slower horses.
+
+**Scientific Question:** How does a horse's life earnings depend on its fastest mile time?
+
+**Variables:**
+
+-   `life_earnings` : The amount of money in dollars the horse has earned in its life (response)
+
+-   `fastest_mile` : The horse's fastest mile time in seconds (explanatory)
+
+## Exploring the data
+
+```{r}
+plot1 <- ggplot(horse, aes(x=life_earnings)) + geom_histogram()
+plot2 <- ggplot(horse, aes(x=fastest_mile)) + geom_histogram()
+plot1 + plot2
+```
+
+`life_earnings` is extremely skewed, which is a clue that a linear model may not be ideal. However, we really need to look at residual plots to determine this for sure.
+
+```{r}
+ggplot(horse, aes(x=fastest_mile, y=life_earnings)) + geom_point() + geom_smooth(method="lm")
+```
+
+This doesn't looks like a linear relationship. It seems to start as one, but around 115-120 seconds fastest time, the relationship fails. This is because, after a certain point, it doesn't matter how slow a horse is. A horse running a 115-second mile or a 130-second mile do equally poorly and make a similar amount of money while there is more variability among faster horses.
+
+## Fitting and assessing the linear regression model
+
+```{r}
+earn <- lm(life_earnings ~ fastest_mile, data=horse)
+diag_plots(earn)
+```
+
+All of these plots suggest that a linear model is not appropriate for the data. Review LINE above to see why.
+
+## Log transforming life_earnings
+
+Let's do a log transformation of life earnings and see if it looks better
+
+```{r}
+ggplot(horse, aes(x=fastest_mile, y=life_earnings)) + geom_point() + geom_smooth(method="lm") + scale_y_log10()
+```
+
+I would say much better! The relationship is strongest at lower mile times and weakens further out (there is more variability at slower times), but this now looks like a reasonable linear relationship
+
+Let's do some correlations
+
+```{r}
+test1 <- correlation_inference(life_earnings ~ fastest_mile, data=horse)
+test2 <- correlation_inference(log(life_earnings) ~ fastest_mile, data=horse)
+test3 <- correlation_inference(life_earnings ~ fastest_mile, data=horse, method="spearman")
+test4 <- correlation_inference(life_earnings ~ fastest_mile, data=horse, method="kendall")
+
+combine_tests(test1, test2, test3, test4)
+```
+
+Without a log transformation, this is a moderate correlation if we use Pearson's method but this becomes a strong correlation if we do a log transformation first. The non-parametric correlations look very different because of the skew and lack of linearity without a log transformation. The Spearman's methods shows a strong correlation.
+
+Let's do some diagnostic plots to assess the model with log(life_earnings)
+
+```{r}
+log_earn <- lm(log(life_earnings) ~ fastest_mile, data=horse)
+diag_plots(log_earn)
+```
+
+## But wait, there's more!
+
+Standardbred horses have two gaits: Pace and Trot
+
+Horses are either pacers (P) or trotters (T). Pacers are generally faster than trotters, and the different gaits are raced separately. So let's look at the two groups separately and see if we get a stronger relationship
+
+```{r}
+ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + geom_point() + geom_smooth(method="lm") + scale_y_log10()
+```
+
+Pretty clear difference, especially at faster speeds. The model we made before would be most accurate at predicting both gaits at slower speeds, and less accurate at higher speeds. Since we know about this difference in the data, we could build a better model by including gait in the model. More on this during the section of **multivariate linear regression**.
+
+For now let's just build separate models for each gait.
+
+Split the data:
+
+```{r}
+trotters <- horse |> filter(gait == 'T')
+pacers <- horse |> filter(gait == 'P')
+```
+
+Doing some correlations:
+
+```{r}
+correlation_inference(log(life_earnings) ~ fastest_mile|1+gait, data=horse)
+```
+
+So let's build and interpret some models:
+
+```{r}
+both <- lm(log(life_earnings) ~ fastest_mile, data=horse)
+trot <- lm(log(life_earnings) ~ fastest_mile, data=trotters)
+pace <- lm(log(life_earnings) ~ fastest_mile, data=pacers)
+```
+
+```{r}
+model_coefs(both)
+model_slopes(both, fastest_mile~1)
+```
+
+In order to interpret the slope, we need to back-transform it.
+
+```{r}
+exp(-0.35)
+```
+
+The back-transformed slope represents the change in life earnings for every 1-second increase (or decrease) in the fastest mile time **as a multiplicative factor** rather than an additive factor.
+
+For every 1-second increase of `fastest_mile`, `life_earnings` becomes 70.5% of what is was before. For easier interpretation, we can calculate the **percent change**:
+
+```{r}
+1-exp(-0.35)
+```
+
+For every decrease in 1-second of fastest time, earnings increase by an average of 29.5% (95% CI: 26.7%, 31.6%, p\<0.0001)
+
+Note: I have flipped the signs because I'm interested in how much more money horses make when they are faster, not how much less money horses make when they are slower. You could interpret it in either direction, though.
+
+**Confidence Intervals:**
+
+```{r}
+# Upper bound
+1 - exp(-0.31)
+
+# Lower bound
+1-exp(-0.38)
+```
+
+```{r}
+model_coefs(trot)
+model_slopes(trot, fastest_mile~1)
+```
+
+```{r}
+model_coefs(pace)
+model_slopes(pace, fastest_mile~1)
+```
+
+## Making Predictions:
+
+Together:
+
+```{r}
+model_predictions(both, at=list(fastest_mile=c(125,115)))
+model_means(both, ~fastest_mile, at=list(fastest_mile=c(125,115)))
+```
+
+Trotters:
+
+```{r}
+model_predictions(trot, at=list(fastest_mile=c(125,115)))
+model_means(trot, ~fastest_mile, at=list(fastest_mile=c(125,115)))
+```
+
+Pacers:
+
+```{r}
+model_predictions(pace, at=list(fastest_mile=c(125,115)))
+model_means(pace, ~fastest_mile, at=list(fastest_mile=c(125,115)))
+```
+
+Pacers earn less money at the same speeds than trotters. The reason for this is because pacers are faster than trotters, so they need even faster speeds to earn the same amount of money. But how much faster are pacers than trotters?
+
+**Calculating Z-Scores:**
+
+**Trotters:**
+
+```{r}
+trotters |> summarize(sd=sd(fastest_mile),
+                      mean=mean(fastest_mile)) |> as_gt()
+
+(125-118.8)/4.0
+(115-118.8)/4.0
+```
+
+125 seconds is 1.6 standard deviations greater than the mean fastest mile time
+
+115 seconds is about 0.95 standard deviations less than the mean fastest mile time
+
+**Pacers:**
+
+```{r}
+pacers |> summarize(sd=sd(fastest_mile),
+                      mean=mean(fastest_mile)) |> as_gt()
+
+(125-114.5)/3.3
+(115-114.5)/3.3
+```
+
+125 seconds is 3.2 standard deviations greater than the mean fastest mile time
+
+115 seconds is about 0.2 standard deviations greater than the mean fastest mile time
+
+# Writing it up:
+
+**Methods:** To investigate how life earnings of a horse depend on its fastest mile time, we used linear regression. A log transformation was applied to life_earnings to achieve a more linear and normal relationship. To account for differences between pacers and trotters, models were built for the combined gait types and separately for pacers and trotters. Pearson's correlation was used for each group with the log-transformed life_earnings, and we reported ρ, the p-value, and 95% confidence intervals. From the linear regression, model coefficients, 95% confidence intervals, and p-values were reported after back-transforming and calculating the percent change. Residual plots were used to assess model fit. Prediction intervals and 95% confidence intervals were calculated in each group for horses with 115-second and 125-second fastest mile times. Z-scores were calculated for 115 and 125 seconds in each group to assess speed differences between gait types.
+
+**Results:** Residual plots of the model built with non-log-transformed life_earnings and fastest_mile indicated that a linear model was not appropriate. After log-transforming life_earnings, residual plots showed an improved fit. In all three groups, there was a strong negative correlation between the variables. In both gait types combined, ρ was -0.77 (95% CI: -0.72, -0.81, p \< 0.0001), similar to trotters, where ρ was -0.77 (95% CI: -0.67, -0.84, p \< 0.0001). For pacers, this increased to ρ = -0.85 (95% CI: -0.81, -0.89, p \< 0.0001). For every 1-second decrease in fastest time in both gait-types combined, earnings increased by an average of 29.5% (95% CI: 26.7%, 31.6%, p \< 0.0001). In trotters, a 1-second decrease in fastest time was associated with an average earnings increase of 30.9% (95% CI: 26.7%, 34.9%, p \< 0.0001), while in pacers, earnings increased by an average of 36.2% (95% CI: 34.3%, 38.7%, p \< 0.0001).
+
+Using the combined gait-type model, we estimate that, on average, horses with a fastest mile_time of 115 seconds earn \$26,176 (95% CI: \$22,855, \$29,980), decreasing to \$833 (95% CI: \$604, \$1,150) with a fastest mile time of 125 seconds. In trotters, horses with a 115-second fastest mile_time earn \$55,469 (95% CI: \$39,449, \$77,995), decreasing to \$1,354 (95% CI: \$860, \$2,132) with a 125-second time. For pacers, horses with a 115-second fastest mile_time earn \$17,896 (95% CI: \$15,715, \$20,379), decreasing to \$192 (95% CI: \$125, \$294) with a fastest mile time of 125 seconds. We predict that 95% of horses in both gait types with a 115-second fastest mile time will have life earnings between \$2,564 and \$267,248, decreasing to between \$80 and \$8,662 when the fastest mile time is 125 seconds. In trotters, 95% of horses with a 115-second fastest mile time will have life earnings between \$4,580 and \$671,781, decreasing to between \$110 and \$16,693 with a 125-second time. In pacers, 95% of horses with a 115-second fastest mile time will have life earnings between \$39,449 and \$77,995, decreasing to between \$860 and \$2,132 with a fastest mile time of 125 seconds.
+
+In trotters, a fastest mile time of 125 seconds is 1.6 standard deviations above the mean, while 115 seconds is 0.95 standard deviations below the mean. In pacers, 125 seconds is 3.2 standard deviations above the mean, while 115 seconds is 0.2 standard deviations above the mean. The speed that is one standard deviation above average in trotters is approximately the mean speed in pacers, showing that pacers are faster than trotters.

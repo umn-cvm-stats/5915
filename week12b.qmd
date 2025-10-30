@@ -1,0 +1,190 @@
+---
+title: "Logistic Regression continued"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week12b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+## Back to COVID data?
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/SARS-CoV-2-Liantis-study.csv") |>
+  mutate(Group=factor(Group),
+         Status=factor(Status))
+m <- glm(Status ~ Group, data=d, family=binomial)
+```
+
+-   Try `model_anova`, `model_coefs`, `model_means`, and `pairwise_model_means`.
+
+-   What would one conclude from each?
+
+```{r}
+model_anova(m)
+
+model_coefs(m)
+
+model_means(m, ~ Group, backtransform=FALSE)
+
+model_means(m, ~ Group)
+
+pairwise_model_means(m, ~ Group)
+```
+
+-   How would one choose between this and a two-proportion test?
+
+## The Donner Party (continued)
+
+We'd previously fit a logistic regression model on Age.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/donner2.csv") |>
+  mutate(Gender = factor(Gender, levels = c("Male","Female")),
+         Survived = factor(Survived))
+```
+
+```{r}
+#| message: false
+#| fig.width: 7
+#| fig.height: 5
+ggplot(d, aes(x = Age, y = Survived, group=1)) + 
+  geom_beeswarm() +
+  scale_y_binary() +
+  geom_smooth_logistic()
+```
+
+```{r}
+m <- glm(Survived ~ Age, family = binomial, data = d)
+```
+
+## Outcomes of interest
+
+### An overall anova table for each term in the model
+
+```{r}
+model_anova(m)
+```
+
+### coefficients and confidence intervals on the log-odds scale
+
+```{r}
+model_coefs(m)
+model_slopes(m, Age ~ 1)
+```
+
+For every year increase in age, the log-odds of survival decrease by 0.066 (95% CI: -0.130, -0.003).
+
+The intercept would be log-odds of survival for an individual of 0 years age; we won't explore that.
+
+### computing probabilities for individuals of interest
+
+on the log-odds scale...
+
+```{r}
+model_means(m, ~Age, at=list(Age=c(20, 50)), backtransform = FALSE)
+```
+
+Or back-transformed for us!
+
+```{r}
+model_means(m, ~Age, at=list(Age=c(20, 50)))
+```
+
+## Multiple logistic regression
+
+By adding gender to the model, we can now ask if women were more likely to survive than men after taking into account age?
+
+```{r, message=FALSE}
+#| message: false
+#| fig.width: 7
+#| fig.height: 5
+ggplot(d, aes(x = Age, y = Survived, color=Gender, group=Gender)) + 
+  geom_beeswarm() +
+  scale_y_binary() +
+  geom_smooth_logistic()
+```
+
+Notice how the odds of survival decline much more rapidly for women compared to men.
+
+```{r}
+m2 <- glm(Survived ~ Age * Gender, family = binomial, data = d)
+```
+
+### An overall anova table for each term in the model
+
+```{r}
+model_anova(m2)
+```
+
+### Exploring just gender in this model (ignoring the interaction...)
+
+It ignores the interaction by getting the estimates for individuals of an average age.
+
+The log-odds and differences in log-odds...
+
+```{r}
+model_means(m2, ~ Gender, backtransform=FALSE)
+pairwise_model_means(m2, ~Gender, backtransform=FALSE)
+```
+
+Or back-transformed to probabilities and odds ratios!
+
+```{r}
+model_means(m2, ~ Gender)
+pairwise_model_means(m2, ~Gender)
+```
+
+### Exploring just age in this model (ignoring the interaction...)
+
+It ignores the interaction by getting the slope for males and females and then averaging.
+
+The average slope on the log-odds scale (between males and females)...
+
+```{r}
+model_slopes(m2, Age~1)
+```
+
+### Both together
+
+For these I'll jump straight to the back-transformed values:
+
+We might choose to look at individuals at ages, within gender; could also look at gender within ages. It's the order of variables around the `|` that defines this.
+
+```{r}
+model_means(m2, ~ Gender | Age, at=list(Age=c(20, 50)))
+pairwise_model_means(m2, ~ Gender | Age, at=list(Age=c(20, 50)))
+```
+
+```{r}
+model_means(m2, ~ Age | Gender, at=list(Age=c(20, 50)))
+pairwise_model_means(m2, ~ Age | Gender, at=list(Age=c(20, 50)))
+```
+
+Or could look at slopes for each gender separately.
+
+```{r}
+model_slopes(m2, Age~Gender) 
+```
+
+For males, the odds ratio for Survival, for being one year older, is `exp(-0.032) = 0.9685`.
+
+For females, the odds ratio for Survival, for being one year older, is `exp(-0.194) = 0.824`.

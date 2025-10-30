@@ -1,0 +1,268 @@
+---
+title: "Non-linear Regression"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week10b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+---
+
+Note: will need the `splines` library for some of the code today. This is a default package, so it should be installed, but is not loaded in the default assignment template.
+
+```{r}
+#| message: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(splines)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+## Launch Angle
+
+What's the optimal launch angle for a baseball hit to go the farthest?
+
+We'll start with a scatterplot, I'll add the fitted regression line. Clearly this is terrible!
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/degree_distance.csv", skip=1)
+ggplot(d) + aes(Degrees, Distance) + geom_point() + geom_smooth(method="lm")
+```
+
+Let's see the diagnostic plots look for a terrible fit like this. Look at the residuals vs fitted plot, it's not a straight line at all! That matches up with our expectation that a linear fit isn't working.
+
+```{r}
+m <- lm(Distance ~ Degrees, data=d)
+diag_plots(m)
+```
+
+### Quadratic fit, basic way
+
+What could we do instead? One common option is fit a polynomial (ie, quadratic or cubic) fit. I'll do so here by adding a term with Degrees\^2 to the data set and fitting with both a linear and a quadratic term.
+
+```{r}
+d2 <- d |> mutate(DegreesSquared = Degrees^2)
+m2 <- lm(Distance ~ Degrees + DegreesSquared, data=d2)
+model_coefs(m2) |> set_digits(3)
+```
+
+The fitted equation here is Distance = -21.9 + 14.5 × Degrees - 0.174 × Degrees^2^.
+
+One disadvantage is that Degrees and DegreesSquared are correlated, so the p-value from `model_coefs` for `DegreesSquared` is not a valid test of whether a quadratic term is needed.
+
+The diagnostic plots look much better.
+
+```{r}
+diag_plots(m2)
+```
+
+We can get fitted values using `model_predictions`; here I'm using them in the plot instead of `geom_smooth`; with more complex models that is often an easier option than using `geom_smooth`.
+
+However, we need to make a new data frame with all the variables in the model (that is, both `Degrees` and `DegreesSquared` at the values we are interested in, we then pass this to `model_predictions` using the `newdata` argument.
+
+```{r}
+newd2 <- data.frame(Degrees=seq(10, 64, by=1)) |> mutate(DegreesSquared=Degrees^2)
+p2 <- model_predictions(m2, newdata=newd2)
+head(p2)
+```
+
+For the plot, we need to add the original points (from the `d` data) and then the prediction line and interval (from the `p2` data); to do this, we can assign the `aes`thetics and `data` elements appropriately within the `geom` elements.
+
+```{r}
+#| eval: false
+ggplot() + 
+  geom_point(aes(x=Degrees, y=Distance), data=d) +
+  geom_line(aes(x=Degrees, y=prediction), data=p2) +
+  geom_ribbon(aes(x=Degrees, ymin=predict.low, ymax=predict.high), alpha=0.2, data=p2)
+```
+
+We could simplify somewhat by setting the `data` and `x` `aes`thetic first, these are then used as defaults for all the `geom`s.
+
+```{r}
+ggplot(mapping=aes(x=Degrees), data=p2) +
+  geom_point(aes(y=Distance), data=d) +
+  geom_line(aes(y=prediction)) +
+  geom_ribbon(aes(ymin=predict.low, ymax=predict.high), alpha=0.2)
+```
+
+### Quadratic model: improved
+
+This mostly works well, but takes a manual step (adding the new term), and occasionally runs into computational issues (for reasons beyond the scope of this class). Instead, R has a built in way to create polynomials that have improved computational performance, the `poly` function; the parameters are the name of the variable you want to treat as a polynomial and the degree of the desired polynomial. So that makes it easy to make cubics, quartics, etc.
+
+Here's the fit and the summary.
+
+```{r}
+m2b <- lm(Distance ~ poly(Degrees, 2), data=d)
+model_coefs(m2b)
+```
+
+The coefficients are different from the previous model, as they've been rescaled to make the computations easier. However, this rescaling also makes the linear and the quadratic term independent, so the p-value for the quadratic term is an appropriate test for whether the quadratic term is needed.
+
+Although this means that the coefficients in the model are no longer easily interpretable, but really, there's no need to compute anything by hand from the coefficients when the computer can do it much more quickly.
+
+Here we can use `model_predictions` again, though now this is simpler as `poly` just needs the original values, we don't have to compute the squared values ourselves.
+
+```{r}
+p2b <- model_predictions(m2b, at=list(Degrees=seq(10, 64, by=1)))
+ggplot(p2b) +
+  geom_point(aes(x=Degrees, y=Distance), data=d) +
+  geom_line(aes(x=Degrees, y=prediction)) +
+  geom_ribbon(aes(x=Degrees, ymin=predict.low, ymax=predict.high), alpha=0.2)
+```
+
+Another advantage of using `poly` is that it's easy to get an overall test for Degrees by using the `anova` function.
+
+```{r}
+model_anova(m2b)
+```
+
+## Splines
+
+In this case, a quadratic function works well, and is somewhat expected due to the science, though the air resistance might cause it not to be truly quadratic.
+
+However, there's not usually a good reason to believe the data truly follows a polynomial function, and especially for higher degree polynomials, the fit can be poor at the edges of the data because the fit in the middle can affect the fit at the edges quite strongly.
+
+An alternative option is called a "spline" fit, which similarly to a quadratic function, combines together additional curving terms in the model, but each term is only non-zero for a portion of the
+
+There are several variants of splines, the "natural spline" usually my preference, as it tends to have the best fit at the edges of the data.
+
+To use it, use `ns` instead of `poly`; it is similar in that it takes two parameters, the variable and the degree; the degree is similar to poly in that a degree 2 spline can have one bend, a degree 3 can have two bends, and so on. The `ns` function is in the `splines` package.
+
+Here I'll fit a cubic natural spline.
+
+```{r}
+m3 <- lm(Distance ~ ns(Degrees, 3), data=d)
+```
+
+I'll skip the diagnostic plots and just show the fit.
+
+```{r}
+p3 <- model_predictions(m3, at=list(Degrees=seq(10, 64, by=1)))
+ggplot(p3) +
+  geom_point(aes(x=Degrees, y=Distance), data=d) +
+  geom_line(aes(x=Degrees, y=prediction)) +
+  geom_ribbon(aes(x=Degrees, ymin=predict.low, ymax=predict.high), alpha=0.2)
+```
+
+Like with `poly`, the coefficients again are not easily interpretable, but the anova tests the overall effect of Degrees.
+
+```{r}
+model_coefs(m3)
+model_anova(m3)
+```
+
+### Take home
+
+-   when a linear fit isn't appropriate, add curvature to the model
+
+-   preferred to use a *spline* over a polynomial
+
+-   though if do use a polynomial, prefer to use `poly` over doing it by hand
+
+## Horse Data
+
+All models are wrong, some are useful. Goal is to make a model that is appropriate for answering our scientific questions. Sometimes a simple model with flaws is sufficient, if the flaws aren't relevant to our question.
+
+```{r}
+#| message: false
+horse <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/racehorses.csv") |>
+  filter(!is.na(year_raced))
+```
+
+```{r}
+ggplot(horse, aes(x=year_raced, y=life_starts)) + geom_point() + 
+  geom_smooth(method="lm") + 
+  scale_x_continuous(breaks = 1:10)
+```
+
+We'd fit a linear model for this yesterday; that model was good for some purposes.
+
+-   characterized overall relationship between the variables well (ie, the slope).
+
+However, for specific mean estimates and/or predicted values for small values, it did poorly.
+
+-   one issue was that predicted a negative value for horses with one year raced!
+
+```{r}
+horsem_linear <- lm(life_starts ~ year_raced, data=horse)
+model_predictions(horsem_linear, at=list(year_raced=1))
+```
+
+Let's try fitting a quadratic polynomial instead.
+
+```{r}
+horsem_poly2 <- lm(life_starts ~ poly(year_raced, 2), data=horse)
+model_predictions(horsem_poly2, at=list(year_raced=1))
+
+horsep_poly2 <- model_predictions(horsem_poly2, at=list(year_raced=1:10))
+ggplot(horsep_poly2, mapping=aes(x=year_raced)) + 
+  geom_point(aes(y=life_starts), data=horse) + 
+  geom_line(aes(y=prediction)) +
+  geom_ribbon(aes(ymin=predict.low, ymax=predict.high), alpha=0.2)
+```
+
+What about a cubic? That's better, the prediction is now positive!
+
+But the fit feels a little wonky; we see that the cubic forces odd behavior at the other end.
+
+```{r}
+horsem_poly3 <- lm(life_starts ~ poly(year_raced, 3), data=horse)
+model_predictions(horsem_poly3, at=list(year_raced=1))
+
+horsep_poly3 <- model_predictions(horsem_poly3, at=list(year_raced=1:10))
+ggplot(horsep_poly3, mapping=aes(x=year_raced)) + 
+  geom_point(aes(y=life_starts), data=horse) + 
+  geom_line(aes(y=prediction)) +
+  geom_ribbon(aes(ymin=predict.low, ymax=predict.high), alpha=0.2)
+```
+
+So let's try a spline; still a positive prediction, and now the fit doesn't feel as wonky on the right.
+
+```{r}
+horsem_ns3 <- lm(life_starts ~ ns(year_raced, 3), data=horse)
+
+model_predictions(horsem_ns3, at=list(year_raced=1))
+
+horsep_ns3 <- model_predictions(horsem_ns3, at=list(year_raced=1:10))
+ggplot(horsep_ns3, mapping=aes(x=year_raced)) + 
+  geom_point(aes(y=life_starts), data=horse) + 
+  geom_line(aes(y=prediction)) +
+  geom_ribbon(aes(ymin=predict.low, ymax=predict.high), alpha=0.2)
+```
+
+This model is better, but still has negative values in the prediction interval. We've fixed the non-linear problem pretty well, but still have an unequal variance issue.
+
+```{r}
+diag_plots(horsem_ns3)
+```
+
+Other options:
+
+-   allow the variance to change too (that is beyond the scope of this class)
+
+-   do a simpler analysis, for each `year_raced` value separately
+
+    -   we can do that here because this variable is discrete, otherwise we might categorize it manually.
+
+```{r}
+horse |> summarize(n=n(), mean=mean(life_starts), sd=sd(life_starts),
+                   min=min(life_starts),max=max(life_starts),
+                   .by=year_raced) |>
+  arrange(year_raced) |>
+  as_gt() |> fmt_number(c("mean", "sd"), decimals=1)
+```
+
+Do the simplest analysis that answers your scientific question.
+
+**Note to self: In 2024 this only took \~50 min.**
