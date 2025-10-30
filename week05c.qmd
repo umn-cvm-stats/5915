@@ -1,0 +1,19 @@
+---
+title: "A note on intepreting p-values and statistical significance"
+---
+
+Why does this sentence (fragment) not quite ring true?
+
+-   p\<0.05, so this is evidence for a statistically significant difference.
+
+First, it's not complete; we need some measure of the size of the effect and the precision to understand the scientific context better. But that's not why I brought it up.
+
+The term "statistically significant" is defined as having a p-value less than the significance level, so assuming the desired significance level is 0.05, when p\<0.05, this means there was a statistically significant difference. Using "evidence" in that context is not needed.
+
+That is, when we do inference, we're looking for evidence to make a claim about something in the population, namely, about the null hypothesis of no difference.
+
+But the p-value (and therefore also "statistically significant") is a statement about the sample; namely, that the test statistic we calculated from our sample would occur rarely if the null hypothesis were true.
+
+That result from the sample gives us evidence to make a claim about the population.
+
+So one correct (though long) way to rephrase this would be something like "We observed a statistically significant difference in our sample (that is, we found p\<0.05); this is evidence that there is a non-zero difference in the population."
