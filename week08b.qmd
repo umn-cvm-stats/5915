@@ -187,4 +187,3 @@ tmp |> gt() |>  tab_options(table.font.size = "90%") |>
     .fn = md
   )
 ```
-
