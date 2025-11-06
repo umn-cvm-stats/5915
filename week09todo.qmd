@@ -10,13 +10,11 @@ Bring anything that you need to catch up on or have questions about.
 
 ## 2. A verbal explanation of an analysis
 
-Choose one of the analyses from the last three weeks (proportion tests, t-tests, or ANOVA) that you choose not to write up for the written assignment, and prepare to explain to me what did, why you did it, and how you interpret the results.
-
-*Note: ANOVA is actually this week; see options below. I'll want you to write up either Part 1 or Part 2 for the written homework.*
+Choose one of the analyses from the last three weeks ([proportion tests](week07todo.html#proportion-inference-analyses), [t-tests](week08todo.html#mean-inference-analyses), or [ANOVA](week09todo.html#suggested-analyses)) that you chose not to write up for the written assignment, and prepare to explain to me what did, why you did it, and how you interpret the results.
 
 ## 3. Anova diagnostic/exploratory plots
 
-For each of the suggested analyses below, make an exploratory boxplot (with beeswarmed points) and evaluate the appropriateness of ANOVA. Be prepared to show me your plots and describe for me what you're looking for.
+For each of the [suggested analyses](week09todo.html#suggested-analyses) below (contrast baths, kidney disease, and mycoplasma), make an exploratory boxplot (with beeswarmed points) and evaluate the appropriateness of ANOVA. Be prepared to show me your plots and describe for me what you're looking for.
 
 ## 4. Choosing an analysis
 
