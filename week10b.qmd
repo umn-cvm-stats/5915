@@ -265,4 +265,34 @@ horse |> summarize(n=n(), mean=mean(life_starts), sd=sd(life_starts),
 
 Do the simplest analysis that answers your scientific question.
 
-**Note to self: In 2024 this only took \~50 min.**
+## Air Quality
+
+Here's a (modified) version of a data set with daily air quality measurements in New York, May to September 1973.
+
+-   full version has some days with exceptionally high ozone, I've removed them (gasp!) to keep our focus on the potential non-linearity
+
+-   consider assumptions, especially independence...!
+
+How does Ozone depend on Temperature?
+
+```{r}
+airq <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/airq2.csv")
+```
+
+### Scatterplot
+
+```{r}
+ggplot(airq) + aes(Temp, Ozone) + geom_point()
+```
+
+### Linear model?
+
+```{r}
+ggplot(airq) + aes(Temp, Ozone) + geom_point() + geom_smooth(method="lm")
+m1 <- lm(Ozone ~ Temp, data=airq)
+diag_plots(m1)
+```
+
+### Spline model?
+
+Let's try this together.
