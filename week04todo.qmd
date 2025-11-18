@@ -61,7 +61,7 @@ Questions like the following may show up on a future quiz (possibly the final on
 
 -   For a given equation for a least squares fit, be able to interpret the intercept and slope in the context of the study.
 
--   For the following 10 random data sets, fit linear models and assess the diagnostic plots (using the `sample_lm` function). Some are just fine, others are not. For those that are not, I've tried to select data sets where there's one diagnostic plot that's of the most concern. For each model, you should be able to describe briefly if there's a concern, and if so, what primarily concerns you and why. Also decide if you think it was okay to do the regression, not okay, or borderline okay. [Answers posted here](week04todo_notes.html)
+-   For the following 10 random data sets, fit linear models and assess the diagnostic plots (using the `sample_lm` function). Some are just fine, others are not. For those that are not, I've tried to select data sets where there's one diagnostic plot that's of the most concern. For each model, you should be able to describe briefly if there's a concern, and if so, what primarily concerns you and why. Also decide if you think it was okay to do the regression, not okay, or borderline okay. [Answers posted here](week04x_notes.html)
 
 ```{r}
 #| eval: false

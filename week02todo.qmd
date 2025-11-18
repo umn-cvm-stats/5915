@@ -17,7 +17,7 @@ Please write this assignment in Rstudio using Quarto, render to HTML, and upload
 
 # Practice and further exploration
 
-*These are not to be turned in. [Answers are available here.](week02todo_notes.html)*
+*These are not to be turned in. [Answers are available here.](week02x_notes.html)*
 
 -   In class I talked about five ways to represent differences in proportions; we didn't have time to do computations about a situation with smaller proportions.
 

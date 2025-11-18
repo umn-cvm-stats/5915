@@ -6,7 +6,7 @@ It's recommended that you do all of this, but I'll only have you turn portions i
 
 # Part 1: On odds and log odds
 
-**See answers [here](notes12.html).**
+**See answers [here](week12x_notes.html).**
 
 Review of probabilities vs odds vs log odds:
 

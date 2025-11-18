@@ -58,7 +58,7 @@ read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/fev.csv")
 
 ## Part 2b (optional, more advanced):
 
-This involves a three-way interaction; we haven't done anything like this in class. See answers to these online [here](notes11.qmd).
+This involves a three-way interaction; we haven't done anything like this in class. See answers to these online [here](week11x_notes.qmd).
 
 **How does adding sex change our understanding?**
 

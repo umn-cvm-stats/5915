@@ -10,7 +10,7 @@ Quiz 1 will be on Canvas; it is due by start of class on Thu Sep 25. There is no
 
 See [quiz prep from last week too](week02todo.html).
 
-[See notes on these here.](week03todo_notes.html#quiz-prep-notes)
+[See notes on these here.](week03x_notes.html#quiz-prep-notes)
 
 For a given plot, (barplot, boxplot, histogram), be able to describe what you see and answer questions about the data and relationships in context.
 
@@ -28,7 +28,7 @@ Assessing appropriateness of mean ± SD plots. For example, if a given plot accu
 
 # Not to be turned in:
 
-[See notes on these here.](week03todo_notes.qmd)
+[See notes on these here.](week03x_notes.qmd)
 
 -   In the IMS book, see [Chapter 5](https://openintro-ims.netlify.app/explore-numerical) on exploring numerical data, and [Chapter 6](https://openintro-ims.netlify.app/explore-applications) on improving plots, which we only briefly discussed.
 

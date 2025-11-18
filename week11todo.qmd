@@ -1,5 +1,5 @@
 ---
-title: "Week 11 TODO: Quiz 3"
+title: "TODO 11: Quiz 3"
 ---
 
 # Quiz Prep
@@ -40,4 +40,4 @@ Quiz 3b has some interpretation questions about ANOVA and linear regression. Not
 
 # Start Next Homework
 
-It's also recommended you work on the [analyses for multiple regression](week11todo_exercises.html). Portions of this will be turned in next week.
+It's also recommended you work on the [analyses for multiple regression](week11x_exercises.html). Portions of this will be turned in next week.

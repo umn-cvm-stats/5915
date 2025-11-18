@@ -1,15 +1,15 @@
 ---
-title: "Week 13 TODO: Homework 6"
+title: "TODO 13: Homework 6"
 ---
 
 # Homework 6:
 
 TBD exactly what to turn in; it'll likely be portions of these:
 
--   [Multiple Regression Exercises](week11todo_exercises.html)
+-   [Multiple Regression Exercises](week11x_exercises.html)
 
 <!-- -->
 
--   [Logistic Regression Exercises](week12todo_exercises.html)
+-   [Logistic Regression Exercises](week12x_exercises.html)
 
--   [Power and Sample Size Exercises](week13todo_exercises.html)
+-   [Power and Sample Size Exercises](week13x_exercises.html)
