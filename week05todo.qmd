@@ -1,5 +1,8 @@
 ---
 title: "TODO 5: Meeting 2"
+format:
+  html:
+    css: custom.css
 ---
 
 # Suggested Reading

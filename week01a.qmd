@@ -1,7 +1,8 @@
 ---
 title: "Science and Statistics"
 format:
-  html: default
+  html:
+    css: custom.css
   revealjs:
     output-file: week01a_slides.html
     scrollable: true
