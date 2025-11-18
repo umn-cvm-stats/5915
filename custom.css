@@ -1,4 +1,8 @@
 div.transcript {
-  color: gray;
+  color: #585858;
   font-size: 80%;
+}
+
+.blockquote {
+  color: #585858;
 }
