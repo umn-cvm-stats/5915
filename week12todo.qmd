@@ -1,0 +1,191 @@
+---
+title: "Homework 12"
+---
+
+# Part 0: On odds and log odds
+
+**Not to be turned in, see answers at bottom of page.**
+
+Review of probabilities vs odds vs log odds:
+
+-   For probabilities of 0.1, 0.3, 0.5, 0.7, and 0.9, compute the odds and log odds.
+
+-   For log odds of -2, -1, 0, 1, and 2, compute the odds and probabilities. (Remember, log odds always use the natural log.)
+
+A logistic regression models the log odds of the event using a linear equation.
+
+Suppose the model estimates that the log odds = 0.5 + 0.3 \* x.
+
+-   What is the odds and the probability for an observation with x = 1? How about x = 2?
+
+Odds ratios: An increase in the log odds can be converted to an odds ratio by exponentiating.
+
+-   What is the odds ratio associated with a one unit increase in x, from the above model?
+
+-   Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
+
+# Part 1: Survival of dogs with septic peritonitis
+
+A recent Journal of Veterinary Emergency and Critical care article studied how the route and timing of nutrition in dogs with septic peritonitis was associated with survival. Septic peritonitis is a serious condition, where bacteria has entered the abdomen, often from a perforation in the colon. As a result, the animal often will go without nutrition for a while, and sometimes the decision is made to feed the animal intravenously if their stomach cannot handle food. Of interest is if those that are fed intravenously go longer without nutrition, and if survival is associated with intravenous feeding or time without food.
+
+This retrospective study looked at 68 animals with septic peritonitis, and recorded the following information on each:
+
+1.  Whether the dog had intravenous (parenteral) nutrition or not (PN: Yes/No) 
+
+2.  How many hours the dog went without calories after admission (HoursNoCal)
+
+3.  Whether or not the dog survived (1=Yes, 0=No)
+
+We'll look at relationships of survival with PN alone, with hours without calories alone, and then together.
+
+The data can be found at
+
+```{r}
+#| eval: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/PNsurvival.csv") |> 
+  mutate(PN=factor(PN),
+         Survival=factor(Survival, levels=c(0,1), labels=c("No", "Yes")))
+```
+
+## 1) Compare survival with PN, using proportions
+
+Compute the proportions of survival in each of the two groups and use a two-sample proportion test to compare the proportions in each of two groups using the absolute difference.
+
+Then compute the odds ratio of survival for those without PN compared with those with PN.
+
+## 2) Compare survival with PN, using logistic regression
+
+Build a logistic regression model for survival with PN as the explanatory factor.
+
+Get the coefficients, and use the "PNYes" coefficient to get the odds ratio, and then them both together to compute the proportions for each group.
+
+Then check your answers using `model_means` and `pairwise_model_means`.
+
+## 3) Compare survival with hours without calories
+
+Make a plot showing this relationship, and then fit a logistic regression. Report the odds ratio (and CI) for each additional hour without food, and then choose a couple representative values to calculate the probability of survival for, to show the effects in a more meaningful context (I recommend using 12 hours and 48 hours).
+
+## 4) Put them both together
+
+Now fit a logistic regression with both variables, and explore the results. Write full methods and results for whatever you choose to do.
+
+# Part 2: Power and Sample Size
+
+## Numerical calculations
+
+For the following, just turn in the numbers, but I strongly encourage you to draw the plots, similarly to on the animated website we used on Tuesday, <https://rpsychologist.com/d3/nhst/>.
+
+Suppose we were doing a one-sample Z-test (so the test statistic is the sample mean), with a null hypothesis of 0, where n=40 and we know that SD=1.
+
+1.  What's the standard error of the sample mean?
+
+2.  What's the critical value for a significance level of 0.04? That is, how large would the sample mean have to be to get *p*=0.04? (Use `qnorm`).
+
+3.  Suppose the population mean was 0.6. How much larger is that the null, in terms of standard deviations (ie, the Z-score)?
+
+4.  What's the power? (Use `pnorm`).
+
+Check your answers using the animated website.
+
+## Setup...
+
+(Nothing to turn in from this part...)
+
+Remember the bears example? Let's imagine these researchers want to do a similar study on the bears from the artificially fed area, and are planning how many samples they need to take. They first need to estimate the within group SD. We'll do the analyses on the log scale, just like we did earlier.
+
+```{r}
+#| include: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+```{r}
+#| message: false
+bears <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/bear_scat.csv") |>
+  filter(Area=="artificially fed")
+ggplot(bears) + aes(Season, FCM) + 
+  geom_boxplot(outlier.shape = NA) + 
+  geom_beeswarm() +
+  scale_y_log10() 
+```
+
+```{r}
+bears |> summarize(mean_log=mean(log10(FCM)), sd_log=sd(log10(FCM)), 
+                   min=min(FCM), max=max(FCM),
+                   .by=Season) |> 
+  as_gt() |> 
+  gt::fmt_number(c("mean_log", "sd_log"), decimals=2) |>
+  gt::fmt_number(c("min", "max"), decimals=0)
+```
+
+The within season SD on the log10 scale is about 0.22.
+
+You could also estimate this by estimating where you think the middle 95% of the data is; it's roughly from 200 to 1500, so `log10(1500/200)/4` also is about 0.22. Note that all you need is the ratio, so if you didn't have previous data, you might simply use your subject matter knowledge to estimate; perhaps you'd say that the biggest value might be about 10 times larger than the smallest value; that would be a standard deviation of about `log10(10)/4` = 0.25.
+
+They also need to decide on a significance/confidence level and a desired power; let's use the standard significance level of 0.05 (so a confidence level of 95%) and a power of 80%.
+
+They're planning two groups (a treatment and control), so the functions we have for a two sample t-test are appropriate.
+
+## Traditional
+
+Suppose they want to detect a difference of 50%, or 0.176 on the log10 scale. How many bears would they need in each group? *In addition to showing the code and output, put your answer in a short sentence.*
+
+Suppose they think they can only find 40 bears (so 20 in each group); what would the minimum detectable difference be then? *In addition to showing the code and output, put your answer in a short sentence, where you've converted the answer to a percent change (remembering that we've done the calculations using log base 10).*
+
+## Precision
+
+Suppose instead they decide they'd like to have confidence intervals for each group with a margin of error of 50% or less (again, 0.176 on the log10 scale). How many bears would they need in each group? *In addition to showing the code and output, put your answer in a short sentence.*
+
+Suppose, though, that they think that can find 40 bears (so 20 in each group); what would the margin of error be then? *In addition to showing the code and output, put your answer in a short sentence, where you've converted the answer to a percent change (remembering that we've done the calculations using log base 10).*
+
+## Equivalence
+
+Ok, so now suppose their study is something where they're actually hoping the treatment has no effect, and they want to be able to show that if there is a change, it's less than 50% (again, 0.176 on the log10 scale). How many bears would they need in each group? *In addition to showing the code and output, put your answer in a short sentence.*
+
+And again suppose instead that they think that can find 40 bears (so 20 in each group); how small would they expect to be able to show the difference was then? *In addition to showing the code and output, put your answer in a short sentence, where you've converted the answer to a percent change (remembering that we've done the calculations using log base 10).*
+
+## Difference
+
+Finally, suppose that their study needs to be able to show not that there's simply a non-zero difference (that is, *p*\<0.05 for a null hypothesis of `log10(1)=0`), but instead that the difference is at least 50% (a null hypothesis instead of `log10(1.5) = 0.176`)
+
+Suppose they think the true population difference is 100% (ie, one group is twice the other, a log10 of 0.301); how many bears would they need in each group? Remember that the delta is actually the difference between the population difference and the null hypothesis. *In addition to showing the code and output, put your answer in a short sentence.*
+
+And again suppose instead that they think that can find 40 bears (so 20 in each group); how large would the true difference have to be to have 80% power to claim that the difference is at least 50%? *In addition to showing the code and output, put your answer in a short sentence, where you've converted the answer to a percent change (remembering that we've done the calculations using log base 10).*
+
+# **Part 0 answers:**
+
+Review of probabilities vs odds vs log odds:
+
+-   For probabilities of 0.1, 0.3, 0.5, 0.7, and 0.9, compute the odds and log odds.
+
+    -   Odds: 0.1/0.9=0.11, 0.3/0.7=0.43, 0.5/0.5=1, 0.7/0.3=2.33, 0.9/.1=9
+
+    -   log odds: -2.20, -0.85, 0, 0.85, 2.20
+
+-   For (natural) log odds of -2, -1, 0, 1, and 2, compute the odds and probabilities.
+
+    -   Odds: 0.14, 0.37, 1.0, 2.72, 7.39
+
+    -   Probabilities: 0.12, 0.27, 0.50, 0.73, 0.88
+
+A logistic regression models the log odds of the event using a linear equation.
+
+Suppose the model estimates that the log odds  = 0.5 + 0.3 \* x.
+
+-   What are the log odds, odds, and probability for an observation with x = 1? How about x = 2?
+
+    -   log odds: 0.8, 1.1
+
+    -   Odds: 2.23, 3.00
+
+    -   Probability: 0.69, 0.75
+
+Odds ratios: An increase in the log odds can be converted to an odds ratio by exponentiating.
+
+-   What is the odds ratio associated with a one unit increase in x, from the above model?
+
+    -   exp(0.3) = 1.35
+
+-   Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
+
+    -   3.00/2.23 = 1.35
