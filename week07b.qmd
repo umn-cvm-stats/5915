@@ -103,7 +103,6 @@ tmp |> gt() |>  tab_options(table.font.size = "90%") |>
   )
 ```
 
-
 ## What tools do we need here?
 
 What are types and roles of variables of interest?
@@ -118,7 +117,7 @@ So what tools do we use?
 -   For exploring the data:
     -   Graphically: barplots
     -   Numerically: counts/percents
--   For inference: 
+-   For inference:
     -   one sample proportion CIs (for each group)
     -   two sample proportion inference (to compare groups)
 
@@ -198,8 +197,8 @@ For differences, report the results from individual groups too.
 
 One could combine the several calls above into one table
 
-  - can put multiple things after the `~`
-  - can combine output using `combine_tests`
+-   can put multiple things after the `~`
+-   can combine output using `combine_tests`
 
 ```{r}
 combine_tests(
@@ -208,6 +207,7 @@ combine_tests(
 ```
 
 ## Using underlying data
+
 -   These functions know how to format their output
 -   To get the underlying data, use `as_tibble`
 -   One can then make plots, etc.
@@ -245,9 +245,9 @@ ggplot(out2, mapping=aes(x=.x_value, y=proportion)) +
 
 Urban:
 
-  - hoog (stad): *high (city)*
-  - midden (rand): *middle (edge)*
-  - laag (platteland): *low (countryside)*
+-   hoog (stad): *high (city)*
+-   midden (rand): *middle (edge)*
+-   laag (platteland): *low (countryside)*
 
 ## Separate one proportion CIs
 
@@ -261,9 +261,8 @@ An "omnibus" test:
 
 -   null hypothesis is that the proportion in all the groups is the same
 -   two options:
-    -   chi-squared test, okay when all expected counts > 5
+    -   chi-squared test, okay when all expected counts \> 5
     -   Fisher's test, a little conservative but always okay to use
-
 -   `independence_test` will choose for you, or use `method` argument
 
 ```{r}
@@ -276,11 +275,13 @@ independence_test(Status ~ Urban, data=d)
 -   Need to adjust for *multiple comparisons*
 
 This output shows both unadjusted and adjusted *p*-values.
+
 ```{r}
 pairwise_proportion_inference(Status ~ Urban, data=d)
 ```
 
 # Another story
+
 ```{r}
 library(tidyverse)
 library(readxl)
@@ -300,7 +301,6 @@ Is there evidence that antimicrobial protocols and antifungal protocols have dif
 -   Now we have two different proportions in the same group!
 
 ## Paired proportion test
-
 
 Idea is to look at those that differ. The null hypothesis is that it would be equally likely to differ in each direction.
 
