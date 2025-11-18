@@ -1,0 +1,69 @@
+---
+title: "Week 11 Exercises: Multiple Regression"
+---
+
+# Part 1: **Sprouts**
+
+An experiment on mung beans was performed to investigate the environmental effects of salinity and water temperature on sprouting. Forty beans were randomly allocated to each of 36 petri dishes that were subject to one of four levels of Salinity (0, 4, 8, and 12 ppm) and one of three Temperatures (32°, 34°, or 36° C). After 48 hours, the biomass of the sprouts in grams was measured.  The percent of beans germinating is also recorded.
+
+Source: <https://dasl.datadescription.com/datafile/sprouts/>
+
+```{r}
+#| eval: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/sprouts.csv") |>
+  mutate(across(c(Salinity, Temperature), factor))
+```
+
+The question of interest is "How much does temperature affect biomass, and how does that depend on the salinity?"
+
+1.  First make a plot of all twelve combinations, Do you see evidence of a possible interaction? Do the group variances look roughly equal? (choose one of salinity and temperature to put on the x axis, and the other to facet by; or do it both ways)
+
+2.  Fit a two-way Anova (with the interaction) and interpret each row of the anova table, in particular, what you can conclude from each p-value. 
+
+3.  Compute the means for all combinations of the two variables.
+
+4.  Get the coefficients for the model, and use them to check your previous result for the mean biomass for Salinity 4 ppm at 34°, by using your knowledge about baseline levels and indicator variables.
+
+5.  Compute means and pairwise differences for the three temperature levels, averaged over the salinity levels. *(That is, leave Salinity out of the `model_means` call.)*
+
+6.  Compute pairwise differences for the average differences between the three temperature levels. for each salinity level separately. *(That is, the command should have `~ Temperature | Salinity`.)* Comment on how different these are (or not) from the average differences, and whether or not you might be comfortable ignoring the interaction. Relate your comments here to what you saw in the plot in #1.
+
+7.  How much does temperature affect biomass, and how does that depend on salinity? *For the results, make your own decision about what output is best for answering the question; that is, you might choose to include some but not necessarily all of what is above; you might also choose to add other output. You can also choose to include some results as tables instead of writing it all out in text, just make sure your text tells the story.*
+
+Note: I was involved in a project a few years ago where this was studied for alfafa, though instead of salinity, they studied the "water potential". The design was rather complex because of the way the trays were put into the refrigerators, and there was a particular way of looking at the data that made sense for the science, but that was greatly complicated by the design, and so the analysis ended up being one of the most complex things I've ever done.
+
+Identifying base temperature for alfalfa germination: Implications for frost seeding. J Jungers, M Brakker, A Rendahl, C Sheaffer. Crop Science, Epub 24 Jun 2016. <http://doi.org/10.2135/cropsci2016.02.0109>
+
+# Part 2: Respiratory function and smoking
+
+A series of papers in the late 70s and early 80s studied the relationship between respiratory function (measured by forced expiratory volume, FEV) in youth and exposure to cigarette smoke. This subset of the data looks at youth ages 11-17, and has data on their FEV and their smoking status, as well as age, height, and sex. Our primary question is
+
+-   How does FEV depend on smoking status, and does this depend on the age of the youth?
+
+Source: <http://jse.amstat.org/v13n2/datasets.kahn.html>
+
+```{r}
+#| eval: false
+read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/fev.csv")
+```
+
+1.  Make an exploratory plot that you think is appropriate, and make a comment about what you see. Comment especially on if you think there is evidence for an interaction.
+2.  Fit a linear model with fev as the response, and age, smoking status, and the interaction as predictors, and check the diagnostic plots. What do you think of this model?
+3.  Compute both the coefficients of the model and the anova table. Explain why the p-values are different in these two tables. 
+4.  Explain what the "age:smokeSmoker" term in the coefficients table represents, and write a sentence interpreting the estimate for this term.
+5.  Using the coefficients, write out separate equations for the lines for smokers and non-smokers. Each equation should look like "fev = \_\_ + \_\_ × age."
+6.  Now using `model_slopes`, how does fev change with age (ie, what is the slope of the line) for the two smoking groups (smokers and non-smokers)?
+7.  Use `model_predictions` or `model_means` to compute values for representative individuals of your choice to use in your results.
+8.  How does FEV depend on smoking status, including how it might depend on age? Write "complete" methods and results paragraphs for this analysis. *For the results, make your own decision about what output is best for answering the question; that is, you might choose to include some but not necessarily all of what is above; you might also choose to add other output.*
+
+## Part 2b (optional, more advanced):
+
+This involves a three-way interaction; we haven't done anything like this in class. See answers to these online [here](notes11.qmd).
+
+**How does adding sex change our understanding?**
+
+-   Make a plot as before, but faceted by sex. What do you see? Do you see visual evidence for either an overall sex effect or interactions between either sex or smoking status?
+
+-   Fit a linear model with fev as the response, and age, smoking status, sex and all interactions as predictors. To get all possible interactions use a formula like this in the lm function: `fev ~ age * smoke * sex`.
+
+-   Using either model_trends or the coefficients from the model summary, how does fev change with age (ie, what is the slope of the line) for each of the four groups, male smokers, male non-smokers, female smokers, and female non-smokers?

@@ -1,10 +1,12 @@
 ---
-title: "TODO 12"
+title: "Week 12 Exercises: Logistic Regression"
 ---
 
-# Part 0: On odds and log odds
+It's recommended that you do all of this, but I'll only have you turn portions in. See [Week 13 TODO](week13todo.html).
 
-**Not to be turned in, see answers at bottom of page.**
+# Part 1: On odds and log odds
+
+**See answers [here](notes12.html).**
 
 Review of probabilities vs odds vs log odds:
 
@@ -24,7 +26,7 @@ Odds ratios: An increase in the log odds can be converted to an odds ratio by ex
 
 -   Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
 
-# Part 1: Survival of dogs with septic peritonitis
+# Part 2: Survival of dogs with septic peritonitis
 
 A recent Journal of Veterinary Emergency and Critical care article studied how the route and timing of nutrition in dogs with septic peritonitis was associated with survival. Septic peritonitis is a serious condition, where bacteria has entered the abdomen, often from a perforation in the colon. As a result, the animal often will go without nutrition for a while, and sometimes the decision is made to feed the animal intravenously if their stomach cannot handle food. Of interest is if those that are fed intravenously go longer without nutrition, and if survival is associated with intravenous feeding or time without food.
 
@@ -69,40 +71,4 @@ Make a plot showing this relationship, and then fit a logistic regression. Repor
 
 Now fit a logistic regression with both variables, and explore the results. Write full methods and results for whatever you choose to do.
 
-# **Part 0 answers:**
-
-Review of probabilities vs odds vs log odds:
-
--   For probabilities of 0.1, 0.3, 0.5, 0.7, and 0.9, compute the odds and log odds.
-
-    -   Odds: 0.1/0.9=0.11, 0.3/0.7=0.43, 0.5/0.5=1, 0.7/0.3=2.33, 0.9/.1=9
-
-    -   log odds: -2.20, -0.85, 0, 0.85, 2.20
-
--   For (natural) log odds of -2, -1, 0, 1, and 2, compute the odds and probabilities.
-
-    -   Odds: 0.14, 0.37, 1.0, 2.72, 7.39
-
-    -   Probabilities: 0.12, 0.27, 0.50, 0.73, 0.88
-
-A logistic regression models the log odds of the event using a linear equation.
-
-Suppose the model estimates that the log odds  = 0.5 + 0.3 \* x.
-
--   What are the log odds, odds, and probability for an observation with x = 1? How about x = 2?
-
-    -   log odds: 0.8, 1.1
-
-    -   Odds: 2.23, 3.00
-
-    -   Probability: 0.69, 0.75
-
-Odds ratios: An increase in the log odds can be converted to an odds ratio by exponentiating.
-
--   What is the odds ratio associated with a one unit increase in x, from the above model?
-
-    -   exp(0.3) = 1.35
-
--   Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
-
-    -   3.00/2.23 = 1.35
+# 

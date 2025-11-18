@@ -55,7 +55,7 @@ website:
         contents:
           - auto: "week15*"
           - auto: "final*"
-    - section: "Assignments"
+    - section: "Exercises and Assignments"
       contents:
         - auto: "*todo*"
         - auto: "final*"

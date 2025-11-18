@@ -172,7 +172,7 @@ This time let's make a 95% confidence interval for the mean.
 
 # More practice (Not to be turned in)
 
-[Answers will be available here.](week06todo_notes.qmd)
+[Answers will be available here.](week06x_notes.qmd)
 
 For each of the following, assume the CLT applies and the sampling distribution of the test statistic is normally distributed with the given standard error. When asked to compute a confidence interval, report the margin of error as well as the bounds, and when asked to compute a p-value, report the Z-score as well as the p-value.
 

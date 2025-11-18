@@ -1,5 +1,5 @@
 ---
-title: "Homework 11 Notes"
+title: "Week 11 Exercise Notes"
 format-links:
   - text: Quarto
     href: HW11notes.qmd
