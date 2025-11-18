@@ -55,10 +55,13 @@ website:
         contents:
           - auto: "week15*"
           - auto: "final*"
-    - section: "Exercises and Assignments"
+    - section: "Exercises"
+      contents:
+        - auto: "*exercises*"
+        - auto: "final*"
+    - section: "Assignments"
       contents:
         - auto: "*todo*"
-        - auto: "final*"
   site-url: "http://www.stat.umn.edu/~rend0020/5915_2025"
   repo-url: "https://github.umn.edu/rend0020/5915_2025"
 
