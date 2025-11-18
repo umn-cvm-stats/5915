@@ -1,9 +1,13 @@
 ---
-title: "TODO 15: Meeting 4"
+title: "TODO 13: Meeting 4"
 ---
 
 # Meeting 4 Agenda:
 
--   Power and Sample Size
+TBD, likely...
 
--   Final Exam Prep
+-   Power and Sample Size?
+
+-   Final Exam Prep?
+
+-   General Course Review?

@@ -2,8 +2,12 @@
 title: "TODO 10: Homework 5"
 ---
 
-# To turn in for Homework 5:
+# Homework 5:
 
 1\) Choose either part 1 or part 2 from the [suggested Anova exercises](week09x_exercises.html) to write up.
 
 2\) Write up part 1 of the [suggested Linear Regression exercise](week10x_exercises.html).
+
+# Recommended Preparation:
+
+I do recommended that you do [all of the linear regression exercise](week10x_exercises.html), even though I'm only asking you to submit the first part.

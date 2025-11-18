@@ -12,62 +12,10 @@ library(umncvmstats)
 
 # Homework 4
 
-For homework 4 (due Thu Oct 30), please choose one Part from the [Week 7 (Proportion Inference Analyses)](week07todo.html#proportion-inference-analyses) to write up and one Part from [Week 8 (Mean Inference Analyses)](http://users.stat.umn.edu/~rend0020/5915_2025/week08todo.html#mean-inference-analyses) to write up.
+For homework 4 (due Thu Oct 30), please choose one Part from the [Week 7 (Proportion Inference Analyses)](week07x_exercises.html) to write up and one Part from [Week 8 (Mean Inference Analyses)](week08x_exercises.html) to write up.
 
 Use the [Guidelines for Writing Up Analyses](week07todo_guidelines.qmd) for this assignment.
 
-Note that I expect you to know how to do all of these analyses, even though I'm only asking you to submit one from each week.
+# Recommended Preparation:
 
-# Mean Inference Analyses
-
-## Part 1: Rat Microbiome
-
-A recent study explored how the gut microbiome of rats changed when exposed to stress.
-
-They had 24 rats, and exposed 12 to stress and kept 12 as a control. The Shannon diversity index of their gut microbiome was assessed twice, at day 0 (before any stress), and after 24 days of stress.
-
-(The rats were actually from two strains, 12 of each; we'll ignore that in the data file for now.)
-
-For this assignment, I want you to explore two scientific questions; we want to compare the diversity between day 0 and day 24 in the control rats, and we want to compare how the change between day 0 and day 24 differs between the control group and the stressed group.
-
-The code below will read in the data, make a new column with the difference, and then make a subset of the data with just the control rats.
-
-```{r}
-#| message: false
-rats <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/stressedrats.csv", skip=6) |> 
-  mutate(diff = d24 - d0)
-ratsC <- rats |> filter(treatment=="control")
-```
-
-You'll need to do two analyses here; a paired t-test on diversity between day 0 and day 24 in the just the control rats, and a two-sample t-test on the difference between the groups. (You should find in your explorations that using normal based tests are appropriate.) Please also include means and CIs for the two days (for the control rats) and the differences (for each group).
-
-Even though there are two analyses, please only write one methods and one results section, just like in a journal article. However, do please include two plots in your results section, one for each question of interest.
-
-### Part 1 (extra): Rats, continued
-
-*I would like you to be comfortable doing non-parametric analyses, and I may include an analysis that needs an analysis like this on the final, so please try this, but you don't need to turn it in.*
-
-We decided above that the CLT was likely good enough to use normal based inference, but let's go back and say for some reason we weren't comfortable with that and instead chose to do non-parametric analyses.
-
-To give a sense of the size of the differences we observed, report medians instead of means. See [notes from Week 3](http://users.stat.umn.edu/~rend0020/5915_2025/week03a.html#numerical-exploration).
-
-## Part 2: Bears
-
-A recent study investigated seasonal patterns in bears in the Polish Carpathian Mountains. They collected samples of bear scat during two seasons; in the spring, when bears are leaving their dens and have lower food intake, and in the fall, when they are increasing their intake in preparation for hibernation. On each sample, they measured the faecal cortisol metabolites (FCM), a "well-established tool to quantify stress in captive and free-ranging species," and two measures of diet quality, faecal nitrogen (FN) and faecal carbon (FC). We'll focus here on the FCM.
-
-The bears also came from two areas; we'll ignore that for now.
-
-When you explore the data, you should first discover that it's skewed; then try [plotting the data on the log scale](http://users.stat.umn.edu/~rend0020/5915_2024/week03b.html#log-transformations) and you should find that it's mostly normal.
-
-For this analysis, you'll need a two-sample t-test; as indicated by your plots, perform it on the log scale.
-
-```{r}
-#| message: false
-bears <- read_csv("http://www.stat.umn.edu/~rend0020/data/bear_scat.csv")
-```
-
-### Part 2 (extra): Bears, continued
-
-*I would like you to be comfortable doing non-parametric analyses, and I may include an analysis that needs an analysis like this on the final, so please try this, but you don't need to turn it in.*
-
-As we did with the rats, let's redo this using non-parametric analyses. Use medians again to give a sense of the differences, and again For this analysis, don't do any log-transformations; for medians and non-parametric tests it wouldn't matter anyway.
+Note that I expect you to know how to do [all of these types of analyses about means](week08x_exercises.html), even though I'm only asking you to submit one from each week.

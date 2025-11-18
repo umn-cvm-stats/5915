@@ -33,3 +33,7 @@ For each of the following analyses, come up with an example of a situation where
 -   paired t inference
 
 -   ANOVA
+
+# Recommended Preparation:
+
+Consider doing all of the [suggested ANOVA analyses](week09x_exercises.html), even though only one will be turned in.

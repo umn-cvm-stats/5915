@@ -38,6 +38,6 @@ Quiz 3b has some interpretation questions about ANOVA and linear regression. Not
 
 -   comparison of confidence intervals vs predictions intervals from a regression
 
-# Start Next Homework
+# Recommended Preparation:
 
 It's also recommended you work on the [analyses for multiple regression](week11x_exercises.html). Portions of this will be turned in next week.
