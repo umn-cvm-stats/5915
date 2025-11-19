@@ -273,6 +273,9 @@ ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
 ------------------------------------------------------------------------
 
 ```{r}
+#| fig-alt: |
+#|   Column plot of percent with antimicrobial protocols
+#|   by size.
 ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
 ```
 

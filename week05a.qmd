@@ -184,6 +184,9 @@ I'll do this random resampling `r N` times; here's a histogram showing those res
 
 ```{r}
 #| echo: false
+#| fig-alt: 
+#|   Histogram of the differences between groups from 1000
+#|   random resamplings.
 set.seed(16)
 diffs <- replicate(N, {
 amu_permuted1 <- amu2 |> mutate(Size = sample(Size))

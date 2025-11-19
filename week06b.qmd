@@ -36,6 +36,7 @@ knitr:
 
 ```{r}
 #| include: false
+#| fig-alt: "Distribution plot for a normal distribution."
 library(conflicted)
 library(tidyverse)
 library(patchwork)

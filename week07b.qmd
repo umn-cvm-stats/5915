@@ -126,6 +126,8 @@ So what tools do we use?
 A bar plot
 
 ```{r}
+#| fig-alt: |
+#|   Bar plot of positive/negative status by group.
 ggplot(d) + aes(Group, fill=Status) + geom_bars() 
 ```
 
