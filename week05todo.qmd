@@ -84,8 +84,10 @@ To test this hypothesis, I randomized the treatment status of all the individual
 
 ```{r}
 #| echo: false
-#| fig.width: 6
-#| fig.height: 2.5
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-alt: |
+#|   Histogram of the difference in proportions, from the permutation simulations.
 dosim <- FALSE
 if(dosim) {
   set.seed(15)
@@ -119,8 +121,10 @@ Here's a boxplot (with beeswarmed points) of their survival time, in years.
 ```{r}
 #| echo: false
 #| message: false
-#| fig.height: 1.5
-#| fig.width: 6
+#| fig-height: 1.5
+#| fig-width: 6
+#| fig-alt: |
+#|   Boxplot (with beeswarmed points) of survival time, in years.
 #ggplot(openintro::heart_transplant) + 
 #  aes(survived, survtime) + geom_boxplot() + facet_wrap(~transplant)
 x <- openintro::heart_transplant |> 
@@ -137,8 +141,10 @@ Here's a histogram of the same data.
 
 ```{r}
 #| echo: false
-#| fig.height: 2
-#| fig.width: 6
+#| fig-height: 2
+#| fig-width: 6
+#| fig-alt: |
+#|   Histogram of survival time, in years.
 ggplot(x) + aes(survtime) +
   geom_histogram(binwidth=0.5, boundary=0) +
   labs(x="Survival Time (years)")
@@ -148,8 +154,10 @@ I then took 1000 bootstrap samples from this data, and calculate the means for e
 
 ```{r}
 #| echo: false
-#| fig.height: 2
-#| fig.width: 6
+#| fig-height: 2
+#| fig-width: 6
+#| fig-alt: |
+#|   Histogram of bootstrapped means.
 set.seed(20)
 bb <- replicate(1000, mean(sample(x$survtime, replace=TRUE)))
 ggplot() + aes(bb) +

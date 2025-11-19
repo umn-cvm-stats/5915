@@ -83,6 +83,8 @@ The twist is that the true standard error should use the population standard dev
 This means that we need a little extra flexibility in our confidence intervals and hypothesis tests. Enter the *t*-distribution. The blue lines here are *t*-distributions with 3 and 9 "degrees of freedom." The degrees of freedom here are how many independent data points are used to calculate the sample standard deviation; in this case it will be the number of data points minus 1 (*n*-1).
 
 ```{r, echo=FALSE}
+#| fig-alt: |
+#|   Density plot of the normal distribution vs t-distributions with 3 and 9 degrees of freedom.
 tibble(x=seq(-4, 4, len=101)) |>
   ggplot() + aes(x) + geom_line(aes(y=dnorm(x))) + geom_line(aes(y=dt(x, df=9)), color="blue") + geom_line(aes(y=dt(x, df=3)), color="blue") 
 ```
@@ -182,6 +184,9 @@ d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/vessels.csv")
 
 ```{r}
 #| echo: false
+#| fig-alt: |
+#|   Scatterplot of count by location, with lines connecting points
+#|   from the same individual.
 d.long <- pivot_longer(d, c(Inner, Outer), names_to="Location", values_to="Count")
 ggplot(d.long) + aes(Location, Count, group=ID) + geom_point() + geom_line()
 ```
@@ -194,9 +199,11 @@ one_t_inference(diff ~ 1, data=d.diff, null=0)
 ```
 
 ```{r}
-#| fig.width: 5
-#| fig.height: 1.5
 #| echo: false
+#| fig-width: 5
+#| fig-height: 1.5
+#| fig-alt: |
+#|   Boxplot of the individual differences, with beeswarmed points.
 ggplot(d.diff) + aes(diff, 1) + 
   geom_boxplot(outlier.shape = NA) + geom_beeswarm() +
   hide_y_axis()
@@ -220,13 +227,18 @@ The average vessel count was higher in the outer meniscus than in the inner meni
 
 ```{r}
 #| echo: false
+#| fig-alt: |
+#|   Scatterplot of count by location, with lines connecting points
+#|   from the same individual; now plotted on the log scale.
 ggplot(d.long) + aes(Location, Count, group=ID) + geom_point() + geom_line() + 
   scale_y_log10()
 ```
 
 ```{r}
-#| fig.width: 6
-#| fig.height: 1.5
+#| fig-width: 6
+#| fig-height: 1.5
+#| fig-alt: |
+#|    Boxplot of the individual ratios (on the log scale), with beeswarmed points.
 d.ratio <- d |> mutate(ratio=Outer/Inner)
 
 ggplot(d.ratio) + aes(ratio, 1) + 
@@ -264,6 +276,8 @@ In an experiment to determine whether seeding clouds with silver iodide increase
 https://dasl.datadescription.com/datafile/cloud-seeding/
 
 ```{r, message=FALSE}
+#| fig-alt: |
+#|    Boxplot of the rainfall by seeding treatment, with beeswarmed points.
 d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/clouds.csv", skip=4)
 d |> group_by(Trt) |> summarize(m=mean(Rain), sd=sd(Rain), n=n())
 ggplot(d) + aes(Trt, Rain) + 
@@ -276,6 +290,8 @@ Here we definitely need to log-transform!
 ### With a log-transformation
 
 ```{r}
+#| fig-alt: |
+#|    Boxplot and histogram of the rainfall by seeding treatment, with beeswarmed points.
 ggplot(d) + aes(Trt, Rain) + 
   geom_boxplot(outlier.shape = NA) + geom_beeswarm() +
   scale_y_log10()
@@ -317,4 +333,3 @@ two_t_inference(log(Rain) ~ Trt, data=d) |>
 To compare rainfall between seeded and unseeded clouds, a two-sample t-test was used, after log-transforming the rainfall. The average ratio between them was reported, along with a 95% CI and a p-value.
 
 The seeded clouds had on average 3.14 times more rainfall than the unseeded clouds (95% CI: 1.27, 7.74); this was statistically significant (p=0.014).
-

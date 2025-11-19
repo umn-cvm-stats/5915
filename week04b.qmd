@@ -78,6 +78,8 @@ These are "non-parametric" analyses
 #| echo: true
 #| fig.width: 9
 #| fig.height: 3
+#| fig-alt: |
+#|  Three correlation plots of the same data; as is, skewed, and the ranks.
 cor1 <- guess_cor(1230, nonp=TRUE, skew=FALSE, answer="show")
 cor2 <- guess_cor(1230, nonp=TRUE, skew=TRUE, answer="show")
 cor3 <- guess_cor(1230, nonp=TRUE, rank=TRUE, answer="show")
@@ -97,6 +99,8 @@ Can you find one where they are really different?
 ## Possum Total Length by Foot Length
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of total length by foot length.
 ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
   geom_point() +
   labs(x="Foot Length (mm)", y="Total Length (cm)")
@@ -115,9 +119,12 @@ correlation_inference(total_len ~ foot_len, data=possum,
 ## foot length by total length, within population
 
 ```{r}
-#| fig.width: 8
-#| fig.height: 4
+#| fig-width: 8
+#| fig-height: 4
 #| echo: false
+#| fig-alt: |
+#|   Scatterplots of total length by foot length, overall (left),
+#|   and by population (right).
 p1 <- ggplot(data=possum, 
        mapping=aes(x=foot_len, y=total_len)) + 
   geom_point() +
@@ -172,9 +179,12 @@ Consider the earlier plots.
 
 ::: {.content-hidden unless-format="revealjs"}
 ```{r}
-#| fig.width: 8
-#| fig.height: 4
+#| fig-width: 8
+#| fig-height: 4
 #| echo: false
+#| fig-alt: |
+#|   Scatterplots of total length by foot length, overall (left),
+#|   and by population (right).
 ## thought it might be useful to make plots by population
 ## but this data is shown clearly enough with the color
 p3 <- ggplot(possum) + aes(population, foot_len) + 
@@ -196,6 +206,9 @@ p1 | p2
 ## Can we predict total length from foot length, in possums?
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplots of total length by foot length, 
+#|   with fitted line added.
 ggplot(possum) + aes(foot_len, total_len) + 
   geom_point() + 
   stat_smooth(method="lm", se=FALSE) +
@@ -234,6 +247,8 @@ head(possum_aug)
 -   Should be a flat line
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plot of residuals vs fitted values.
 ggplot(possum_aug) + aes(x=.fitted, y=.resid) + geom_point() +
   stat_smooth(method="loess", se=FALSE)
 ```
@@ -244,6 +259,8 @@ ggplot(possum_aug) + aes(x=.fitted, y=.resid) + geom_point() +
 -   Should also be a flat line
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plot of absolute value of residuals vs fitted values.
 ggplot(possum_aug) + aes(x=.fitted, y=abs(.resid)) + geom_point() + stat_smooth(method="loess", se=FALSE)
 ```
 
@@ -255,8 +272,10 @@ A "qq" plot: points should fall close to the line. This plot has
 -   x-axis: theoretical data points if perfectly normally distributed
 
 ```{r}
-#| fig.width: 5
-#| fig.height: 5
+#| fig-width: 5
+#| fig-height: 5
+#| fig-alt: |
+#|   A qq-plot of the residuals.
 ggplot(possum_aug) + aes(sample=.resid) + geom_qq() + geom_qq_line()
 ```
 
@@ -272,6 +291,8 @@ Probably not enough to worry about, though skew does worry us more than slightly
 Look for points in the upper right and lower right corners, especially ones that are separated from the rest.
 
 ```{r}
+#| fig-alt: |
+#|   Dianostic plot of residuals by influence.
 ggplot(possum_aug) + aes(x=.hat, y=.resid) + geom_point()
 ```
 
@@ -298,8 +319,10 @@ Plus check for influential points.
 This is the code you should actually use to make diagnostic plots for a model, unless you need to go "behind the scenes" for some reason.
 
 ```{r}
-#| fig.width: 8
-#| fig.height: 8
+#| fig-width: 8
+#| fig-height: 8
+#| fig-alt: |
+#|   All four diagnostic plots for this model.
 diag_plots(possum_model)
 ```
 
