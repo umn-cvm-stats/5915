@@ -18,7 +18,7 @@ execute:
   warning: false
 knitr:
   opts_chunk: 
-    prompt: true
+    prompt: false
 ---
 
 ```{r}
@@ -68,6 +68,7 @@ What is the SE when...
 What do you notice?
 
 ::: {.content-hidden unless-format="revealjs"}
+
 ------------------------------------------------------------------------
 
 What is the SE when...

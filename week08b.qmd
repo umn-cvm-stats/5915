@@ -13,7 +13,7 @@ execute:
   warning: false
 knitr:
   opts_chunk: 
-    prompt: true
+    prompt: false
 ---
 
 ```{r}
@@ -46,8 +46,11 @@ combine_tests(m1, m2)
 ```
 
 ```{r}
-#| fig.width: 4
-#| fig.height: 6
+#| fig-width: 4
+#| fig-height: 6
+#| fig-alt: |
+#|   Dot plot (with confidence intervals) of mean vessel count
+#|   by location.
 ggplot(as_tibble(m1), mapping=aes(.y, mean)) +
   geom_point() +
   geom_errorbar(aes(ymin=conf.low, ymax=conf.high), width=0.5) +

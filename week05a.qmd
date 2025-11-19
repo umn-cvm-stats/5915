@@ -288,6 +288,8 @@ Is the average daily gain of the kid associated with the diet of the mother?
 
 ```{r}
 #| echo: false
+#| fig-alt: |
+#|   Boxplot of average daily gain (ADG) by treatment.
 goats2 <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
   mutate(ADG = (bw6 - bw0) / 180 * 1000) |>
   filter(trt %in% c("fiofio", "rpfrpf")) |>
@@ -336,6 +338,8 @@ tmp |> bind_rows(tibble(trt="Difference", meanADG=diff(tmp$meanADG))) |>
 
 ```{r}
 #| echo: false
+#| fig-alt: |
+#|   Histogram of the treatment difference from many resamplings.
 set.seed(12)
 N <- 1000
 diffsim <- replicate(N, {

@@ -64,8 +64,10 @@ d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/donner2.csv") |>
 
 ```{r}
 #| message: false
-#| fig.width: 7
-#| fig.height: 5
+#| fig-width: 7
+#| fig-height: 5
+#| fig-alt: |
+#|   Dot plot of survival by age, with logistic fit added.
 ggplot(d, aes(x = Age, y = Survived, group=1)) + 
   geom_beeswarm() +
   scale_y_binary() +
@@ -115,8 +117,12 @@ By adding gender to the model, we can now ask if women were more likely to survi
 
 ```{r, message=FALSE}
 #| message: false
-#| fig.width: 7
-#| fig.height: 5
+#| fig-width: 7
+#| fig-height: 5
+#| fig-alt: |
+#|   Dot plot of survival by age, 
+#|   with points colored by gender
+#|   and separate logistic fits added.
 ggplot(d, aes(x = Age, y = Survived, color=Gender, group=Gender)) + 
   geom_beeswarm() +
   scale_y_binary() +

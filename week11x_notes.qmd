@@ -18,6 +18,9 @@ fev <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/fev.csv")
 ```
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of FEV by age, with points colored by smoking 
+#|   status and facetted by sex.
 ggplot(fev) + aes(x=age, y=fev, color=smoke) + geom_point() +
   facet_wrap(~sex) + geom_smooth(method="lm")
 ```

@@ -160,14 +160,18 @@ d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/donner2.csv") |>
 Here's a plot of Status by Gender
 
 ```{r}
+#| fig-alt: 
+#|   Bar plot of survival status by gender.
 ggplot(d, aes(x=Gender, fill=Status)) + geom_bar()
 ```
 
 And of Status by Age...
 
 ```{r, warning=FALSE}
-#| fig.width: 4
-#| fig.height: 6
+#| fig-width: 4
+#| fig-height: 6
+#| fig-alt: |
+#|   Boxplot of age by survival status, with beeswarmed points.
 ggplot(d, aes(x = Status, y = Age)) +
   geom_boxplot() +
   geom_beeswarm()
@@ -176,8 +180,10 @@ ggplot(d, aes(x = Status, y = Age)) +
 But that plot is "backwards", as the convention is to put the response variable on the vertical axis.
 
 ```{r}
-#| fig.width: 6
-#| fig.height: 2
+#| fig-width: 6
+#| fig-height: 2
+#| fig-alt: |
+#|   Dotplot of survival status by age, with beeswarmed points.
 ggplot(d, aes(x = Age, y = Survived)) + 
   geom_beeswarm() +
   ylab("Survival Probability")
@@ -188,6 +194,9 @@ ggplot(d, aes(x = Age, y = Survived)) +
 ```{r}
 #| message: false
 #| echo: false
+#| fig-alt: |
+#|   Dotplot of survival status by age, with beeswarmed points,
+#|   and fitted linear line added.
 ggplot(d, aes(x = Age, y = (Survived=="1")*1L)) + 
   geom_beeswarm() +
   geom_smooth(method="lm") +
@@ -253,8 +262,11 @@ The coefficients specify an equation relating the two variables.
 -   Slope: For a one unit increase in age (being 1 year older), the log odds will decrease by -0.0665. This is not particularly intuitive. More often than not we care only about sign and relative magnitude.
 
 ```{r, message=FALSE}
-#| fig.width: 7
-#| fig.height: 5
+#| fig-width: 7
+#| fig-height: 5
+#| fig-alt:
+#|   Dotplot of survival status by age, with beeswarmed points,
+#|   and fitted logistic line added.
 ggplot(d, aes(x = Age, y = Survived, group=1)) + 
   geom_beeswarm() +
   scale_y_binary() +

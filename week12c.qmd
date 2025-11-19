@@ -9,7 +9,7 @@ execute:
   warning: false
 knitr:
   opts_chunk: 
-    prompt: true
+    prompt: false
 code-overflow: wrap
 ---
 

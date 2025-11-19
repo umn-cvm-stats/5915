@@ -49,8 +49,12 @@ Variance is a word that talks about the variability, and anova is comparing the 
 
 ```{r}
 #| echo: false
-#| fig.width: 8
-#| fig.height: 4
+#| fig-width: 8
+#| fig-height: 4
+#| fig-alt: |
+#|   Beeswarmed points of a response by a categorical predictor with
+#|   weaker (left) and stronger (right) evidence of differences
+#|   between groups.
 set.seed(1)
 tmp <- tibble(g=rep(1:4, each=15)) |> 
   mutate(e = rnorm(n()), 
@@ -105,6 +109,8 @@ We have a data set here on pollution; it's on the website, so you can just read 
 :::
 
 ```{r}
+#| fig-alt: |
+#|   Boxplots and beeswarmed points of aldrin level by depth.
 ggplot(data=aldrin, mapping=aes(x=depth, y=aldrin)) + 
   geom_boxplot(outlier.shape = NA) +
   geom_beeswarm()
@@ -255,6 +261,9 @@ goats <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
 ```
 
 ```{r}
+#| fig-alt: |
+#|   Boxplots and beeswarmed points of average daily gain (ADG)
+#|   by treatment group.
 ggplot(data=goats, mapping=aes(x=trt, y=ADG)) + geom_boxplot(outlier.shape = NA) +
   geom_beeswarm()
 ```
@@ -304,6 +313,9 @@ And I could actually compute these differences. And see here, I've got 4 groups,
 ## Pollution, but log-transformed
 
 ```{r}
+#| fig-alt: |
+#|   Boxplots and beeswarmed points of aldrin level by depth,
+#|   on the log scale.
 ggplot(data=aldrin, mapping=aes(x=depth, y=aldrin)) + geom_boxplot(outlier.shape = NA) +
   geom_beeswarm() + scale_y_log10()
 ```

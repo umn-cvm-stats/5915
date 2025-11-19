@@ -40,6 +40,8 @@ d <- read_csv("http://www.stat.umn.edu/~rend0020/data/bear_scat.csv")
 ```
 
 ```{r}
+#| fig-alt: |
+#|  Boxplots of FCM by season, by area; with beeswarmed points.
 ggplot(d) + aes(Season, FCM) + facet_wrap(~Area) + 
   geom_boxplot(outlier.shape = NA) +
   geom_beeswarm() +
@@ -239,6 +241,9 @@ If they are not parallel, that means there's an interaction (why?)
 
 ```{r}
 #| echo: false
+#| fig-alt: |
+#|  Boxplots of FCM by season, by area; with beeswarmed points,
+#|  and lines connecting the means.
 ggplot(d) + aes(Season, FCM) + facet_wrap(~Area) + 
   geom_boxplot(outlier.shape = NA) +
   geom_beeswarm(pch=21, fill="white") +
@@ -250,6 +255,8 @@ Here I show only the lines and overlap them in the same plot; this is sometimes 
 
 ```{r}
 #| echo: false
+#| fig-alt: |
+#|  Interaction plot of FCM by season and area.
 ggplot(d) + aes(Season, FCM, color=Area) + 
   scale_y_log10() + 
   stat_summary(fun="mean", geom="line", aes(group=Area))

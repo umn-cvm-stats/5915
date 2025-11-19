@@ -65,6 +65,8 @@ skim(horse)
 Taking a look at the distribution of the two variables we are working with:
 
 ```{r}
+#| fig-alt: |
+#|   Histograms of life starts and years raced.
 plot1 <- ggplot(horse, aes(x=life_starts)) + geom_histogram()
 plot2 <- ggplot(horse, aes(x=year_raced)) + geom_histogram()
 plot1 + plot2
@@ -75,6 +77,9 @@ Both variables have some skew, but it's not too bad. Let's keep going and see ho
 Building a scatterplot:
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life starts by year raced,
+#|   with fitted line added.
 #Possibly beeswarm?
 ggplot(horse, aes(x=year_raced, y=life_starts)) + geom_point() + geom_smooth(method="lm") + scale_x_continuous(breaks = seq(0, max(horse$year_raced, na.rm = TRUE), by = 1), expand = c(0, 1))
 ```
@@ -111,6 +116,9 @@ model_slopes(starts, year_raced~1)
 **Slope:** For every 1 additional year raced, lifetime starts increases by an average of 23.3 (95% CI: 21.98, 24.60, p-value\<0.0001) races
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots of the linear model of life starts 
+#|   by year raced.
 diag_plots(starts)
 ```
 
@@ -167,6 +175,8 @@ Again, the central limit theorem doesn't apply to individuals; the prediction in
 ## Exploring the data
 
 ```{r}
+#| fig-alt: |
+#|   Histograms of life earnings and fastest mile time.
 plot1 <- ggplot(horse, aes(x=life_earnings)) + geom_histogram()
 plot2 <- ggplot(horse, aes(x=fastest_mile)) + geom_histogram()
 plot1 + plot2
@@ -175,6 +185,9 @@ plot1 + plot2
 `life_earnings` is extremely skewed, which is a clue that a linear model may not be ideal. However, we really need to look at residual plots to determine this for sure.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile time,
+#|   with fitted line added.
 ggplot(horse, aes(x=fastest_mile, y=life_earnings)) + geom_point() + geom_smooth(method="lm")
 ```
 
@@ -183,6 +196,9 @@ This doesn't looks like a linear relationship. It seems to start as one, but aro
 ## Fitting and assessing the linear regression model
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots for the linear model of life earnings
+#|   by fastest mile time.
 earn <- lm(life_earnings ~ fastest_mile, data=horse)
 diag_plots(earn)
 ```
@@ -194,6 +210,9 @@ All of these plots suggest that a linear model is not appropriate for the data. 
 Let's do a log transformation of life earnings and see if it looks better
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile time
+#|   on the log scale, with linear fit line added.
 ggplot(horse, aes(x=fastest_mile, y=life_earnings)) + geom_point() + geom_smooth(method="lm") + scale_y_log10()
 ```
 
@@ -215,6 +234,9 @@ Without a log transformation, this is a moderate correlation if we use Pearson's
 Let's do some diagnostic plots to assess the model with log(life_earnings)
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots for the linear model of log of life earnings by
+#|   fastest mile time.
 log_earn <- lm(log(life_earnings) ~ fastest_mile, data=horse)
 diag_plots(log_earn)
 ```
@@ -226,6 +248,9 @@ Standardbred horses have two gaits: Pace and Trot
 Horses are either pacers (P) or trotters (T). Pacers are generally faster than trotters, and the different gaits are raced separately. So let's look at the two groups separately and see if we get a stronger relationship
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile time,
+#|   with points colored by gait and fitted lines added.
 ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + geom_point() + geom_smooth(method="lm") + scale_y_log10()
 ```
 

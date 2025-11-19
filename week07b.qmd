@@ -21,7 +21,7 @@ execute:
   warning: false
 knitr:
   opts_chunk: 
-    prompt: true
+    prompt: false
 ---
 
 ```{r}
@@ -231,8 +231,11 @@ res2
 (which you normally wouldn't display in your report!)
 
 ```{r}
-#| fig.width: 3
-#| fig.height: 6
+#| fig-width: 3
+#| fig-height: 6
+#| fig-alt: |
+#|   Column plot (with confidence intervals) of the
+#|   proportion positive by group.
 out2 <- as_tibble(res2)
 out2
 ggplot(out2, mapping=aes(x=.x_value, y=proportion)) +

@@ -18,7 +18,7 @@ execute:
   warning: false
 knitr:
   opts_chunk: 
-    prompt: true
+    prompt: false
 ---
 
 ## The Central Limit Theorem
@@ -36,7 +36,6 @@ knitr:
 
 ```{r}
 #| include: false
-#| fig-alt: "Distribution plot for a normal distribution."
 library(conflicted)
 library(tidyverse)
 library(patchwork)
@@ -62,8 +61,9 @@ shownorm <- function(q = -Inf, gt=FALSE) {
 
 ```{r}
 #| echo: false
-#| fig.width: 6
-#| fig.height: 2.5
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-alt: "Distribution plot for a normal distribution."
 shownorm()
 ```
 
@@ -128,9 +128,10 @@ What percent of possums have...
 . . .
 
 ```{r}
-#| fig.width: 6
-#| fig.height: 2.5
+#| fig-width: 6
+#| fig-height: 2.5
 #| echo: false
+#| fig-alt: "Distribution plot for a normal distribution with Z=-1.89."
 shownorm(-1.89) 
 ```
 
@@ -142,6 +143,7 @@ pnorm(-1.89)
 A head length \< 85.8: 2.9% of possums
 
 ```{r}
+#| fig-alt: "Distribution plot for a normal distribution with Z=0.78."
 #| fig.width: 6
 #| fig.height: 2.5
 #| echo: false
@@ -178,6 +180,7 @@ Remember that \~N(92.6, 3.6).
 . . .
 
 ```{r}
+#| fig-alt: "Distribution plot for a normal distribution with 25th percentile shown."
 #| echo: false
 #| fig.width: 6
 #| fig.height: 2

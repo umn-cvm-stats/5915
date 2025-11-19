@@ -90,6 +90,9 @@ I simulated the sampling distribution our test statistic would have using shuffl
 #| echo: false
 #| fig-width: 8
 #| fig-height: 5
+#| fig-alt: |
+#|   Histogram of the difference between proportions from 
+#|   simulations, with a smoothed normal density added.
 ggplot(dsim) + aes(stat) + geom_histogram(aes(y = after_stat(density)), bins=15) +
   stat_function(fun=dnorm, n=101, args=list(mean=0, sd=se)) +
   scale_y_continuous(breaks=NULL, name="counts of simulated differences using shuffling (bars)\ntheoretical distribution (line)") +
@@ -114,8 +117,10 @@ Our test statistic will simply be the sample mean; for this data set it is 52.4
 
 ```{r}
 #| echo: false
-#| fig.width: 6
-#| fig.height: 2
+#| fig-width: 6
+#| fig-height: 2
+#| fig-alt: |
+#|   Boxplot and beeswarmed points of the given sample data.
 set.seed(50)
 d <- tibble(x=rnorm(50, mean=53.7, sd=10) |> round(2))
 # t.test(d, mu = 50)
@@ -130,8 +135,11 @@ I'll simulate the sampling distribution of the sample mean using a bootstrap, an
 
 ```{r}
 #| echo: false
-#| fig.width: 8
-#| fig.height: 5
+#| fig-width: 8
+#| fig-height: 5
+#| fig-alt: |
+#|   Histogram of bootstrap sample means, with theoretical 
+#|   sampling distribution added.
 dsim <- d |> specify(response=x) |>
   generate(reps = 1000, type = "bootstrap") |>
   calculate("mean")

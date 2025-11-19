@@ -38,6 +38,8 @@ library(umncvmstats)
 
 ```{r}
 #| message: false
+#| fig-alt: |
+#|   Boxplot of FCM by season, with beeswarmed points.
 bears <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/bear_scat.csv") |>
   filter(Area=="artificially fed")
 ggplot(bears) + aes(Season, FCM) + 

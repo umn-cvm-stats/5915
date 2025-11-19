@@ -151,6 +151,8 @@ Let's go back to the goat data we looked at on Tuesday.
 
 ```{r}
 #| message: false
+#| fig-alt: |
+#|   Beeswarmed points of average daily gain (ADG) by treatment group.
 goats2 <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/fishoilgoats2.csv")
 ggplot(goats2) + aes(trt, ADG) + geom_beeswarm()
 ```
