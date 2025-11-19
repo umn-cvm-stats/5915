@@ -1,0 +1,182 @@
+---
+title: "Final Exam"
+format: html
+editor: visual
+---
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+Updated 2024-12-13:
+
+-   Part 3, Q3 clarified and split into Q3 and Q4
+
+Updated 2024-12-17 8:52pm:
+
+-   Part 1a data: `never` should be before `at least once`; if you've already done this, don't worry about this change.
+-   Part 1a #1: "more ticks" refers to the likelihood of finding a tick, not the count of ticks
+
+Updated 2024-12-19 10:45am:
+
+-   Part 4: whenever it said "lengths of 5, 10, 15, and 20 grams" it should have said "lengths of 5, 10, 15, and 20 centimeters"
+
+# Instructions
+
+### ***Expectations of Academic Integrity***
+
+*You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or bot) online (ie, writing a question on a help site or ChatGPT). If this isn't clear, please ask.*
+
+If you have coding questions, please ask me! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want.
+
+Also, if anything seems off, please ask! Someone else probably has the same question. It's entirely possible that there's an error or something's not clear.
+
+### About the data
+
+This is real data from real papers, and so be sure to explore it fully and make sure it looks appropriate. If anything looks off or there are any outliers, you can either make a reasonable choice using your scientific expertise, or reach out to me for guidance. Either way, be sure to describe any changes you make to the data set in your methods sections.
+
+### What to turn in
+
+Please make four separate quarto files and upload the resulting html files to the appropriate Canvas assignments, with 1a and 1b together in the first file. Be sure to inspect the resulting html to make sure it looks as you want it to; that's the output I will be looking at.
+
+File 1 should have separate methods/details/results for each of the two parts; the others should have just one methods/details/results sections each.
+
+I will first read the methods and results, so you should try to make everything mostly clear there. Then I'll read the details to check on what you did. If you're unsure what choice to make in a given situation, unless you choose something that totally doesn't make sense, if you explain why you chose what you did and the pros and cons of it as needed, that'll be sufficient for full credit. I'm much more interested in your reasoning than your choices. 
+
+You will need to choose to do different things for each part of a question; I've tried to model starting with simple analyses and building up complexity as you go. Which is not only a good thing to do in real life, but also (in an exam situation) gives people who might be struggling with more complex things a chance to shine on earlier parts. 
+
+### How much code and/or output to include in the details?
+
+Imagine yourself as reading this a year from now, and make sure there is enough information for you to understand why you made the conclusions you made. Also note that just having output with no explanation is not sufficient -- I'll be focusing on what you say about it, not what R outputs. Please do not just include everything you try with no commentary! That just clutters the output, and again, I will be focused on what you say about it, not the output itself. I know the hard part can be figuring out what's important and what's not, but remember that a real person is going to read this. Think of it as walking me through what you did and explaining it as you go. Also, if something is explained in the methods or results section, no need to copy that explanation into the details section. However, you might have summarized something in the results section (for example, that diagnostic plots looked okay) but more details might be needed in this section to explain why.
+
+# 1a Ticks
+
+A recent study explored urban tick exposure on Staten Island, and among other things, wanted to know if it was higher in pet owners than those with no pets. They also recorded how often the respondents went outside. (And many more things too...)
+
+The variables are:
+
+-   `ID`: identifying number for each participant
+
+-   `Pet`: whether or not they have a pet (yes/no)
+
+-   `Time_outside`: how often they go outside (4 categories)
+
+-   `Tick_find`: if they've found a tick recently (yes/no)
+
+1.  What is the proportion that found a tick, in pet owners and non-pet owners? Is pet ownership associated with more ticks (that is, the likelihood of finding a tick, not the count of ticks)?
+
+2.  What is the proportion that found a tick, in the time outside categories? Is pet ownership associated with more time outside?
+
+As a reminder, we want to make inferences, not just talk about this sample, so always present confidence intervals (when you can) for estimates, and report both estimates and confidence intervals for p-values (as is possible).
+
+Here's the data, with code to convert to factors and put the levels in the right order.
+
+```{r}
+#| message: false
+#| results: false
+read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/ticks1.csv") |>
+  mutate(Tick_find=factor(Tick_find),
+         Pet=factor(Pet), 
+         Time_outside=factor(Time_outside, 
+                             levels=c("never", "at least once",
+                                      "at least three days a week", "most days")))
+```
+
+# 1b Horse Anesthesia
+
+A recent study looked at the effects of anesthesia during late term pregnancy in mares. Of particular interest was the fetal heartrate. They took measurements on eight horses before anethesia (`T0`) and at several times, including 60 minutes into anethesia (`T60)` and after recovery (`Tpost`).
+
+1.  What's the average heart rate at each of these three times?
+2.  Was the average heart rate reduced at 60 minutes, compared with before anesthesia?
+3.  Did the average heart rate after recovery return to the before anesthesia rate?
+4.  They want to plan another study comparing two methods of anesthesia, they are hoping that at 60 minutes, the new method results in higher heart rates than the current method. If the new method really has an average rate that is five units higher than the current rate, how many animals would they need? What if they want to estimate both methods with a margin of error of five units or less? Use the standard significance/confidence level of 0.05/95% and the standard power of 80%.
+
+As a reminder, we want to make inferences, not just talk about this sample, so always present confidence intervals (when you can) for estimates, and report both estimates and confidence intervals for p-values (as is possible).
+
+```{r}
+#| message: false
+#| results: false
+read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/horseanesthesia1.csv")
+```
+
+*Added Dec 17: I'm not quite sure what the student found unclear, but in response to a question I wrote this back to them and they found it helpful:*
+
+> First of all, yes, each horse has a T0, T60, and Tpost, then horse 2 has a T0, T60, and Tpost, and so on for 8 horses. In the data set, there’s one row for each horse and columns for the values at each time point. (There’s more time points in the data set but we’re only interested here in those three.) Then for the comparison, we’re interested in the average of the 8 horses at each of those three time points (that’s #1) and also average differences between certain time points (that’s #2 and #3).
+
+# 2 Broiler chicken perches
+
+A recent study looked at providing perches for broiler chickens as environmental enrichment, to see if having perches made them grow stronger.
+
+At each of 7 timepoints (`Age` 0 through 42), they collected data on 16 birds, 8 with perches and 8 control. For each bird, they measured the length, weight, and diameter of the femur and tibia, on both the right and left leg. We'll focus on the femur length. Note that this requires euthanasia, so at each time point, there are new birds.
+
+1.  The code below reads in the data and averages the femur length across legs for each bird. In your methods section, explain why this is needed.
+2.  Age 42 is the primary timepoint of interest, so let's focus on that first. What is the average femur length for each group at age 42, and is there a difference between the groups? (Use `|> filter(Age==42)` to get just these birds.)
+3.  Now let's look at all the ages; how does the effect of perches vary from age to age? (Remember to check the degrees of freedom in your output and make it sure it makes sense for the model you intended!)
+
+As a reminder, we want to make inferences, not just talk about this sample, so always present confidence intervals (when you can) for estimates, and report both estimates and confidence intervals for p-values (as is possible).
+
+```{r}
+#| message: false
+#| results: false
+read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/broilerperch1.csv") |>
+  summarize(Femur_Length=mean(Femur_Length), .by=c(Group, Bird, Age))
+```
+
+# 3 Lumpfish, Part One
+
+A recent paper studied the length-weight relationship in lumpfish (Cyclopterus lumpus L.), both wild and farmed lumpfish.
+
+> Data on the length and weight of wild lumpfish were from annual pelagic research surveys conducted by the Faroe Marine Research Institute (Havstovan) from 1995 to 2023. ... The original data included 1628 wild lumpfish. After \[filtering\], there were 585 lumpfish left in the dataset.
+>
+> Data on the length and weight of lumpfish in salmon cages were from lumpfish monitoring programs at eight different Atlantic salmon farms in the Faroe Islands. The data was from 283 sampling days from December 2015 to September 2023. The weight of the lumpfish was measured to the nearest gram and the length was measured to the nearest millimetre from the mouth to the end of the caudal fin (total length). ... After filtering, there were 1879 lumpfish in the dataset.
+
+The data has these variables of interest
+
+-   `Group` (Wild/Caged)
+
+-   `Season` (Summer/Other)
+
+-   `L`: the length in cm
+
+-   `W`: the weight in grams
+
+-   `condition`: (good/poor); to be used in
+
+> Length-weight relationships of fishes are of the power type *W* = *a* ⋅ *L^b^*, where *W* is the predicted weight to a certain length (*L*). If *b* = 3, the growth of the fish is isometric, if *b* \< 3 the growth is negatively allometric, i.e., the fish grows faster in length than weight, and if *b* \> 3 the growth is positively allometric, i.e., the fish grows faster in weight than length. To calculate the coefficients *a* and *b*, linear regression was used on the log-transformed equation: log(*W*) = log(*a*) + *b* ⋅ log(*L*).
+
+*About wild vs farmed (ignoring season):*
+
+1.  Using the equation above, what is the coefficient *b* for the wild fish? What about for the farmed fish? What claim can you make about each of them being isometric, negatively allometric, or positively allometric? (Please be sure to check any assumptions and show your results in the details section.)
+2.  What is the difference in the slopes between the wild and farmed fish?
+
+*About summer vs rest of year (for wild only):*
+
+3.  There is a belief that in the wild fish, there is a difference in the relationship between the summer (May-Aug) and the rest of the year (Sep-Apr). Is the slope different?
+4.  Do fish tend to be heavier in the summer or the rest of the year (and by how much)? Does the answer depend on the length of the fish? If so, how? Describe the difference at some representative lengths.
+
+To add a variable for `log(L)`, use `mutate(logL=log(L)).` To get a subset of just the wild fish, use `|> filter(Group=="Wild")`.
+
+```{r}
+#| message: false
+#| results: false
+read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/lumpfish1.csv") |>
+  mutate(Group=factor(Group), 
+         Season=factor(Season),
+         condition=factor(condition))
+```
+
+# 4 Lumpfish, Part Two
+
+They used their equation for wild fish to estimate the body condition of farmed lumpfish in salmon cages by first predicting what the weight for all farmed fish would be using that equation, and then if the actual weight is \> 90% of the predicted weight, they say that fish is in good condition, otherwise in poor condition.
+
+1.  Assuming that 95% of wild fish are healthy, use one of your models from part 3 (or a new one, if you prefer) to make an interval for the range of healthy wild fish at lengths of 5, 10, 15, and 20 cm. Do you think the cutoff of 90% seems reasonable? (That is, is the lower bound of your intervals at roughly 90% of the predicted values?)
+2.  For the farmed fish only, and using the `condition` variable as provided, what is the overall proportion of farmed fish in good condition? Does it depend on the season? Use `|> filter(Group=="Caged")` to get just the farmed fish.
+3.  Again for the farmed fish only, how does the condition of the fish depend on their length? Estimate the probability of a fish being in poor condition for fish of 5, 10, 15, and 20 cm.
