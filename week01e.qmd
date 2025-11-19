@@ -42,7 +42,7 @@ Unfortunately computers and humans have different ideas about what a good label 
 
 ## An example
 
--   Download this file and place it in your "data" folder: [http://www.stat.umn.edu/~rend0020/5915_data/books2.xlsx](http://www.stat.umn.edu/~rend0020/5915_data/books2.xlsx){target="_blank"}
+-   Download this file and place it in your "data" folder: [http://www.stat.umn.edu/\~rend0020/5915_data/books2.xlsx](http://www.stat.umn.edu/~rend0020/5915_data/books2.xlsx){target="_blank"}
 -   Open it in Excel and see how it follows best practices
     -   rectangular (observations in rows, variables in columns)
     -   includes metadata about the data
@@ -256,8 +256,9 @@ d |> count(cover)
 With the data set `d`, make a plot with the variable `cover` on the `x`-axis and `bar`s representing the count of each level.
 
 ```{r}
-#| fig.width: 4
-#| fig.height: 4
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: "Bar plot of cover types."
 ggplot(d, mapping=aes(x=cover)) + geom_bar()
 ```
 
@@ -266,8 +267,9 @@ ggplot(d, mapping=aes(x=cover)) + geom_bar()
 With the data set `d`, make a plot with the variable `volume` on the `x`-axis, the variable `weight` on the `y`-axis, and `point`s for each observation.
 
 ```{r}
-#| fig.width: 4
-#| fig.height: 4
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: "Scatterplot of weight by volume."
 ggplot(d, mapping=aes(x=volume, y=weight)) + geom_point()
 ```
 
@@ -276,8 +278,9 @@ ggplot(d, mapping=aes(x=volume, y=weight)) + geom_point()
 With the data set `d`, make a plot with the variable `volume` on the `x`-axis, the variable `weight` on the `y`-axis, using the variable `cover` to assign `color`s, and `point`s for each observation.
 
 ```{r}
-#| fig.width: 5
-#| fig.height: 4
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: "Scatterplot of weight by volume, colored by cover type."
 ggplot(d, mapping=aes(x=volume, y=weight, color=cover)) + geom_point()
 ```
 
