@@ -1,0 +1,187 @@
+---
+title: "Final Exam 2020"
+format: html
+editor: visual
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+```
+
+# Instructions
+
+*Expectations of Academic Integrity: You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone online (ie, writing a question on a help site). If this isn't clear, please ask.*
+
+Please submit a single Rmd file by email, with sections for each question. You should knit your file and inspect the resulting html to make sure it looks as you want it to; that's the output I will be looking at. You can use whatever R functions you like, no need to do anything "by hand." *If you have coding questions, please ask! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want.*
+
+For each of the four questions, please write a report on your analyses, containing the three sections outlined below.
+
+#### **Methods:**
+
+-   What is the question the analysis will answer?
+
+-   What is the method used?
+
+-   What are the variables, and what roles do they have? Any transformations? Interactions?
+
+-   How will you verify the method is appropriate?
+
+-   What output will answer the question? Any backtransformations?
+
+Please don't copy the question into your document, it should be clear from your writing what the questions are.
+
+#### **Details:**
+
+-   Exploratory plots
+
+-   Full code and output from software
+
+-   Verification of method being appropriate, including diagnostic plots as needed
+
+-   Text explaining why you made all your choices
+
+-   Text explaining what all your output means
+
+Also see note below on how much code and/or output to include here.
+
+#### **Results:**
+
+-   Include estimated values and confidence intervals in addition to p-values. \
+    (When I ask "and by how much", that's a reminder to do this...)
+
+    -   Be sure to make the direction of the effect clear.
+
+    -   Include a confidence interval for every estimate you report.
+
+-   Explain the meaning in the context of the original question.
+
+-   It may be helpful to make a table or graphic to demonstrate the results.
+
+In short, have the subject matter questions been answered?
+
+## **More Notes to You:**
+
+I will first read the methods and results, so you should try to make everything mostly clear there. Then I'll read the details to check on what you did. If you're unsure what choice to make in a given situation, unless you choose something that totally doesn't make sense, if you explain why you chose what you did and the pros and cons of it as needed, that'll be sufficient for full credit. I'm much more interested in your reasoning than your choices. 
+
+You will need to choose to do different things for each part of a question; I've tried to model starting with simple analyses and building up complexity as you go. Which is not only a good thing to do in real life, but also (in an exam situation) gives people who might be struggling with more complex things a chance to shine on earlier parts. 
+
+How much code and/or output to include in the details? Imagine yourself as reading this a year from now, and make sure there is enough information for you to understand why you made the conclusions you made. Also note that just having output with no explanation is not sufficient -- I'll be focusing on what you say about it, not what R outputs. Please do not just include everything you try with no commentary! That just clutters the output, and again, I will be focused on what you say about it, not the output itself. I know the hard part can be figuring out what's important and what's not, but remember that a real person is going to read this. Think of it as walking me through what you did and explaining it as you go. Also, if something is explained in the methods or results section, no need to copy that explanation into the details section. However, you might have summarized something in the results section (for example, that diagnostic plots looked okay) but more details might be needed in this section to explain why. 
+
+Finally, I may have slightly changed the data or the story from the real situation. So if you look up these papers (yes, they're real!) things may not match exactly.
+
+# **Question 1: Beetroot juice and Oral Health**
+
+Endurance athletes have been shown to have higher risks of oral disease. One reason is that exercise induced dehydration and the use of high carbohydrate drinks (like Powerade) reduce salivary pH. A recent study tested if drinking beetroot juice (which contains nitrate) before exercise can offset this reduction. 
+
+They had four groups of athletes (11 in each group); each athlete was tested for salivary pH, (2) consumed a fluid (as below), (3) exercised while consuming a fluid (as below), and (4) was retested for salivary pH. The groups were as follows:
+
+-   Negative control: water before, water during
+
+-   Positive control: water before, sports drink during
+
+-   Placebo: NO3 depleted beetroot juice before, sports drink during
+
+-   Nitrate: NO3 rich beetroot juice before, sports drink during
+
+The data file is available at <http://www.stat.umn.edu/~rend0020/data/beetroot_runners_ph.csv>. It has four columns: ID (a unique number per runner), Group, Before (the salivary pH before fluid and exercise), and After (the salivary pH after fluid and exercise).
+
+-   Consider only the negative control group that received only water. Is there a change in average pH in this group (and by how much)?
+
+To filter your data set to have only those, try 
+
+`… |> filter(Group=="Negative Control")`
+
+-   Consider all four groups. Is the change in pH different between the groups (and by how much)? Which ones?
+
+# **Question 2: Overweight Labradors**
+
+A recent study examined the association between birth weight and risk of overweight at adulthood in Labrador dogs. They write, "Several studies in humans indicate that low birth weight predisposes individuals to obesity in later life. Despite the constant increase in prevalence of obesity in the canine population and the major health consequences of this affection, few investigations have been carried out on the association between birth weight and the development of overweight in dogs."
+
+They had data on 93 dogs; see <http://www.stat.umn.edu/~rend0020/data/dog_birthweight.csv>.
+
+Variables of interest for our purpose include:
+
+-   BW_b (Low/High): birth body weight category
+
+<!-- -->
+
+-   Age: current age in months
+
+-   Overweight (Yes/No): current weight category
+
+You may find it helpful to have a version of the Overweight variable that is 0/1; this code reads in the data, converts BW_b and Overweight to factors, and creates that variable as Overweight01.
+
+```{r}
+#| results: hide
+read_csv("http://www.stat.umn.edu/~rend0020/data/dog_birthweight.csv") |>
+  mutate(BW_b=factor(BW_b),
+         Overweight=factor(Overweight, levels=c("No", "Yes")),
+         Overweight01=(Overweight=="Yes")*1L)
+```
+
+Questions of interest:
+
+-   What is the proportion of dogs that are overweight for each birth body weight category?
+
+-   Is there a difference in these proportions (and by how much)?
+
+-   ~~We expect older dogs to be more likely to be overweight, as they've had more time to be overfed. Ignoring birth body weight, is that true (and by how much)?~~
+
+REVISED: We expect the proportion of dogs that are overweight to increase with age, as they've had more time to be overfed. Ignoring birth body weight, is that true (and by how much)?
+
+-   Now account for age when looking for an association between the probability of being overweight and birth body weight. Is there an association now (and by how much)?
+
+# **Question 3: Carpathian Bears**
+
+There are two subpopulations of bears in the Polish Carpathian Mountains; one lives in Bieszczady Mountains, where they are artificially fed, and the other lives in the Trata Mountains, where they are not artificially fed. A recent study investigated how seasonal patterns differed between these two groups. In particular, they wanted to know if the bears that are being fed have lost seasonal patterns in their diet and hormones.
+
+In each area, they collected samples of bear scat during two seasons; in the spring, when bears are leaving their dens and have lower food intake, and in the fall, when they are increasing their intake in preparation for hibernation. On each sample, they measured the faecal cortisol metabolites (FCM), a "well-established tool to quantify stress in captive and free-ranging species," and two measures of diet quality, faecal nitrogen (FN) and faecal carbon (FC). We'll focus here on the FCM.
+
+Data can be found at <http://www.stat.umn.edu/~rend0020/data/bear_scat.csv>.
+
+Questions of interest:
+
+-   For the fall only, when the bears are preparing for hibernation, what is the average FCM in each area?
+
+-   Again for the fall only, is the average FCM different in the two areas (and by how much)?
+
+-   Now consider both seasons. How different are the seasonal changes from fall to spring between the two areas? Is there evidence that bears that are being fed have lost seasonal patterns in this hormone?
+
+# **Question 4: Scottish Sleep Patterns**
+
+A recent study used accelerometers (an ActiGraph, a Fitbit-like band designed for data collection) to study sleep patterns in Scottish children. They were particularly interested in how bedtime related to the number of hours slept. The students wore the bands for 14 days and recorded the following variables:
+
+-   School level: whether the child was in primary (age 10-11) or secondary school (age 11-14)
+
+-   bedtime_group: what the child's weekday bedtime was, as set by the parent (10pm or before, after 10pm and before 11pm, or 11pm or after)
+
+-   The actual average bedtime, as recorded by the accelerometer; both during the week (bedtime_WD) and on the weekend (bedtime_WE). This is recorded as hours since 12:00am, so 22.5 would be a bedtime of 10:30pm.
+
+-   The average number of hours slept, as recorded by the accelerometer; both during the week (sleephours_WD) and on the weekend (sleephours_WE).
+
+Data can be found at <http://www.stat.umn.edu/~rend0020/data/scottish_sleep.csv>.
+
+Hint: Be sure to explore the data well, while using your subject matter knowledge about bedtimes and sleeping. Contact me if you have any questions.
+
+Questions of interest:
+
+-   Does the parent-set bedtime depend on the school level (and by how much)?
+
+<!-- -->
+
+-   Does the number of hours slept during the week depend on the set bedtime (and by how much)?
+
+-   Does the number of hours slept during the week depend on the actual average bedtime (and by how much)?
+
+-   Does the relationship between the number of hours slept during the week and the actual average bedtime depend on the school level (and by how much)?
+
+-   It might be interesting to look at how the relationship between the number of hours slept and the actual average bedtime depend on whether it is a weekday or weekend. Why can't we do that with the methods we've learned in this class? Specifically, here's a new version of the data and a model. What's the problem with doing this?
+
+```{r}
+#| eval: false
+d2 <- read_csv("http://www.stat.umn.edu/~rend0020/data/scottish_sleep2.csv")
+lm(sleephours ~ bedtime * when, data=d2)
+```
+
+\

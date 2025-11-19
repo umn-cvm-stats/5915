@@ -1,0 +1,111 @@
+---
+title: "Final Exam 2018"
+format: html
+editor: visual
+---
+
+# Instructions:
+
+*Expectations of Academic Integrity: You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone online (ie, writing a question on a help site). If this isn't clear, please ask.*
+
+Please submit a single Rmd file by email, with sections for each question. You should knit your file and inspect the resulting html to make sure it looks as you want it to; that's the output I will be looking at.
+
+For each question, please write a report on your analyses, containing these three sections.
+
+See the handout from 10 Dec for an example. I've updated it to have a story that asks multiple questions.
+
+Note that I may have slightly changed the data or the story from the real situation.
+
+#### **Methods:**
+
+-   What is the question the analysis will answer?
+
+-   What is the method used?
+
+-   What are the variables, and what role do they have? Any transformations? Interactions?
+
+-   How will you verify the method is appropriate?
+
+-   What output will answer the question? Any backtransformations?
+
+For questions that ask more than one scientific question, include the methods for all in this section, perhaps in two paragraphs.
+
+#### **Details:**
+
+-   Exploratory plots
+
+-   Full code and output from software
+
+-   Verification of method being appropriate, including diagnostic plots as needed
+
+-   Text explaining why you made all your choices
+
+-   Text explaining what all your output means
+
+#### **Results:**
+
+-   Include estimated values and confidence intervals in addition to p-values.
+
+    -   Be sure to make the direction of the effect clear.
+
+    -   Include a confidence interval for every estimate you report.
+
+-   Explain the meaning in the context of the original question.
+
+-   Make a table or graphic to demonstrate the results.
+
+-   Have the subject matter questions been answered?
+
+# **1. Strangles**
+
+"Strangles (equine distemper) is a contagious upper respiratory tract infection of horses and other equines caused by a gram-positive bacterium, Streptococcus equi. As a result, the lymph nodes swell, compressing the pharynx, larynx and trachea and can cause airway obstruction leading to death, hence the name Strangles." \[Wikipedia\]
+
+A recent study looked at the magnitude of the S. equi M protein (SeM) antibody titer after infection to see if higher titer values were associated with the presence of complications.
+
+They had data from 28 horses from a single farm where a strangles outbreak occurred. SeM protein antibody titers were measured on all horses 8 weeks after infection. Overall, 8 of the 28 had complications (metastatic abscesses, purpura hemorrhagica, secondary infections, and dysphagia), and 16 of the 28 had high titer values (at least 1:12800).  Of the complicated cases, 6 of 8 had high titer values.
+
+They are interested in using a high titer value to predict complications. In particular, they would like to know the following:
+
+-   The proportion of those with complications that had high titer value (sensitivity)
+
+-   The proportion of those without complications that had low titer value (specificity)
+
+-   If complications and high titer value are related (and of course, by how much)
+
+# **2. Eosinophils**
+
+"Eosinophils are a type of disease-fighting white blood cell. This condition most often indicates a parasitic infection, an allergic reaction or cancer." \[Mayo clinic\]
+
+Quantifying the number of eosinophils in the gastrointestinal (GI) tract is especially important in diagnosing inflammatory bowel disease. However, the current method, H&E staining, can only detect intact but not degranulated, eosinophils, and therefore may under-represent the extent of eosinophilic infiltration. A new method, eosinophil peroxidase (Epx) may be able to detect more eosinophils and therefore lead to better diagnoses.
+
+This data set was collected on 60 samples. The mean number of eosinophils per field was measured using both H&E and Epx, on each sample. These samples came from one of two locations in the GI tract, and were from patients that had one of three disease statuses. 
+
+-   Does Epx detect more eosinophils than H&E (and by how much)?
+
+-   Using Epx only, are there differences in the number of eosinophils between the disease groups, and do those differences differ by the location in the GI tract?
+
+Link to data: <http://www.stat.umn.edu/~rend0020/data/eosinophils.csv>
+
+# **3. Hypocalcemia in older adults**
+
+Hypocalcemia (low calcium levels) is fairly common in older adults. Symptoms may include numbness, muscle spasms, seizures, confusion, or cardiac arrest. A recent study aimed to determine if there were significant gender differences in the mean values of calcium in subjects over age 65. Using clinic records, they retrospectively studied the calcium levels of 87 women and 91 men from their medical clinic. For reference, a range of 2.2 to 2.6 mmol/L is considered normal.
+
+-   What is the mean value for each sex?
+
+-   Are there differences between the sexes (and how big)?
+
+-   Do these differences vary by age (and how much)?
+
+Link to data: <http://www.stat.umn.edu/~rend0020/data/calcium.csv>
+
+# **4. Cesarean sections**
+
+A recent French study looked at the prevalence of Cesarean sections and staffing level of the maternity unit. Their study was quite complex and one of the things they adjusted for was age; that's what this question is about. This data set of 226 births was simulated based on their data; it includes columns for the mother's age (in years) and whether or not they had a Cesarean section (0=No, 1=Yes).
+
+-   What proportion of births were Cesarean sections?
+
+-   Did that depend on age (and how much)? 
+
+-   Demonstrate this by giving an example of what the estimated probability of a C-section would be at two different ages.
+
+Link to data: <http://www.stat.umn.edu/~rend0020/data/csection.csv>

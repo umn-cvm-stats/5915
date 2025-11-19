@@ -1,0 +1,168 @@
+---
+title: "Final Exam 2021"
+format: html
+editor: visual
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+```
+
+# Instructions
+
+*Expectations of Academic Integrity: You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone online (ie, writing a question on a help site). If this isn't clear, please ask.*
+
+Please submit a single Rmd file by email, as described below. You should knit your file and inspect the resulting html to make sure it looks as you want it to; that's the output I will be looking at. You can use whatever R functions you like, no need to do anything "by hand." If you have coding questions, please ask! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want.
+
+This year I've decided to make all the analyses about one story, so your report should just have three sections, as outlined below.
+
+#### **Methods:**
+
+This should have several paragraphs, one about each set of analyses. For each analysis, please describe the following.
+
+-   What is the question the analysis will answer?
+
+-   What is the method used?
+
+-   What are the variables, and what roles do they have? Any transformations? Interactions?
+
+-   How will you verify the method is appropriate?
+
+-   What output will answer the question? Any backtransformations?
+
+Please don't copy the question into your document, it should be clear from your writing what the questions are.
+
+#### **Details:**
+
+This should walk me through what you actually did. Use subsections and text to tell me the story. I'll expect to see the following, but see more details below on how much code and/or output to include here.
+
+-   Exploratory plots
+
+-   Full code and output from software
+
+-   Verification of method being appropriate, including diagnostic plots as needed
+
+-   Text explaining why you made all your choices
+
+-   Text explaining what all your output means
+
+#### **Results:**
+
+This should again have several paragraphs, separated out to tell the story clearly. I'll be specifically looking for:
+
+-   Include estimated values and confidence intervals (when appropriate) in addition to p-values.
+
+-   Include confidence intervals for every estimate you report. 
+
+-   For questions about differences or relationships, be sure to make the direction of the effect clear.
+
+-   Explain the meaning in the context of the original question.
+
+-   At least two graphics to visually demonstrate some of the results.
+
+In short, have the subject matter questions been answered?
+
+## **More Notes to You:**
+
+I will first read the methods and results, so you should try to make everything mostly clear there. Then I'll read the details to check on what you did. If you're unsure what choice to make in a given situation, unless you choose something that totally doesn't make sense, if you explain why you chose what you did and the pros and cons of it as needed, that'll be sufficient for full credit. I'm much more interested in your reasoning than your choices. 
+
+You will need to choose to do different things for each part of a question; I've tried to model starting with simple analyses and building up complexity as you go. Which is not only a good thing to do in real life, but also (in an exam situation) gives people who might be struggling with more complex things a chance to shine on earlier parts. 
+
+How much code and/or output to include in the details? Imagine yourself as reading this a year from now, and make sure there is enough information for you to understand why you made the conclusions you made. Also note that just having output with no explanation is not sufficient -- I'll be focusing on what you say about it, not what R outputs. Please do not just include everything you try with no commentary! That just clutters the output, and again, I will be focused on what you say about it, not the output itself. I know the hard part can be figuring out what's important and what's not, but remember that a real person is going to read this. Think of it as walking me through what you did and explaining it as you go. Also, if something is explained in the methods or results section, no need to copy that explanation into the details section. However, you might have summarized something in the results section (for example, that diagnostic plots looked okay) but more details might be needed in this section to explain why. 
+
+# The Exam
+
+A recent paper studied softball hitting and did a wide-ranging exploration of a number of variables. They asked a number of elite players to hit about 30 balls each from pitching machine, and to attempt to hit some to the left, some to the center, and some to the right. Among many other things, for each hit, they measured which direction it actually went (as described below), whether it was hit in the air (a fly ball) or on the ground, and the velocity of the ball. They also measured the "swing angle" of the bat as it hit the ball; in American baseball, anyway, this has recently been tied to the frequency of home runs. They also recorded the ID of the player who made the hit -- please ignore that for your analyses, though I will ask you to comment on it.
+
+Kidokoro S, Morishita Y (2021) Relationship between impact characteristics and launch direction in softball hitting: A study involving elite players. PLoS ONE 16(11): e0260520. <https://doi.org/10.1371/journal.pone.0260520>
+
+## **About the data set**
+
+The data set has the following variables.
+
+These first two are identification variables that I want you to ignore for these analyses. You may or may not agree with this; I'd like you to comment on that choice in the methods section.
+
+-   ID: which player made the hit
+
+-   Rep: which hit (per player), ie, their first, second, third, ... hit
+
+Here are the variables you'll actually use:
+
+-   Direction: which direction the hit went; there are five categories, as follows. The "pull" field is the side of the field that the batter is standing when about to hit; the "opposite" field is the other side. See figure. 
+
+    -   Strong Pull: to the edge of the pull side (-40 in the figure)
+
+    -   Pull: in the middle of the pull side (-20)
+
+    -   Center: this hit went in the middle of the field (0)
+
+    -   Opposite: in the middle of the opposite side (20)
+
+    -   Strong Opposite: to the edge of the opposite side (40)
+
+-   Type: was the ball hit in the air (a "Fly Ball") or on the ground (a "Grounder")
+
+-   Velocity: the speed of the ball off the bat, in meters/sec
+
+-   SwingAngle: the angle of the swing when the ball hit the bat, in degrees. Swinging up at the ball is a positive angle; swinging down at it is a negative angle.
+
+![](final2021figure.png){fig-alt="A visual representation of the variables."}
+
+Here's how to download the data set and convert categorical variables to factors. I also make a new variable FlyBall which is 1 if it's a fly ball and 0 otherwise; this may be useful in plotting.
+
+```{r}
+d <- read_csv("http://www.stat.umn.edu/~rend0020/data/data_softball2.csv") |>
+  mutate(across(c(Direction, Type), as_factor), 
+         FlyBall=(Type=="Fly Ball")*1L)
+```
+
+To get a version of the data with just hits to center field, use:
+
+```{r}
+dc <- d |> filter(Direction=="Center")
+```
+
+And to get a version of the data with just hits to "pull" and "opposite" fields:
+
+```{r}
+d2 <- d |> filter(Direction %in% c("Pull", "Opposite")) |> droplevels()
+```
+
+## **Questions of interest:**
+
+Note that to have these build up in complexity, I'm having you work with just portions of the data set at first. It's unlikely (but possible) that one would do this for a real analysis.
+
+First, we're interested in characterizing just those that were hit to center field.
+
+-   What proportion of those hit to center field are fly balls? 
+
+-   What's the average velocity of all balls hit to center field?
+
+Next, we'd like to compare just those hit to the pull side to those hit to the opposite side.
+
+-   How does the proportion of fly balls depend on the direction (pull vs opposite only)?
+
+-   How does the velocity depend on the direction (pull vs opposite only)?
+
+Now, building up complexity, let's ask those same questions about all five groups, using the whole data set.
+
+-   How does the proportion of fly balls depend on the direction (all five groups)?
+
+-   How does the velocity depend on the direction (all five groups)?
+
+We'd also like to explore the swing angle, and how it affects the velocity and the type of hit.
+
+-   Using the whole data set and ignoring all other variables, how does swing angle affect the velocity? 
+
+-   How does the answer change if we account for the direction of the hit?
+
+-   Using the whole data set and ignoring all other variables, how does swing angle affect the type of hit? 
+
+-   How does the answer change if we account for the direction of the hit? \[Note: for this answer (and this answer only) it's okay not to report CIs for your estimates, as we didn't specifically talk about that.\]
+
+Additionally:
+
+-   In your methods section, discuss why or why not ignoring the player ID is appropriate, and be specific about what assumption(s) you are considering when thinking about this.
+
+-   Also, in your results section, please include at least two plots that you think help tell your story.

@@ -1,0 +1,118 @@
+---
+title: "Final Exam 2023"
+format: html
+editor: visual
+---
+
+*Note: In 2023, I tried separating some of the more advanced content into "A" level material; for the final exam, there were four questions at the "B" level and two at the "A" level. This was the only year I tried that.*
+
+## **1 Predicting Pig Weights**
+
+In rural Tanzania, there has been a need to estimate the weights of pigs without using a scale. A recent article developed an equation to estimate the weight of a pig from its girth, which can easily be measured using a measuring tape. We’ll explore the data set they used.
+
+The data set can be found at <http://www.stat.umn.edu/~rend0020/data/pigweight.csv>. It has data on 99 market/breeding-age animals collected in Tanzania. The first five rows have metadata. The variables are:
+
+-   LW: Live Weight (kg) \[that is, from a scale\]
+
+-   HG: Heart Girth (cm)
+
+-   AGE: Age (months)
+
+-   SEX: M (Male) / F (Female)
+
+You should expect the live weight to be in the range of 10-100 kg, the girth to be between 40-125 cm, and the age to be 12-48 months.
+
+1.  How do the weights depend on sex?
+
+    -   What is the estimated average weight of males and females?
+
+    -   What is the estimated average difference in weight between males and females? 
+
+    -   Suppose a single pig appeared in front of you. Give a range for what you would expect it to likely weigh if it were male, and if it were female.
+
+2.  How does the weight depend on girth?
+
+    -   What equation would you suggest to estimate the weight of a given pig from its girth (ignoring sex)? Be sure to check that the method you choose for developing this equation is appropriate.
+
+    -   Suppose a single pig appeared in front of you whose girth was 90cm. Use your equation to make your best guess of its weight, and also give a range for what you would expect it to likely weigh.
+
+## **2 Cat Dental Work**
+
+A recent article studied how often antimicrobials were prescribed for cats who underwent dental procedures under general anesthesia in 2020 in primary care practices in the United States. We’ll look at a subset of their data, only cats from ages 2-16 without periodontal disease.
+
+The data set can be found at <http://www.stat.umn.edu/~rend0020/data/dentalcats.csv>. It has data on 95108 cats. The first five rows have metadata. The variables are:
+
+-   Age: Age (years)
+
+-   NumExtractions: None, 1-2, 3+
+
+-   Antimicrobial: Was an antimicrobial prescribed? Yes/No
+
+We’ll focus here on describing the overall rate of antimicrobial use, and how it depends on how many extractions were done.
+
+1.  Estimate the overall rate of antimicrobial use.
+
+2.  Is there evidence that the rate of antimicrobial use depends on how many extractions were done?
+
+3.  Describe how the rate depends on how many extractions were done. Estimate absolute differences in the rate between each of the three categories.
+
+## **3 Stressed Rats**
+
+A recent study explored how the gut microbiome of rats changed due to stress, in two strains of rats, one with a high threshold for stress, and another with a low threshold for stress.
+
+They had 12 rats of each strain, and exposed 6 to stress and kept 6 as a control. The Shannon diversity index of their gut microbiome was assessed twice, at day 0 (before any stress), and after 24 days of stress.
+
+The data set can be found at <http://www.stat.umn.edu/~rend0020/data/stressedrats.csv>. The first six rows are metadata. The variables are:
+
+-   ID: Rat ID
+
+-   strain: HT (high threshold for stress), LT (low threshold for stress)
+
+-   treatment: control (no stress applied), stress (stress applied)
+
+-   d0: Shannon diversity index of the gut microbiome at day 0 (before any treatment)
+
+-   d24: Shannon diversity index of the gut microbiome after 24 days of treatment
+
+The version of the diversity index used here should have values that are between 0 and \~10.
+
+1.  Compare the average baseline diversity of the two strains of mice at day 0 (you can ignore treatment for this, as this is before any stress was applied).
+
+2.  Compare how the average diversity changed between day 0 and day 24, for the stressed rats only, for the two strains separately. (You’ll have to filter the data appropriately.)
+
+3.  Compare how the average change in diversity differed between the two strains (again, for the stressed rats only).
+
+## **4 Dwarf Goats**
+
+A recent study explored the relationship between serum metabolites and body size in dwarf goats, compared to normal-sized goats; we’ll focus on just a small part of this and explore the birth weight of these goats.
+
+The data set can be found at <http://www.stat.umn.edu/~rend0020/data/dwarfgoats.csv>. The first five rows are metadata. The variables are:
+
+-   Breed: WAD (West African Dwarf), Red Sokoto (normal-sized), Sahel (normal-sized)
+
+-   Weight: Birth weight (kg)
+
+-   Length: Birth length (cm)
+
+-   Height: Birth height (cm)
+
+You should expect the birth weight to be between 0.5 and 4 kg, across all the breeds.
+
+1.  What is the estimated average birth weight for each breed of goat?
+
+2.  How does the average birth weight depend on breed?
+
+\
+\
+
+## **5 (A): Predicting Pig Weight (continued)**
+
+1.  Build a model to predict weight that uses both sex and girth. Describe your model and your resulting equation(s). Be sure to include a potential interaction and explain what you found.
+
+2.  In practice, the simplest equation that adequately predicts the weight is preferred. What equation would you suggest and why? That is, don’t make up a new equation, just choose from the several you’ve created already, and justify your choice.
+
+## **6 (A): Cat Dental Work (continued)**
+
+1.  How does the rate of microbial use depend on the age of the cat?
+
+2.  How does the rate of microbial use depend on age and the number of extractions? Be sure to explore any interactions and explain what you found.

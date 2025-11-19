@@ -1,6 +1,8 @@
 ---
-title: "Final Exam"
-format: html
+title: "Final Exam 2024"
+format:
+  html:
+    css: custom.css
 editor: visual
 ---
 
@@ -15,19 +17,6 @@ library(patchwork)
 library(gt)
 conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 ```
-
-Updated 2024-12-13:
-
--   Part 3, Q3 clarified and split into Q3 and Q4
-
-Updated 2024-12-17 8:52pm:
-
--   Part 1a data: `never` should be before `at least once`; if you've already done this, don't worry about this change.
--   Part 1a #1: "more ticks" refers to the likelihood of finding a tick, not the count of ticks
-
-Updated 2024-12-19 10:45am:
-
--   Part 4: whenever it said "lengths of 5, 10, 15, and 20 grams" it should have said "lengths of 5, 10, 15, and 20 centimeters"
 
 # Instructions
 
