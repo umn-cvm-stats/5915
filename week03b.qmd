@@ -49,6 +49,8 @@ skim(goats)
 ```
 
 ```{r}
+#| fig-alt: |
+#|   Boxplot of average daily gain (ADG) by treatment group, with beeswarmed points.
 ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
   geom_boxplot(outlier.shape=NA) +
   geom_beeswarm()
@@ -67,8 +69,11 @@ goats_summary |> as_gt() |> fmt_number(decimals=3)
 ## Plotting means with bars
 
 ```{r}
-#| fig.width: 5
-#| fig.height: 4
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: |
+#|   Column plot of means by treatment group, 
+#|   with error bars for plus/minus one standard deviation.
 ggplot(data = goats_summary,
        mapping = aes(x = trt)) +
   geom_col(mapping = aes(y = meanADG)) +
@@ -94,8 +99,12 @@ ggplot(data = goats_summary,
     -   Visually, the error bars can look like the range of the data.
 
 ```{r}
-#| fig.width: 5
-#| fig.height: 4
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: |
+#|   Column plot of means by treatment group, 
+#|   with error bars for plus/minus one standard deviation
+#|   and beeswarmed points.
 ggplot(data = goats_summary,
        mapping = aes(x = trt)) +
   geom_col(mapping = aes(y = meanADG)) +
@@ -117,8 +126,11 @@ ggplot(data = goats_summary,
 -   Can add points to this plot too (not shown)
 
 ```{r}
-#| fig.width: 5
-#| fig.height: 4
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: |
+#|   Dot plot of means by treatment group, 
+#|   with error bars for plus/minus one standard deviation.
 ggplot(data = goats_summary,
        mapping = aes(x = trt)) +
   geom_point(aes(y = meanADG)) +
@@ -145,8 +157,10 @@ alb <- read_csv(here("data", "ALB_CR.csv"), skip=4, na=".") |>
 ------------------------------------------------------------------------
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 4
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: |
+#|   Histogram of albumin levels, on the log scale.
 ggplot(data=alb, mapping=aes(x=Albumin)) + 
   geom_histogram(bins=30) + 
   scale_x_log10()
@@ -155,8 +169,10 @@ ggplot(data=alb, mapping=aes(x=Albumin)) +
 ------------------------------------------------------------------------
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 3
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: |
+#|   Boxplot of albumin levels by gender, on the log scale.
 ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
   geom_boxplot() +
   scale_y_log10() +
@@ -248,8 +264,10 @@ exp(log(50) - log(0.5))
 ## back-transformed means from log-scale?
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 3
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: |
+#|   Boxplot of albumin levels by gender, on the log scale.
 ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
   geom_boxplot() +
   scale_y_log10() +
@@ -320,8 +338,11 @@ albsum |> as_gt() |> fmt_number(decimals=3)
 If back-transform to original scale, can do either points or bars.
 
 ```{r}
-#| fig.width: 8
-#| fig.height: 4
+#| fig-width: 8
+#| fig-height: 4
+#| fig-alt: |
+#|   Dot plots (left) and column plots (right) of the geometric mean 
+#|   for albumin by gender, plus/minus one standard deviation.
 plot1 <- ggplot(data=albsum,
        mapping=aes(x=Gender)) +
   geom_point(aes(y=exp(mean_logA))) +
@@ -375,8 +396,11 @@ plot2 <- ggplot(data=albsum,
 These are all the same info, but for the ones with bars, the bar doesn't represent how much "stuff" there is.
 
 ```{r}
-#| fig.width: 9
-#| fig.height: 4
+#| fig-width: 9
+#| fig-height: 4
+#| fig-alt: |
+#|   Dot plots (left) and column plots (right) of the geometric mean 
+#|   for albumin by gender, plus/minus one standard deviation, on the log scale.
 plot0 + plot1 + plot2
 ```
 
