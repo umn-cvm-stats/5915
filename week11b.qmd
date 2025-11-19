@@ -30,6 +30,9 @@ library(umncvmstats)
 
 ```{r}
 #| message: false
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile, 
+#|   with points colored by gait type, and fitted lines added.
 horse <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/racehorses.csv")
 ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
   geom_point() + geom_smooth(method="lm") + scale_y_log10()
@@ -55,12 +58,15 @@ We still need the same assumptions to be met as before.
 
 ## A scatterplot, with all variables shown
 
-A basic scatterplot, with least squares lines (and 95% CIs) for both sexes.
+A basic scatterplot, with least squares lines (and 95% CIs) for both gait types.
 
 Is there visual evidence for an "interaction"? Remember we're looking for non-parallel lines.
 
 ```{r}
 #| message: false
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile, 
+#|   with points colored by gait type, and fitted lines added.
 ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
   geom_point() + geom_smooth(method="lm") + scale_y_log10()
 ```
@@ -76,6 +82,9 @@ Let's fit a multiple linear regression, including fastest_mile, gait, and their 
 Code is just like a two-way ANOVA with an interaction.
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots for the linear model of life earnings by fastest mile
+#|   and gait type, with an interaction.
 m1 <- lm(log(life_earnings) ~ fastest_mile * gait, data=horse)
 diag_plots(m1)
 ```
@@ -94,6 +103,10 @@ Let's go back to our original plot and show both the linear fit, and a *loess* s
 
 ```{r}
 #| message: false
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile, 
+#|   with points colored by gait type, and fitted lines added
+#|   using both a linear model and a loess fit.
 ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
   geom_point() + scale_y_log10() +
   geom_smooth(method="lm") +
@@ -113,6 +126,10 @@ Is this removing "outliers" based on the data?
 Another option later, if time permits...
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots for the linear model of life earnings by fastest mile
+#|   and gait type, with an interaction, 
+#|   using only those with fastest mile < 124.
 horse2 <- horse |> filter(fastest_mile < 124)
 m2 <- lm(log(life_earnings) ~ fastest_mile * gait, data=horse2)
 diag_plots(m2)
@@ -279,6 +296,9 @@ Might be appropriate here.
 Results will be very similar in this case, as estimated interaction is very subtle.
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots for the linear model of life earnings by fastest mile
+#|   and gait type, with no interaction.
 m2b <- lm(log(life_earnings) ~ fastest_mile + gait, data=horse2)
 diag_plots(m2b)
 model_coefs(m2b)
@@ -300,6 +320,10 @@ combine_tests(
 
 ```{r}
 #| message: false
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile, 
+#|   with points colored by gait type, and fitted lines added
+#|   using both a linear model and a loess fit.
 ggplot(horse, aes(x=fastest_mile, y=life_earnings, color=gait)) + 
   geom_point() + scale_y_log10() +
   geom_smooth(method="lm") +
@@ -311,6 +335,10 @@ Prefer to fit this model with a spline fit.
 I'll just do an additive model, could do an interaction model as well.
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots for the model of life earnings by fastest mile
+#|   and gait type, using a natural spline for fastest mile, 
+#|   with no interaction.
 library(splines)
 m3 <- lm(log(life_earnings) ~ ns(fastest_mile, 3) + gait, data=horse)
 diag_plots(m3)
@@ -327,6 +355,10 @@ Let's plot the fitted values with confidence intervals
 -   For `ribbon`, set `fill=gait` to set the fill color for the ribbon, and `alpha` to set the transparency.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life earnings by fastest mile, 
+#|   with points colored by gait type, and fitted lines added
+#|   from the additive model with a spline fit for fastest mile.
 m3fit <- model_means(m3, ~fastest_mile + gait, at=list(fastest_mile=seq(108, 130, by=1)))
 ggplot(horse, aes(x=fastest_mile)) + 
   geom_point(aes(y=life_earnings, color=gait)) +

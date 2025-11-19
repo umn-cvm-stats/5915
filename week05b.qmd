@@ -94,8 +94,10 @@ goats2 <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
 Is the size of the facility associated with whether or not they have antimicrobial protocols?
 
 ```{r}
-#| fig.width: 6
-#| fig.height: 2
+#| fig-width: 6
+#| fig-height: 2
+#| fig-alt: |
+#|   Column plot of proportion with antimicrobial protocols, by size.
 amu_p <-amu2 |> count(Size, AntimicrobialProtocols) |>
   mutate(N=sum(n), p=n/N, .by=Size) |>
   filter(AntimicrobialProtocols=="Yes")
@@ -113,8 +115,10 @@ ggplot(amu_p, mapping=aes(x=Size, y=p)) +
 
 ```{r}
 #| echo: false
-#| fig.width: 6
-#| fig.height: 2
+#| fig-width: 6
+#| fig-height: 2
+#| fig-alt: |
+#|   Boxplot of average daily gain (ADG) by treatment group, with beeswarmed points.
 box1 <- ggplot(goats2, mapping=aes(x=trt, y=ADG)) +
   geom_boxplot(outlier.shape = NA) +
   geom_beeswarm() +
@@ -224,8 +228,10 @@ as histograms...
 
 ```{r}
 #| echo: false
-#| fig.width: 7
-#| fig.height: 4
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: |
+#|   Histograms of bootstrapped means.
 ggplot(data=boot.means.long,
        mapping=aes(ADG)) + 
   geom_histogram() +
@@ -236,6 +242,8 @@ as boxplots...
 
 ```{r}
 #| echo: false
+#| fig-alt: |
+#|   Boxplots of bootstrapped means.
 box2 <- ggplot(boot.means.long, mapping=aes(x=trt, y=ADG)) +
   geom_boxplot(outlier.shape = NA) +
   geom_beeswarm(alpha=0.05) +
@@ -247,8 +255,10 @@ box2
 
 ```{r}
 #| echo: false
-#| fig.width: 7
-#| fig.height: 7
+#| fig-width: 7
+#| fig-height: 7
+#| fig-alt: |
+#|   Boxplots of sample data (top) and bootstrapped means (bottom).
 rr <- range(goats2$ADG)
 p1 <- box1 + labs(title="Sample Data") + expand_limits(y=rr)
 p2 <- box2 + labs(title="Bootstrap means") + expand_limits(y=rr)
@@ -320,8 +330,10 @@ This is not about the data! Using the rule of thumb, 95% of the RPF data will be
 
 ```{r}
 #| echo: false
-#| fig.width: 8
-#| fig.height: 3
+#| fig-width: 8
+#| fig-height: 3
+#| fig-alt: |
+#|   Boxplot of sample data (top) and bootstrapped means (bottom), with 95% range marked.
 qq <- quantile(goats2_FIO$ADG, c(0.025, 0.975))
 p1a <- (p1 %+% goats2_FIO) + geom_hline(yintercept=qq, col="red") +
   ggtitle("Sample Data (red lines estimate 95% of data)")
@@ -337,6 +349,8 @@ p1a / p2a
 #| echo: false
 #| fig.width: 7
 #| fig.height: 4
+#| fig-alt: |
+#|   Histogram of bootstrapped difference in means, with 95% range marked.
 tmp3 <- boot.means |> summarize(lwr95=quantile(Diff, 0.025),
                         upr95=quantile(Diff, 0.975)) |>
   mutate(mean=diff(out1$mean), trt="Diff")

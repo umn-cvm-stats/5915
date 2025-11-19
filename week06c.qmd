@@ -44,8 +44,11 @@ Here are histograms for the data, and for sample proportions for 3 values of n.
 
 ```{r}
 #| echo: false
-#| fig.width: 8
-#| fig.height: 2
+#| fig-width: 8
+#| fig-height: 2
+#| fig-alt: |
+#|   Histograms of random binomial samples with p=0.5, of size 1, 10, 30, and 100.
+
 library(ggplot2)
 library(patchwork)
 set.seed(20)
@@ -76,8 +79,11 @@ Here are histograms for the data, and for sample proportions for 3 values of n.
 
 ```{r}
 #| echo: false
-#| fig.width: 8
-#| fig.height: 2
+#| fig-width: 8
+#| fig-height: 2
+#| fig-alt: |
+#|   Histograms of random binomial samples with p=0.1, of size 1, 10, 30, and 100.
+
 library(ggplot2)
 library(patchwork)
 set.seed(15)
@@ -108,8 +114,10 @@ Here are histograms of the data, and sample means for 3 values of n.
 
 ```{r}
 #| echo: false
-#| fig.width: 8
-#| fig.height: 2
+#| fig-width: 8
+#| fig-height: 2
+#| fig-alt: |
+#|   Histograms of random normal samples, of size 1, 10, 40, and 100.
 library(ggplot2)
 library(patchwork)
 set.seed(15)
@@ -136,8 +144,10 @@ Here are histograms of the data, and sample means for 3 values of n.
 
 ```{r}
 #| echo: false
-#| fig.width: 8
-#| fig.height: 2
+#| fig-width: 8
+#| fig-height: 2
+#| fig-alt: |
+#|   Histograms of random skewed samples, of size 1, 10, 40, and 100.
 library(ggplot2)
 library(patchwork)
 set.seed(14)
