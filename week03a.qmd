@@ -26,7 +26,7 @@ library(umncvmstats)
 ## Data sets
 
 -   Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
--   Data set 2: [Albumin Level and Renal Disease]("http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv")
+-   Data set 2: [Albumin Level and Renal Disease](%22http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv%22)
 
 ## Fish Oil data
 
@@ -86,8 +86,10 @@ histograms, density plots, and (later) boxplots
 A histogram divides the data into bins, counts how many observations in each bin, and makes a bar plot.
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 4
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: |
+#|   Histogram of average daily gain (ADG), using default parameters.
 ggplot(data=goats, mapping=aes(x=ADG)) + 
   geom_histogram()
 ```
@@ -99,8 +101,10 @@ ggplot(data=goats, mapping=aes(x=ADG)) +
 Can specify using `binwidth` (and optionally `center`/`boundary`) or `bins`
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 4
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: |
+#|   Histogram of average daily gain (ADG), using custom bin parameters.
 ggplot(data=goats, mapping=aes(x=ADG)) + 
   geom_histogram(binwidth=10, boundary=100)
 ```
@@ -108,8 +112,10 @@ ggplot(data=goats, mapping=aes(x=ADG)) +
 ## By treatment group
 
 ```{r}
-#| fig.width: 9
-#| fig.height: 7
+#| fig-width: 9
+#| fig-height: 7
+#| fig-alt: |
+#|   Histogram of average daily gain (ADG), facetted by treatment group.
 ggplot(data=goats, mapping=aes(x=ADG)) + 
   geom_histogram(binwidth=10, boundary=100) +
   facet_wrap(~trt)
@@ -127,8 +133,10 @@ Can you make a histogram for birth weight (`bw0`)?
 ### for Albumin
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 4
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: |
+#|   Histogram of albumin level, on the original scale.
 ggplot(data=alb, mapping=aes(x=Albumin)) + 
   geom_histogram()
 ```
@@ -138,8 +146,10 @@ What happened here??
 ------------------------------------------------------------------------
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 4
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: |
+#|   Histogram of albumin level, on the log scale.
 ggplot(data=alb, mapping=aes(x=Albumin)) + 
   geom_histogram() + 
   scale_x_log10()
@@ -243,6 +253,10 @@ Then compute it and check your answer.
 -   outliers: any points beyond the whiskers
 
 ```{r}
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: |
+#|   Boxplot of average daily gain (ADG) by treatment group.
 ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
   geom_boxplot()
 ```
@@ -250,6 +264,8 @@ ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
 ------------------------------------------------------------------------
 
 ```{r}
+#| fig-alt: |
+#|   Boxplots of albumin by gender, on the original scale and on the log scale.
 ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
   geom_boxplot()
 ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
@@ -264,6 +280,9 @@ Boxplots were great in the 70s when had to draw with a ruler.
 Let's add points over top!
 
 ```{r}
+#| fig-alt: |
+#|   Boxplot of average daily gain (ADG) by treatment group, 
+#|   with beeswarmed points.
 ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
   geom_boxplot(outlier.shape=NA) +
   geom_beeswarm()
@@ -282,8 +301,11 @@ Some code options:
 ------------------------------------------------------------------------
 
 ```{r}
-#| fig.width: 7
-#| fig.height: 3
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: |
+#|   Boxplot of average daily gain (ADG) by treatment group, 
+#|   with beeswarmed points, and rotated.
 ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
   geom_boxplot(outlier.shape=NA) +
   geom_beeswarm(pch=21, fill="white", spacing=3) +

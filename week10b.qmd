@@ -36,6 +36,7 @@ We'll start with a scatterplot, I'll add the fitted regression line. Clearly thi
 
 ```{r}
 #| message: false
+#| fig-alt: "Scatterplot of distance by degree, with fitted regression line."
 d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/degree_distance.csv", skip=1)
 ggplot(d) + aes(Degrees, Distance) + geom_point() + geom_smooth(method="lm")
 ```
@@ -43,6 +44,7 @@ ggplot(d) + aes(Degrees, Distance) + geom_point() + geom_smooth(method="lm")
 Let's see the diagnostic plots look for a terrible fit like this. Look at the residuals vs fitted plot, it's not a straight line at all! That matches up with our expectation that a linear fit isn't working.
 
 ```{r}
+#| fig-alt: "Diagnostic plots of the linear model of distance on degree."
 m <- lm(Distance ~ Degrees, data=d)
 diag_plots(m)
 ```
@@ -64,6 +66,7 @@ One disadvantage is that Degrees and DegreesSquared are correlated, so the p-val
 The diagnostic plots look much better.
 
 ```{r}
+#| fig-alt: "Diagnostic plots of the quadratic model of distance on degree."
 diag_plots(m2)
 ```
 
@@ -90,6 +93,9 @@ ggplot() +
 We could simplify somewhat by setting the `data` and `x` `aes`thetic first, these are then used as defaults for all the `geom`s.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of distance on degree with fitted values and prediction intervals
+#|   from the quadratic model.
 ggplot(mapping=aes(x=Degrees), data=p2) +
   geom_point(aes(y=Distance), data=d) +
   geom_line(aes(y=prediction)) +
@@ -114,6 +120,9 @@ Although this means that the coefficients in the model are no longer easily inte
 Here we can use `model_predictions` again, though now this is simpler as `poly` just needs the original values, we don't have to compute the squared values ourselves.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of distance on degree with fitted values and prediction intervals
+#|   from the quadratic model fit using poly.
 p2b <- model_predictions(m2b, at=list(Degrees=seq(10, 64, by=1)))
 ggplot(p2b) +
   geom_point(aes(x=Degrees, y=Distance), data=d) +
@@ -148,6 +157,9 @@ m3 <- lm(Distance ~ ns(Degrees, 3), data=d)
 I'll skip the diagnostic plots and just show the fit.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of distance on degree with fitted values and prediction intervals
+#|   from the model fit using a natural spline.
 p3 <- model_predictions(m3, at=list(Degrees=seq(10, 64, by=1)))
 ggplot(p3) +
   geom_point(aes(x=Degrees, y=Distance), data=d) +
@@ -181,6 +193,8 @@ horse <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/racehorses.c
 ```
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life starts by years raced, with fit from a linear model.
 ggplot(horse, aes(x=year_raced, y=life_starts)) + geom_point() + 
   geom_smooth(method="lm") + 
   scale_x_continuous(breaks = 1:10)
@@ -202,6 +216,8 @@ model_predictions(horsem_linear, at=list(year_raced=1))
 Let's try fitting a quadratic polynomial instead.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life starts by years raced, with fit from a quadratic model.
 horsem_poly2 <- lm(life_starts ~ poly(year_raced, 2), data=horse)
 model_predictions(horsem_poly2, at=list(year_raced=1))
 
@@ -217,6 +233,8 @@ What about a cubic? That's better, the prediction is now positive!
 But the fit feels a little wonky; we see that the cubic forces odd behavior at the other end.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life starts by years raced, with fit from a cubic model.
 horsem_poly3 <- lm(life_starts ~ poly(year_raced, 3), data=horse)
 model_predictions(horsem_poly3, at=list(year_raced=1))
 
@@ -230,6 +248,8 @@ ggplot(horsep_poly3, mapping=aes(x=year_raced)) +
 So let's try a spline; still a positive prediction, and now the fit doesn't feel as wonky on the right.
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of life starts by years raced, with fit from a natural spline.
 horsem_ns3 <- lm(life_starts ~ ns(year_raced, 3), data=horse)
 
 model_predictions(horsem_ns3, at=list(year_raced=1))
@@ -244,6 +264,8 @@ ggplot(horsep_ns3, mapping=aes(x=year_raced)) +
 This model is better, but still has negative values in the prediction interval. We've fixed the non-linear problem pretty well, but still have an unequal variance issue.
 
 ```{r}
+#| fig-alt: |
+#|   Diagnostic plots from the model of life starts on years raced, fit with a natural spline.
 diag_plots(horsem_ns3)
 ```
 
@@ -282,12 +304,16 @@ airq <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/airq2.csv")
 ### Scatterplot
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of ozone by temperature.
 ggplot(airq) + aes(Temp, Ozone) + geom_point()
 ```
 
 ### Linear model?
 
 ```{r}
+#| fig-alt: |
+#|   Scatterplot of ozone by temperature, with linear fit added.
 ggplot(airq) + aes(Temp, Ozone) + geom_point() + geom_smooth(method="lm")
 m1 <- lm(Ozone ~ Temp, data=airq)
 diag_plots(m1)
