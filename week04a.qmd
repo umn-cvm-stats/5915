@@ -97,6 +97,9 @@ ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) +
 ## by sex and pop?
 
 ```{r}
+#| fig-alt: |
+#|   Scatter plot of total length by foot length,
+#|   with points colored by sex and faceted by population group.
 ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) + 
   geom_point() +
   facet_wrap(~population) +
@@ -114,6 +117,9 @@ Can you make a plot of tail length (`tail_len`) by skull width (`skull_wid`), wi
 Here's the previous plot...
 
 ```{r}
+#| fig-alt: |
+#|   The previous plot repeated: Scatter plot of total length by foot length,
+#|   with points colored by sex.
 ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) + 
   geom_point() +
   facet_wrap(~population) +
@@ -124,6 +130,9 @@ ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) +
 ## age?
 
 ```{r}
+#| fig-alt: |
+#|   An initial attempt at a scatter plot of total length by age
+#|   with points colored by sex.
 ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) + 
   geom_point() +
   labs(x="Age", y="Total Length (cm)")
@@ -132,6 +141,9 @@ ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) +
 ## Improve the x-axis...
 
 ```{r}
+#| fig-alt: |
+#|   A revision of a scatter plot of total length by age
+#|   with points colored by sex. The x-axis now has ticks at integer values.
 ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) + 
   geom_point() +
   scale_x_continuous(breaks=seq(0, 10, by=2)) +
@@ -141,6 +153,9 @@ ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) +
 ## Fix the overlaid points (beeswarm)
 
 ```{r}
+#| fig-alt: |
+#|   Another revision of a scatter plot of total length by age
+#|   with points colored by sex. The points are now beeswarmed.
 ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) +
   geom_beeswarm() +
   scale_x_continuous(breaks=seq(0, 10, by=2)) +
@@ -150,6 +165,9 @@ ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) +
 ## Fix the overlaid points (jitter)
 
 ```{r}
+#| fig-alt: |
+#|   Another revision of a scatter plot of total length by age
+#|   with points colored by sex. The points are now jittered.
 ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) + 
   geom_jitter(width=0.1) +
   scale_x_continuous(breaks=seq(0, 10, by=2)) +
@@ -207,6 +225,7 @@ guess_cor()
 
 ```{r}
 #| echo: false
+#| fig-alt: "A sample scatterplot."
 guess_cor(seed=5966, answer="hide")
 ```
 
@@ -228,6 +247,8 @@ guess_cor(seed=5966, answer="hide")
 Back to the possums, what's your guess?
 
 ```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length.
 ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
   geom_point() +
   labs(x="Foot Length (mm)", y="Total Length (cm)")
@@ -254,6 +275,9 @@ We'll discuss confidence intervals and p-values later...
 Try changing the intercept and slope to get what you think is the best fit.
 
 ```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length,
+#|   with a line added with intercept 0 and slope 1.
 ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
   geom_point() +
   geom_abline(intercept=0, slope=1)
@@ -264,6 +288,10 @@ ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) +
 Use `geom_smooth` to add the best fit line. How'd you do?
 
 ```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length,
+#|   with a line added with intercept 45 and slope 0.62,
+#|   as well as a best fit line using least squares.
 ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
   geom_point() +
   geom_abline(intercept=45, slope=0.62) +
@@ -292,6 +320,11 @@ ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) +
 
 ```{r}
 #| echo: FALSE
+#| fig-alt: |
+#|   A scatterplot of total length (scaled) by foot length (scaled),
+#|   with a line added with intercept 0 and slope 1, lines
+#|   showing the best fit lines in both directions, and selected
+#|   slices to illustrate the average in each direction.
 possum.cor <- 0.4448318
 tt <- tibble(x=-1, y=-1, w=c(0.5, Inf), h=c(Inf, 0.5), 
              intercept=0,
@@ -315,6 +348,9 @@ ggplot(data=possum, mapping=aes(scale(foot_len), scale(total_len))) +
 -   `lm` function to fit a "linear model"; also uses formula notation
 
 ```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length,
+#|   with a line added using the coefficients from the model.
 m1 <- lm(total_len ~ foot_len, data=possum)
 m1
 ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
@@ -335,6 +371,9 @@ In practice, use `geom_smooth(method="lm")` instead of `geom_abline`, as shown e
 ## What about the other way? {.nostretch}
 
 ```{r}
+#| fig-alt: |
+#|   A scatterplot of foot length by total length,
+#|   with a line added using the coefficients from the model.
 m2 <- lm(foot_len ~ total_len, data=possum)
 m2
 ggplot(data=possum, mapping=aes(x=total_len, y=foot_len)) + 

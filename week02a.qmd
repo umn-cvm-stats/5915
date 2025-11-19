@@ -151,6 +151,7 @@ one_proportion_inference(AntimicrobialProtocols ~ Size, data=amu)
 -   `geom_*` adds `geom`etric elements, in this case, bars.
 
 ```{r}
+#| fig-alt: "Bar plot of the count that use (yes) or don't use (no) antimicrobial protocols."
 ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols)) + geom_bar()
 ```
 
@@ -159,6 +160,7 @@ ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols)) + geom_bar()
 Map the `Size` variable to the `fill` aesthetic to change the fill color by size.
 
 ```{r}
+#| fig-alt: "Stacked bar plot of the count that use (yes) or don't use (no) antimicrobial protocols, with fill color by size."
 ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bar()
 ```
 
@@ -167,6 +169,7 @@ ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bar()
 Use `geom_bars` instead of `geom_bar` to put bars side-by-side.
 
 ```{r}
+#| fig-alt: "Side-by-side bar plot of the count that use (yes) or don't use (no) antimicrobial protocols, with bars colored by size."
 ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bars()
 ```
 
@@ -175,6 +178,7 @@ ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bars()
 Use `facet_wrap` to make small plots by size. (Note the tilde `~`.)
 
 ```{r}
+#| fig-alt: "Small multiples by size, of bar plots of the count that use (yes) or don't use (no) antimicrobial protocols."
 ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols)) + geom_bar() + facet_wrap(~Size)
 ```
 
@@ -189,6 +193,7 @@ ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols)) + geom_bar() + facet_wra
 Use `labs` to modify labels for any aesthetics
 
 ```{r}
+#| fig-alt: "Small multiples by size, of bar plots of the count that use (yes) or don't use (no) antimicrobial protocols; with meaningful labels added."
 ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bars() +
   labs(x="Facility has Protocols in Place",
        y="Facility Count",
@@ -239,6 +244,7 @@ ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) +
 ------------------------------------------------------------------------
 
 ```{r}
+#| fig-alt: "Small multiples by size, of column plots of the percent that use (yes) or don't use (no) antimicrobial protocols."
 ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) + 
   geom_col() + facet_wrap(~Size)
 ```
@@ -250,6 +256,7 @@ ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) +
 -   Use double `==` to test for equality
 
 ```{r}
+#| fig-alt: "Column plot of the percent that use antimicrobial protocols, by size."
 p1b <- amu |> count(Size, AntimicrobialProtocols) |> 
   mutate(N=sum(n), percent=n/sum(n)*100, .by=Size) |>
   filter(AntimicrobialProtocols=="Yes")
