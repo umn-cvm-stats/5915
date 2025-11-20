@@ -115,7 +115,7 @@ model_means(m, ~Age, at=list(Age=c(20, 50)))
 
 By adding gender to the model, we can now ask if women were more likely to survive than men after taking into account age?
 
-```{r, message=FALSE}
+```{r}
 #| message: false
 #| fig-width: 7
 #| fig-height: 5
