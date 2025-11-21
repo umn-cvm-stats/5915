@@ -186,7 +186,7 @@ tmp |> gt() |>  tab_options(table.font.size = "90%") |>
     expl = " ",
     cat = "binary<br>response",
     num = "numerical<br>response<br>(sufficiently normal)",
-    num2 = "numerical<br>explanatory<br>(not normal enough)",
+    num2 = "numerical<br>response<br>(not normal enough)",
     .fn = md
   )
 ```
