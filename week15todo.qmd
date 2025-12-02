@@ -4,10 +4,36 @@ title: "TODO 13: Meeting 4"
 
 # Meeting 4 Agenda:
 
-TBD, likely...
+1\) About power and sample size:
 
--   Power and Sample Size?
+-   Work through the [Power and Sample Size Exercises](week13x_exercises.html) and bring any questions.
 
--   Final Exam Prep?
+-   For each type of power analysis we discussed, be ready to tell a story of a study from your field where that kind of power analysis would be appropriate. (Possibly, you could use the same study for all and just focus the question of interest differently.)
 
--   General Course Review?
+-   In your field, do you think it's more common to decide on the effect size and compute the necessary sample size, or to determine the available sample size and then compute the corresponding effect size?
+
+2\) Final take-home exam prep:
+
+-   Look through the Final Exams from past years as posted on the class website. Bring any questions or concerns you might have.
+
+    [2018](final2018.html) \| [2019](final2019.html) \| [2020](final2020.html) \| [2021](final2021.html) \| [2022](final2022.html) \| [2023](final2023.html) \| [2024](final2024.html)
+
+3\) Final quiz exam prep: The final quiz will be in two parts, as follows. Bring any questions or concerns you might have. The format isn't quite the same, but see past in-class exams for some sense of what this could be like.
+
+-   [2018](https://docs.google.com/document/d/1TlgUhJUAAG2oLWcTcCclaas7btx62zZKRnQzZYNZjKI/edit?usp=sharing) \| [2019](https://docs.google.com/document/d/1R6BCcXTcfapuCEB2apFVe_1vrEGUq2iuiJoZsKHNRUA/edit?usp=sharing) \| [2021](https://docs.google.com/document/d/1wEZW8tawlFnFHHbbWYNT-EOOTtoCWMe1bpEoC-iDZIY/edit?usp=sharing)
+
+1.  Multiple and Logistic Regression: Interpreting coefficients, interaction terms, Tukey HSD letters, calculating odds ratios and probabilities.
+
+2.  Analysis Choice and Interpretation:
+
+    -   More on choosing analyses (like quiz 3a), but with all possible choices.
+
+    -   More on interpreting results (like quiz 2), but in the context of any of the specific analyses types we've worked through.
+
+4\) Looking back on the course:
+
+-   Assessing yourself: Do your grades in Canvas reflect your sense of what you've learned this semester? If not, is there anything you still want to revisit? What grade do you think appropriately reflects what you've learned? \[This will have no impact on your grade, it will, however, help me in reflecting about possibilities for "ungrading" in future semesters.\]
+
+-   Assessing the course: Acknowledge that you have received (or will receive) both an formal evaluation form from the CVM graduate office, and an informal form from me that is specific to this course.
+
+-   Be ready to share one thing you learned this semester that you think will be valuable to you in your graduate work and career.

@@ -4,7 +4,7 @@ title: "Week 13 Exercises: Power and Sample Size"
 
 # Power and Sample Size Exercises
 
-It's recommended that you do all of this, but I'll likely only have you turn portions in. See [Week 13 TODO](week13todo.html).
+It's recommended that you do all of this; see the TODO, though for what I want you to turn in and/or prepare for our meetings.
 
 ## Part 1: Numerical calculations
 
