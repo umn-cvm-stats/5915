@@ -1,0 +1,86 @@
+---
+title: "Last Class"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week15a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+code-overflow: wrap
+---
+
+## Thank you!
+
+## Review
+
+### Exploring/Presenting Data
+
+-   What numerical tools do you remember? When would we use them?
+
+-   What graphical tools do you remember? When would we use them?
+
+### Understanding statistical inference
+
+-   What is a sampling distribution? What standard error?
+
+-   How do we correctly interpret p-values and confidence intervals?
+
+-   What are margin of error, confidence interval, Z-score and p-value, and how do you computed from an estimate/SE/null (using normal based inference)?
+
+### Methods for statistical inference
+
+-   Can you draw the table of our toolbox and when to use each tool?
+
+-   Can you think of an example for each?
+
+-   What assumptions does each tool have?
+
+### Writing it up...
+
+-   What guidelines do you remember for writing "complete" methods and results sections?
+
+## Final Exam Instructions
+
+Two parts; final quiz and final take-home analyses.
+
+Quiz: should feel similar to past quizzes. Open-book, but idea is that there are things you should know without
+
+Analyses: This will be a number of distinct analyses, some with several parts. Each analysis should have three sections:
+
+-   Methods: A formal complete methods section; I'll read this first to see what you did.
+
+-   Details: Show all your work here, and walk me through what you did.
+
+-   Results: A formal complete results section.
+
+**How much code and/or output to include in the details?** Imagine yourself as reading this a year from now, and make sure there is enough information for you to understand why you made the conclusions you made. Also note that just having output with no explanation is not sufficient -- I'll be focusing on what you say about it, not what R outputs. Please do not just include everything you try with no commentary! That just clutters the output, and again, I will be focused on what you say about it, not the output itself. I know the hard part can be figuring out what's important and what's not, but remember that a real person is going to read this. Think of it as walking me through what you did and explaining it as you go.
+
+### Guidelines:
+
+**Expectations of Academic Integrity:** You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or bot) online (ie, writing a question on a help site or ChatGPT). If this isn't clear, please ask.
+
+## Remaining schedule
+
+-   If you still have outstanding HW please talk to me ASAP (if you haven't already).
+
+-   Please get all redos in by Thu Dec 12 (HW 12 by Mon Dec 16).
+
+-   Last quiz followup: Please contact me by Thu to set up an appointment.
+
+-   Final exam (both parts) will hopefully be posted immediately after class.
+
+## Evaluations
+
+-   Custom Informal Evaluation (Link TBD)
+
+-   Official CVM evaluation, instructions will come via email.
+
+-   Thanks again!
