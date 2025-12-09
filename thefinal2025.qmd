@@ -1,0 +1,175 @@
+---
+title: "Final Exam 2025"
+author: "CMB/VMED 5915"
+date: "Dec 9 2025"
+engine: knitr
+knitr:
+  opts_chunk: 
+    message: false
+    warning: false
+format:
+  html:
+    html-table-processing: none
+    embed-resources: true
+---
+
+```{r}
+#| include: false
+#| message: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+# Instructions
+
+
+## ***Expectations of Academic Integrity***
+
+*You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or bot) online (ie, writing a question on a help site or ChatGPT). If this isn't clear, please ask.*
+
+If you have coding questions, please ask me! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want.
+
+Also, if anything seems off, please ask! Someone else probably has the same question. It's entirely possible that there's an error or something's not clear.
+
+## About the data
+
+This is real data from real papers, and so be sure to explore it fully and make sure it looks appropriate. If anything looks off or there are any outliers, you can either make a reasonable choice using your scientific expertise, or reach out to me for guidance. Either way, be sure to describe any changes you make to the data set in your methods sections.
+
+## What to turn in
+
+Please make five separate quarto files and upload the resulting html files to the appropriate Canvas assignments. Be sure to inspect the resulting html to make sure it looks as you want it to; that's the output I will be looking at.
+
+Each file should have just one methods/details/results section; please combine the questions together, like in a journal article.
+
+I will first read the methods and results, so you should try to make everything mostly clear there. Then I'll read the details to check on what you did. If you're unsure what choice to make in a given situation, unless you choose something that totally doesn't make sense, if you explain why you chose what you did and the pros and cons of it as needed, that'll be sufficient for full credit. I'm much more interested in your reasoning than your choices. 
+
+You will need to choose to do different things for each part of a question; I've tried to model starting with simple analyses and building up complexity as you go. Which is not only a good thing to do in real life, but also (in an exam situation) gives people who might be struggling with more complex things a chance to shine on earlier parts. 
+
+## How much code and/or output to include in the details?
+
+Imagine yourself as reading this a year from now, and make sure there is enough information for you to understand why you made the conclusions you made. Also note that just having output with no explanation is not sufficient -- I'll be focusing on what you say about it, not what R outputs. Please do not just include everything you try with no commentary! That just clutters the output, and again, I will be focused on what you say about it, not the output itself. I know the hard part can be figuring out what's important and what's not, but remember that a real person is going to read this. Think of it as walking me through what you did and explaining it as you go. Also, if something is explained in the methods or results section, no need to copy that explanation into the details section. However, you might have summarized something in the results section (for example, that diagnostic plots looked okay) but more details might be needed in this section to explain why.
+
+## What if I can't decide what to do?
+
+For some questions, there may be several reasonable ways of answering the question. What matters to me is your thinking process and your reasoning, not really which choice you make. So if you find yourself waffling between a couple options, tell me a little about why your waffling, and then just pick one and make the case for that particular choice.
+
+# Part 1: Leukocyte count and smoking
+
+Leukocyte count is known to associated with the risk of heart disease. Blood lipid profile, a major risk factor of cardiovascular disease, is known to be associated with leukocyte count, but it remains to be determined how this association is affected by other factors including lifestyle and age. This data set is from 500 Japanese middle-aged men (30-65 years old) who had received health checkup examinations.
+
+Variables of interest:
+
+-   LC: Leukocyte count
+-   TG: Triglycerides (part of the blood lipid profile)
+-   Smoking: (None, Heavy, Light)
+
+Specific questions of interest:
+
+1)  How does leukocyte count depend on the triglyceride value?
+2)  How does leukocyte count depend on the smoking status?
+3)  How is the relationship between leukocyte count and the triglyceride value affected by the smoking status?
+
+```{r}
+#| include: false
+# https://doi.org/10.1371/journal.pone.0281185
+```
+
+```{r}
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/leukocytes.csv") |>
+  mutate(Smoking = fct_relevel(Smoking, c("None", "Light", "Heavy")))
+```
+
+# Part 2: Badminton Exercise
+
+A new training technique, French Contrast Method (FCM) is thought to increase explosive power and its endurance in youth badminton athletes. This study enrolled 20 young athletes, and assigned 10 to the FCM training and 10 to the traditional training, called Complex Training (CT). Their power and endurance was tested both before doing the training for two weeks and after. We'll focus on one particular measurement, the countermovement jump (CMJ) score.
+
+Variables of interest:
+
+-   Group (FCM or CT)
+-   pre_CMJ: their countermovement jump score before the training
+-   post_CMJ: their countermovement jump score after the training
+
+Specific questions of interest:
+
+1)  In each of the two groups separately, how much did the average score increase?
+2)  Does the amount of the average increase depend on the group, and if so, by how much?
+3)  What should a young athlete who trained with CMJ expect to happen to them?
+
+```{r}
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/badminton.csv")
+```
+
+# Part 3: Shrimp Feeding
+
+The rockpool prawn is a species of shrimp found in the Northeast Atlantic, Mediterranean, Black Sea, and, more recently, the Baltic Sea. It plays an important ecological role by both foraging on various food sources, and in turn, being consumed by predators. It feeds on a wide array of plants and animal taxa. This study examined how their feeding habits change with temperature, and in particular, tested the hypothesis their diet shifts to more plants (and fewer animals) at warmer temperatures.
+
+In the subset of the study we'll examine, 48 shrimp were collected and put in separate tanks. Each tank was randomized to one of six treatments, the combination of three temperature levels (15, 20, 25) and two diets, 1) algae (a plant) and amphipods (an animal), and 2) algae (plant) only (as a control group).
+
+The variables we'll use are
+
+-   Diet: which diet the shrimp was given, Algae only, or Algae with Amphipods
+    -   there was also a Amphipod only diet; we're ignoring that in our analyses
+-   Temperature: which temperature the water was (15, 20, 25)
+-   Algae: how much Algae the shrimp ate
+
+The main question of interest is does the diet shift to more plants (and fewer animals) at warmer temperatures? We'll look at this in two ways:
+
+1)  Considering only the group that got both, how did the amount of algae eaten change with temperature?
+2)  When compared to the control group, how did the amount of algae eaten change with temperature?
+
+```{r}
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/shrimp.csv") |>
+  # we're ignoring this part of the study in our analyses
+  filter(Diet != "Amphipod") 
+d1 <- d |> filter(Diet=="Algae + Amphipod")
+```
+
+# Part 4: Volleyball Concussions (Part One)
+
+Volleyball is an under-researched sport, particularly in relation to risk factors for head impacts and sports-related concussion. This study aimed to estimate the self-reported lifetime prevalence of SRC, and associations between SRC and age, gender, and playing league.
+
+We'll divide this into two parts; here we'll investigate gender and playing league.
+
+Variables of interest are:
+
+-   Concussion (Yes, No), self-reported
+-   Gender (Male, Female)
+-   Level: the playing league (HS/Univ, Amateur, Pro)
+
+Specific questions of interest are:
+
+1)  What is the overall prevalence of self-reported concussions?
+2)  How does this differ by gender?
+3)  How does this differ by playing league?
+
+```{r}
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/volleyball.csv") |> 
+  mutate(Concussion=factor(Concussion))
+```
+
+# Part 5: Volleyball Concussions (Part Two)
+
+For this part we'll continue our investigation into volleyball concussions.
+
+Variables of interest are:
+
+-   Concussion (Yes, No), self-reported
+-   Age (in years)
+-   Level: the playing league (HS/Univ, Amateur, Pro)
+
+Specific questions of interest are:
+
+-   How does the prevalence of concussions differ by age?
+    -   Be sure to report this in terms of proportions that the reader can easily understand.
+-   How does this relationship depend on the playing league?
+
+```{r}
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/volleyball.csv") |> 
+  mutate(Concussion=factor(Concussion))
+```
