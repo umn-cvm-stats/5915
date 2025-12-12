@@ -28,7 +28,6 @@ conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 
 # Instructions
 
-
 ## ***Expectations of Academic Integrity***
 
 *You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or bot) online (ie, writing a question on a help site or ChatGPT). If this isn't clear, please ask.*
@@ -99,7 +98,7 @@ Specific questions of interest:
 
 1)  In each of the two groups separately, how much did the average score increase?
 2)  Does the amount of the average increase depend on the group, and if so, by how much?
-3)  What should a young athlete who trained with CMJ expect to happen to them?
+3)  What should a young athlete who trained with FCM expect to happen to them?
 
 ```{r}
 d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/badminton.csv")
@@ -165,9 +164,8 @@ Variables of interest are:
 
 Specific questions of interest are:
 
--   How does the prevalence of concussions differ by age?
-    -   Be sure to report this in terms of proportions that the reader can easily understand.
--   How does this relationship depend on the playing league?
+1)  How does the prevalence of concussions differ by age? - Be sure to report this in terms of proportions that the reader can easily understand.
+2)  How does this relationship depend on the playing league?
 
 ```{r}
 d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2025/data/volleyball.csv") |> 
