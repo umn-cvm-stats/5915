@@ -13,22 +13,22 @@ engine: knitr
 
 Aaron Rendahl, PhD in Statistics (2008, University of Minnesota)
 
--   Manager of Statistical Consulting Center, in UMN School of Statistics 2008--2017
-    -   Collaborated with many CVM and St. Paul researchers in that role
--   CVM Faculty since 2017, role roughly half collaborating with researchers and half teaching.
--   Future? In many ways, this is the perfect job for me.
+- Manager of Statistical Consulting Center, in UMN School of Statistics 2008--2017
+  - Collaborated with many CVM and St. Paul researchers in that role
+- CVM Faculty since 2017, role roughly half collaborating with researchers and half teaching.
+- Future? In many ways, this is the perfect job for me.
 
 ## Getting to know the course
 
 [Course Information and Policies](syllabus.html){target="_blank"}
 
-Grading may be unique:
+Grading may be unique; with the small number of students I'm going to try assess and grading collaboratively.
 
--   For formative assignments (during semester), you should expect to have to revisit your work for full credit. These include regular homework assignments (biweekly) and quizzes (monthly).
+- I will provide weekly assignments for you to work on. Sometimes I may ask you to upload your work to Canvas, other times I may ask you to prepare to discuss it with me, and other times it may just be work for you to do on your own for your own learning.
 
--   There will also be monthly one-on-one meetings with me (the instructor). These will be a chance for us to get to know each other better, and for you to demonstrate the ability to talk about statistical ideas in conversation with another scientist.
+- We will meet bi-weekly (or more often, if needed) to discuss the assignments. I will make it clear what these discussions will be about. These will be a chance for us to get to know each other better, and for you to demonstrate the ability to talk about statistical ideas in conversation with another scientist.
 
--   Summative assignments (after the semester) include a final quiz and a final take-home exam of several analyses. There is no opportunity to revisit your work.
+- At the end of the semester, there will be a final take-home exam of several analyses, and a final one-on-one meeting with final discussion topics, including the analyses you did.
 
 ## Getting to know you
 
@@ -43,6 +43,6 @@ Please share your preferred name, your gender pronouns, and something about:
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
 
--   [Back to site](week01b.qmd)
--   [Next Slides](week01c_slides.html)
+- [Back to site](week01b.qmd)
+- [Next Slides](week01c_slides.html)
 :::

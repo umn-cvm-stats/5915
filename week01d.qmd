@@ -13,40 +13,31 @@ format-links:
 engine: knitr
 ---
 
-## Discussion about Study Types
-
-::: incremental
--   Share an example of sample vs population. Was there random sampling?
--   Share an example of an observational study and of an experimental study.
-    -   For the experimental study, was there random assignment?
-    -   How does this distinction affect the study conclusions?
--   What makes a study more exploratory or more confirmatory?
-    -   How does this distinction affect the study conclusions?
-:::
-
 ## Finding the right tool for the right job
 
 [Link to Prezi Slides](https://prezi.com/view/iUf4QCy5TTqy6TYUadoq)
+
+[Link to Video and Script](http://users.stat.umn.edu/~rend0020/TheStatisticalToolbox/)
 
 We need the analysis to be appropriate in three ways. It needs to match the question, the design, and the data. We'll explore three questions that will help us choose an appropriate analysis.
 
 ## Three big questions:
 
--   What variables, and what relationships between them, are we interested in?
--   How was the study designed? Are the data points independent?
--   What type of data are these variables?
+- What variables, and what relationships between them, are we interested in?
+- How was the study designed? Are the data points independent?
+- What type of data are these variables?
 
 ## What variables, and what relationships, are we interested in?
 
 One variable:
 
--   Want to describe it by itself, not in relationship to others
+- Want to describe it by itself, not in relationship to others
 
 Two (or more) variables:
 
--   Interest in association/correlation
--   One (only) is a "response"; others are "predictors"
--   More than one "response", at least one "predictor"
+- Interest in association/correlation
+- One (only) is a "response"; others are "predictors"
+- More than one "response", at least one "predictor"
 
 ## How was the study designed?
 
@@ -56,9 +47,9 @@ Paired data (the only type of non-independent data we'll see)
 
 Multiple levels of units
 
--   Repeated Measures
--   Split-Plot Designs
--   Other more complex designs
+- Repeated Measures
+- Split-Plot Designs
+- Other more complex designs
 
 Spatial/Temporal relationships
 
@@ -66,18 +57,18 @@ Spatial/Temporal relationships
 
 Continuous
 
--   Normally distributed (within group/after fitting regression)
--   Normally distributed if transformed (eg with a log)
--   Count data
--   Some other distribution (rare, but possible)
--   No particular distribution, due to skew or outliers or...
--   Censored Data
+- Normally distributed (within group/after fitting regression)
+- Normally distributed if transformed (eg with a log)
+- Count data
+- Some other distribution (rare, but possible)
+- No particular distribution, due to skew or outliers or...
+- Censored Data
 
 Categorical
 
--   Binary
--   Ordinal
--   Nominal
+- Binary
+- Ordinal
+- Nominal
 
 ## One variable
 
@@ -85,30 +76,30 @@ Want to describe just this variable, not in a relationship with any other
 
 If independent:
 
--   If normal, **mean/SD, CI to describe mean**
--   Other continuous, **median/range/percentiles**
--   Categorical data, **counts and percents**
+- If normal, **mean/SD, CI to describe mean**
+- Other continuous, **median/range/percentiles**
+- Categorical data, **counts and percents**
 
 If not independent:
 
--   Stratified/Clustered Survey data methods
--   Otherwise fairly rare, methods depend on circumstances
+- Stratified/Clustered Survey data methods
+- Otherwise fairly rare, methods depend on circumstances
 
 ## Two (or more) variables, no predictor/response role
 
 If independent and two variables:
 
--   Normal data: **Pearson's correlation**
--   Other continuous data: **Spearman (or Kendall) correlation**
--   Categorical data: **proportion tests, Chi-squared tests**, or agreement tests
+- Normal data: **Pearson's correlation**
+- Other continuous data: **Spearman (or Kendall) correlation**
+- Categorical data: **proportion tests, Chi-squared tests**, or agreement tests
 
 If independent and more than two variables, and continuous:
 
--   "Dimension reduction" methods: Factor Analysis, Principal Components, Multidimensional Scaling, Cluster Analysis
+- "Dimension reduction" methods: Factor Analysis, Principal Components, Multidimensional Scaling, Cluster Analysis
 
 If not independent:
 
--   Rare and complex, depends on circumstances, most commonly, simplify to independent parts.
+- Rare and complex, depends on circumstances, most commonly, simplify to independent parts.
 
 ## Two (or more) variables, with two (or more) responses
 
@@ -116,9 +107,9 @@ If independent, responses roughly normal
 
 Multivariate regression/ANOVA (MANOVA):
 
--   Fits several responses simultaneously
--   Better than univariate especially when responses are correlated
--   Sometimes this is used for repeated measures, now mixed models more common though
+- Fits several responses simultaneously
+- Better than univariate especially when responses are correlated
+- Sometimes this is used for repeated measures, now mixed models more common though
 
 If not independent or responses not normal, this is rare and complex, depends on circumstances; most commonly, simplify to independent parts.
 
@@ -126,19 +117,19 @@ If not independent or responses not normal, this is rare and complex, depends on
 
 If response normally distributed, or follows some distribution that can be modeled:
 
--   **t-tests, Linear model** (if normal); use **slope** to characterize relationship
--   Generalized linear model (if not normal)
-    -   Poisson model (for count data)
-    -   **Binomial model** (for binary data); use **odds ratio** to characterize relationship
-    -   Multinomial model (for categorical data)
+- **t-tests, Linear model** (if normal); use **slope** to characterize relationship
+- Generalized linear model (if not normal)
+  - Poisson model (for count data)
+  - **Binomial model** (for binary data); use **odds ratio** to characterize relationship
+  - Multinomial model (for categorical data)
 
 ------------------------------------------------------------------------
 
 Terminology:
 
--   If predictor(s) continuous, often called "**regression**"
--   If predictor(s) categorical, and normal response, often called "**ANOVA**"
--   If combination, can be called **ANCOVA or regression with multiple slopes**
+- If predictor(s) continuous, often called "**regression**"
+- If predictor(s) categorical, and normal response, often called "**ANOVA**"
+- If combination, can be called **ANCOVA or regression with multiple slopes**
 
 ------------------------------------------------------------------------
 
@@ -146,29 +137,29 @@ Do need to check that modeling is appropriate...
 
 Theoretical "assumptions" include:
 
--   independent observations
--   linear relationship
--   equal variance
+- independent observations
+- linear relationship
+- equal variance
 
 If response doesn't meet "assumptions" or follow a distribution we can model:
 
--   Non-parametric tests, usually for simple designs only
--   "machine-learning" methods, ie random forests
+- Non-parametric tests, usually for simple designs only
+- "machine-learning" methods, ie random forests
 
 ## More on "assumptions"... {.smaller}
 
 Independent:
 
--   If data points not independent (say, due to multiple levels of units), need a "mixed model" or "GEE".
+- If data points not independent (say, due to multiple levels of units), need a "mixed model" or "GEE".
 
 Linear:
 
--   The modeled relationship between the response and continuous predictors needs to be linear; if not, need to add curvature (quadratic, splines)
+- The modeled relationship between the response and continuous predictors needs to be linear; if not, need to add curvature (quadratic, splines)
 
 Variance: each model has a predefined variance relationship
 
--   for normal, equal variance (around predicted mean)
--   for logistic, poisson, etc, defined by model
+- for normal, equal variance (around predicted mean)
+- for logistic, poisson, etc, defined by model
 
 Can modify variance structure of model to allow for unequal variance or over/under-dispersion (variance proportional to predefined variance)
 
@@ -178,17 +169,17 @@ For censored data, need "Survival Analysis" methods:
 
 For one response variable, several predictor variables
 
--   Response variable is possibly censored time to an event
--   Predictor variables can be continuous or categorical
+- Response variable is possibly censored time to an event
+- Predictor variables can be continuous or categorical
 
 Fit a "survival curve" (Kaplan-Meier curve)
 
--   For a single categorical predictor, can fit a curve for each level and test if different
--   For continuous or multiple predictors, can fit a Cox "proportional-hazards model."
+- For a single categorical predictor, can fit a curve for each level and test if different
+- For continuous or multiple predictors, can fit a Cox "proportional-hazards model."
 
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
 
--   [Back to site](week01d.qmd)
--   [Next slides](week01e_slides.html)
+- [Back to site](week01d.qmd)
+- [Next slides](week01e_slides.html)
 :::
