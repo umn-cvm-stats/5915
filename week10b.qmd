@@ -176,11 +176,11 @@ model_anova(m3)
 
 ### Take home
 
--   when a linear fit isn't appropriate, add curvature to the model
+- when a linear fit isn't appropriate, add curvature to the model
 
--   preferred to use a *spline* over a polynomial
+- preferred to use a *spline* over a polynomial
 
--   though if do use a polynomial, prefer to use `poly` over doing it by hand
+- though if do use a polynomial, prefer to use `poly` over doing it by hand
 
 ## Horse Data
 
@@ -202,11 +202,11 @@ ggplot(horse, aes(x=year_raced, y=life_starts)) + geom_point() +
 
 We'd fit a linear model for this yesterday; that model was good for some purposes.
 
--   characterized overall relationship between the variables well (ie, the slope).
+- characterized overall relationship between the variables well (ie, the slope).
 
 However, for specific mean estimates and/or predicted values for small values, it did poorly.
 
--   one issue was that predicted a negative value for horses with one year raced!
+- one issue was that predicted a negative value for horses with one year raced!
 
 ```{r}
 horsem_linear <- lm(life_starts ~ year_raced, data=horse)
@@ -271,11 +271,11 @@ diag_plots(horsem_ns3)
 
 Other options:
 
--   allow the variance to change too (that is beyond the scope of this class)
+- allow the variance to change too (that is beyond the scope of this class)
 
--   do a simpler analysis, for each `year_raced` value separately
+- do a simpler analysis, for each `year_raced` value separately
 
-    -   we can do that here because this variable is discrete, otherwise we might categorize it manually.
+  - we can do that here because this variable is discrete, otherwise we might categorize it manually.
 
 ```{r}
 horse |> summarize(n=n(), mean=mean(life_starts), sd=sd(life_starts),
@@ -291,9 +291,9 @@ Do the simplest analysis that answers your scientific question.
 
 Here's a (modified) version of a data set with daily air quality measurements in New York, May to September 1973.
 
--   full version has some days with exceptionally high ozone, I've removed them (gasp!) to keep our focus on the potential non-linearity
+- full version has some days with exceptionally high ozone, I've removed them (gasp!) to keep our focus on the potential non-linearity
 
--   consider assumptions, especially independence...!
+- consider assumptions, especially independence...!
 
 How does Ozone depend on Temperature?
 

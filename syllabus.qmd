@@ -10,7 +10,7 @@ editor: visual
 Essential Statistics for Life Sciences\
 CMB/VMED 5915\
 University of Minnesota College of Veterinary Medicine\
-Fall 2025
+Fall 2026
 
 T/Th 10:30am -- 11:50am\
 215 [Veterinary Science](https://campusmaps.umn.edu/veterinary-science){target="_blank"}
@@ -21,13 +21,11 @@ Zoom link: See email or Google calendar.
 
 **Instructor:** Aaron Rendahl, PhD
 
--   Associate Professor of Statistics and Informatics\
-    Department of Veterinary and Biomedical Sciences\
-    College of Veterinary Medicine
--   [rend0020\@umn.edu](mailto:rend0020@umn.edu)
--   Office hours: T 12:00 -- 2:00; W 1:00 -- 3:00, 300A VetSci or Zoom, as arranged (except for weeks with one-on-one meetings)
-
-I am also available by appointment and asynchronously by email.
+- Associate Professor of Statistics and Informatics\
+  Department of Veterinary and Biomedical Sciences\
+  College of Veterinary Medicine
+- [rend0020\@umn.edu](mailto:rend0020@umn.edu)
+- Office hours: as arranged by appointment, or asynchronously by email.
 
 ## Course Information
 
@@ -49,11 +47,11 @@ Classes will include general instruction and background information, detailed ex
 
 Topics will include:
 
--   Descriptive statistics and exploratory graphics
--   Understanding statistical inference and interpreting p-values and confidence intervals.
--   One and two sample inference, including t-tests, proportion tests, and non-parametric alternatives
--   Linear regression, including the effects of confounders
--   ANOVA methods, including pairwise comparisons and multiple comparisons
+- Descriptive statistics and exploratory graphics
+- Understanding statistical inference and interpreting p-values and confidence intervals.
+- One and two sample inference, including t-tests, proportion tests, and non-parametric alternatives
+- Linear regression, including the effects of confounders
+- ANOVA methods, including pairwise comparisons and multiple comparisons
 
 ## Course goals and objectives:
 
@@ -61,20 +59,20 @@ The goal of this course is to familiarize the students with the essential statis
 
 Students who complete this course should be able to:
 
--   Interpret statistical results, both in published papers and in computer output, especially concerning p-values and confidence intervals.
--   Use statistical software to perform basic statistical analyses and know when each is appropriate, including:
-    -   one and two sample t-tests, both paired and independent
-    -   one and two sample tests for proportions, including the chi-squared test
-    -   one and two-sample non-parametric tests
-    -   correlation analyses
-    -   one and two-way ANOVA, including pairwise comparisons and multiple comparisons
-    -   univariate and multiple linear regression, including interpreting interactions
+- Interpret statistical results, both in published papers and in computer output, especially concerning p-values and confidence intervals.
+- Use statistical software to perform basic statistical analyses and know when each is appropriate, including:
+  - one and two sample t-tests, both paired and independent
+  - one and two sample tests for proportions, including the chi-squared test
+  - one and two-sample non-parametric tests
+  - correlation analyses
+  - one and two-way ANOVA, including pairwise comparisons and multiple comparisons
+  - univariate and multiple linear regression, including interpreting interactions
 
 ## Student Learning Outcomes
 
--   Can locate and critically evaluate information
--   Have mastered a body of knowledge and a mode of inquiry
--   Can communicate effectively
+- Can locate and critically evaluate information
+- Have mastered a body of knowledge and a mode of inquiry
+- Can communicate effectively
 
 **Related coursework and assignments:** Weekly written assignments will ask the student to reflect on the material covered and apply that knowledge to perform analyses and evaluate literature in the field. Assignments will be assessed by the instructor. Additionally, regular quizzes will check for mastery of concepts and ability to communicate what they have learned.
 
@@ -82,29 +80,29 @@ Students who complete this course should be able to:
 
 Class attendance is strongly recommended, as a major part of this course will be in class discussion and examples, and we will be depending on you to bring your point of view and examples of how these ideas and techniques are used in your area. However, sometimes life can get in the way of attending class; see below for some examples. As possible, please inform me if you are unable to attend prior to class. I will work with you individually to make sure you have the learning opportunities you need to be successful.
 
--   **Clinical responsibilities, research needs, or conference travel:** While I expect you to schedule your clinical and research responsibilities at other times as is possible, you may have a time-sensitive need to collect data or do lab work, or are traveling for a conference.
+- **Clinical responsibilities, research needs, or conference travel:** While I expect you to schedule your clinical and research responsibilities at other times as is possible, you may have a time-sensitive need to collect data or do lab work, or are traveling for a conference.
 
--   **Illness:** If you have any symptoms (not just COVID!) or are in quarantine, don't come! We learned during the pandemic how helpful this is in reducing the spread of more common illnesses as well as COVID.
+- **Illness:** If you have any symptoms (not just COVID!) or are in quarantine, don't come! We learned during the pandemic how helpful this is in reducing the spread of more common illnesses as well as COVID.
 
--   **Religious observances:** See calendar and details on University policy here.
+- **Religious observances:** See calendar and details on University policy here.
 
-    -   [University Holidays and Religious Observances](https://diversity.umn.edu/holidays-and-religious-observances){target="_blank"}
+  - [University Holidays and Religious Observances](https://diversity.umn.edu/holidays-and-religious-observances){target="_blank"}
 
--   **Personal needs:** Life happens; just let me know as soon as possible.
+- **Personal needs:** Life happens; just let me know as soon as possible.
 
 ## Class Platforms and Required Materials
 
 **Website**: Class handouts, slides, and any additional materials will be posted on a class website:
 
--   [Link to CMB/VMED 5915 2025 website](http://users.stat.umn.edu/~rend0020/5915_2025/){target="_blank"}.
--   All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915_2025){target="_blank"}.
+- [Link to CMB/VMED 5915 2026 website](http://users.stat.umn.edu/~rend0020/5915_2026/){target="_blank"}.
+- All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915){target="_blank"}.
 
 **Textbooks:** We will use online and freely accessible resources, including, but not limited to these two excellent texts:
 
--   [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"}, First Edition, by Mine Çetinkaya-Rundel and Johanna Hardin.\
--   [Modern Data Science with R, 3rd edition](https://mdsr-book.github.io/mdsr3e){target="_blank"}, by Ben Baumer, Daniel Kaplan, and Nick Horton
+- [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"}, First Edition, by Mine Çetinkaya-Rundel and Johanna Hardin.\
+- [Modern Data Science with R, 3rd edition](https://mdsr-book.github.io/mdsr3e){target="_blank"}, by Ben Baumer, Daniel Kaplan, and Nick Horton
 
-**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.5.1 and Rstudio version 2025.05.1. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article from the `umncvmstats` package to get started.
+**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.6.1 and Rstudio version 2026.08.2. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article from the `umncvmstats` package to get started.
 
 **Canvas:** Quizzes and assignments will be listed in Canvas, and we will use the Canvas gradebook. Course content will be on the website, not in Canvas, except for class recordings.
 
@@ -118,51 +116,47 @@ We will have two types of assignments: formative (during the semester) and summa
 
 ### Within-semester assignments
 
--   **Homework:** There will be 6 bi-weekly homework assignments. This will include reflection and questions on the topics presented the previous week, data analyses and computing work, interpretation of output from statistical software or from published articles, and sometimes reading and reflecting on selections from specified articles and texts to prepare for the next week.
-    -   Any homework assignment not done to the student's satisfaction may be reworked. To do so, you must complete the work within one week of getting the original feedback, or arrange for more time with the instructor.
-    -   If after the resubmission you feel you now understand the material even further, you may further improve your grade by contacting me (Aaron) for personalized guidelines based on your previous understanding. I will usually request either an in-person conversation about the material and/or give you a new version of the assignment for you to demonstrate your understanding. The deadline for completing all followup work is Dec 2 for HW 1-5 and Dec 16 for HW 6.
-    -   You should be prepared to explain any of your work to the instructor in a one-on-one meeting. Grades will depend not only on your initial work but also on your ability to explain that work. I will give you an initial grade based on your written work, but may raise or lower it based on followup conversation in our next one-on-one meeting.
-    -   Homework assignments will be graded with a numerical grade, as follows.
-        -   5: outstanding understanding and quality of work, we may have some comments, so look them over, but nothing we'd like you to respond to.
-        -   4.5: good understanding and quality of work, with only a minor comment or fix that we want you to see and/or respond to. A short reply may be sufficient.
-        -   4: sufficient understanding and quality of work, but notable comments or fixes that we want to you to see and respond to.
-        -   3: passable understanding and quality of work, but there are serious concerns that you should follow up on. But even if you don't follow up, we'll reluctantly let you pass the course.
-        -   No score yet (technically, a 0): There's at least one thing that is wrong or shows a misunderstanding that I feel it is essential that you revisit.
--   **Quizzes:** There will be three quizzes during the semester. These will be in Canvas on your own time, and will consist of conceptual and interpretation questions only, except for basic arithmetic. My intent is that you will need no outside resources to successfully complete these quizzes. There will be a time-limit for these; please contact me if this is a concern.
-    -   Quiz grades may be improved by taking an oral quiz on a similar question; preferably, set an appointment with me within one week of receiving your grade. However, if your understanding improves later than that, the deadline for contacting me is Dec 9.
-    -   Quizzes will be graded using a 0-100 scale.
-    -   You should be prepared to explain any of your answers to the instructor in a one-on-one meeting. Grades will depend not only on your initial work but also on your ability to explain that work. I will give you an initial grade based on your written work, but may raise or lower it based on followup conversation in our next one-on-one meeting.
--   **Meetings:** There will be four one-on-one meetings with the instructor to assess your ability to verbally communicate about statistics with a fellow scientist.
-    -   Meetings will be graded on the following; the score will be determined in conversation at the end of the meeting and you may choose to revisit the areas of concern in a future meeting to improve your score.
-        -   5: excellent understanding and ability to communicate. Only minor concerns.
-        -   4: sufficient understanding and ability to communicate, but at least one concern that I'd prefer you to revisit.
-        -   3: passable understanding and ability to communicate, but there are serious concerns that you should follow up on. But even if you don't follow up, we'll reluctantly let you pass the course.
-        -   No score yet (technically, a 0): There's at least one thing that is wrong or shows a misunderstanding that I feel it is essential that you revisit.
-    -   Meetings may also be used to follow up on any concerns I have about your understanding from your written assignments and quizzes.
+- **Homework:** There will be 6 bi-weekly homework assignments. This will include reflection and questions on the topics presented the previous week, data analyses and computing work, interpretation of output from statistical software or from published articles, and sometimes reading and reflecting on selections from specified articles and texts to prepare for the next week.
+  - Any homework assignment not done to the student's satisfaction may be reworked. To do so, you must complete the work within one week of getting the original feedback, or arrange for more time with the instructor.
+  - If after the resubmission you feel you now understand the material even further, you may further improve your grade by contacting me (Aaron) for personalized guidelines based on your previous understanding. I will usually request either an in-person conversation about the material and/or give you a new version of the assignment for you to demonstrate your understanding. The deadline for completing all followup work is Dec 2 for HW 1-5 and Dec 16 for HW 6.
+  - You should be prepared to explain any of your work to the instructor in a one-on-one meeting. Grades will depend not only on your initial work but also on your ability to explain that work. I will give you an initial grade based on your written work, but may raise or lower it based on followup conversation in our next one-on-one meeting.
+  - Homework assignments will be graded with a numerical grade, as follows.
+    - 5: outstanding understanding and quality of work, we may have some comments, so look them over, but nothing we'd like you to respond to.
+    - 4.5: good understanding and quality of work, with only a minor comment or fix that we want you to see and/or respond to. A short reply may be sufficient.
+    - 4: sufficient understanding and quality of work, but notable comments or fixes that we want to you to see and respond to.
+    - 3: passable understanding and quality of work, but there are serious concerns that you should follow up on. But even if you don't follow up, we'll reluctantly let you pass the course.
+    - No score yet (technically, a 0): There's at least one thing that is wrong or shows a misunderstanding that I feel it is essential that you revisit.
+- **Meetings:** There will be four one-on-one meetings with the instructor to assess your ability to verbally communicate about statistics with a fellow scientist.
+  - Meetings will be graded on the following; the score will be determined in conversation at the end of the meeting and you may choose to revisit the areas of concern in a future meeting to improve your score.
+    - A: excellent understanding and ability to communicate. Only minor concerns.
+    - B: sufficient understanding and ability to communicate, but at least one concern that I'd prefer you to revisit.
+    - C: passable understanding and ability to communicate, but there are serious concerns that you should follow up on. But even if you don't follow up, we'll reluctantly let you pass the course.
+    - No score yet: There's at least one thing that is wrong or shows a misunderstanding that I feel it is essential that you revisit.
+  - Meetings may also be used to follow up on any concerns I have about your understanding from your written assignments and quizzes.
 
 ### Post-semester assignments
 
 These are summative assignments and there will be no opportunity to resubmit your work. It is my goal, though, for you to understand ahead of time exactly what is expected so you can best share what you will have learned.
 
--   **Final Quiz.** A final quiz, similar to the within-semester quizzes, but cumulative. This will be graded on a 0-100 scale.
+- **Final Meeting.** A final quiz, similar to the within-semester quizzes, but cumulative. This will be graded on a 0-100 scale.
 
--   **Final Exam.** The final exam will consist of five data analyses which will draw on all your knowledge from the semester. This will be take-home and open-book, including static internet sources. Each sub-element of the final exam will be graded on a 0-5 scale, as follows, and averaged for a final score.
+- **Final Exam.** The final exam will consist of five data analyses which will draw on all your knowledge from the semester. This will be take-home and open-book, including static internet sources. Each sub-element of the final exam will be graded on a 0-5 scale, as follows, and averaged for a final score.
 
-    -   **5:** outstanding understanding and quality of work
-    -   **4:** sufficient understanding and quality of work, but there are a few minor concerns
-    -   **3:** passable understanding and quality of work, but there are serious concerns
-    -   **2**: insufficient understanding or quality of work, but still shows some level of correct understanding
-    -   **0:** incorrect understanding or unacceptable quality of work
+  - **5:** outstanding understanding and quality of work
+  - **4:** sufficient understanding and quality of work, but there are a few minor concerns
+  - **3:** passable understanding and quality of work, but there are serious concerns
+  - **2**: insufficient understanding or quality of work, but still shows some level of correct understanding
+  - **0:** incorrect understanding or unacceptable quality of work
 
--   **Due date:** 10am on Thursday December 18, as set by [UMN Final Exam Schedule](https://onestop.umn.edu/calendar/final-exam-times){target="_blank"}.
+- **Due date:** 10am on Thursday December 18, as set by [UMN Final Exam Schedule](https://onestop.umn.edu/calendar/final-exam-times){target="_blank"}.
 
 ### Homework Expectations
 
--   **Ungraded portions:** Some portions of the homework may not be turned in or graded. These portions are intended to help you learn the material and prepare you for the portions that are turned in.
+- **Ungraded portions:** Some portions of the homework may not be turned in or graded. These portions are intended to help you learn the material and prepare you for the portions that are turned in.
 
--   **Collaborate, but submit your own work:** Students are expected to both study independently and to use the resources and personnel available to them to maximize their learning, including not only the instructor but also other faculty and fellow students. Some assignments may even specifically include interaction with other resources or individuals. All homework assignments, however, should always be in the student's own words and reflect their own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked.
+- **Collaborate, but submit your own work:** Students are expected to both study independently and to use the resources and personnel available to them to maximize their learning, including not only the instructor but also other faculty and fellow students. Some assignments may even specifically include interaction with other resources or individuals. All homework assignments, however, should always be in the student's own words and reflect their own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked.
 
--   **Due date and late assignments:** Homework will usually be assigned on Thursday and due by class time on the next Thursday. I will allow some flexibility around the due date, however, I strongly encourage you to try to finish by class on Thursday as the homework will help you be ready for class. If you need extra time, please contact the instructor by the due date. Failure to arrange for extra time will result in a maximum score of 4 for that assignment.
+- **Due date and late assignments:** Homework will usually be assigned on Thursday and due by class time on the next Thursday. I will allow some flexibility around the due date, however, I strongly encourage you to try to finish by class on Thursday as the homework will help you be ready for class. If you need extra time, please contact the instructor by the due date. Failure to arrange for extra time will result in a maximum score of 4 for that assignment.
 
 ### Final Grade Computations
 
@@ -170,19 +164,19 @@ To pass the course, all homeworks and meetings must each score at least a 3 and 
 
 Assuming that requirement is met, the final grade will be computed using a weighted average as follows:
 
--   Homework: 30% (5% each)
--   Quizzes: 15% (5% each)
--   Meetings: 20% (5% each)
--   Final Quiz: 10%
--   Final Analyses: 25%
+- Homework: 30% (5% each)
+- Quizzes: 15% (5% each)
+- Meetings: 20% (5% each)
+- Final Quiz: 10%
+- Final Analyses: 25%
 
 The letter grade will be determined using the default Canvas grading scheme:
 
--   A 100% to 94% ; A- \< 94% to 90%
--   B+ \< 90% to 87% ; B \< 87% to 84% ; B- \< 84% to 80%
--   C+ \< 80% to 77% ; C \< 77% to 74% ; C- \< 74% to 70%
--   D+ \< 70% to 67% ; D \< 67% to 64% ; D- \< 64% to 61%
--   F \< 61% to 0%
+- A 100% to 94% ; A- \< 94% to 90%
+- B+ \< 90% to 87% ; B \< 87% to 84% ; B- \< 84% to 80%
+- C+ \< 80% to 77% ; C \< 77% to 74% ; C- \< 74% to 70%
+- D+ \< 70% to 67% ; D \< 67% to 64% ; D- \< 64% to 61%
+- F \< 61% to 0%
 
 Students should be aware that because you can rework the assessments during the semester, it will be easier to get higher scores on them than the assessments at the end of the semester. Plan accordingly.
 
@@ -246,31 +240,31 @@ For immediate assistance, call the U of M Crisis Line (612) 301-4673 or text "UM
 
 The following UMN policies apply to this course:
 
--   [Teaching and Learning: Instructor and Unit Responsibilities](https://policy.umn.edu/education/instructorresp){target="_blank"}
+- [Teaching and Learning: Instructor and Unit Responsibilities](https://policy.umn.edu/education/instructorresp){target="_blank"}
 
--   [Teaching and Learning: Student Responsibilities](https://policy.umn.edu/education/studentresp){target="_blank"}
+- [Teaching and Learning: Student Responsibilities](https://policy.umn.edu/education/studentresp){target="_blank"}
 
--   [Additional Syllabus Policy Statements](https://policy.umn.edu/education/syllabusrequirements-appa){target="_blank"}
+- [Additional Syllabus Policy Statements](https://policy.umn.edu/education/syllabusrequirements-appa){target="_blank"}
 
-    -   Education & Student Life Policies
-        -   See the online [Policy Library](https://policy.umn.edu/education?source=front){target="_blank"}
-    -   Student Conduct Code
-        -   See Board of Regents Policy: [Student Conduct Code](https://regents.umn.edu/sites/regents.umn.edu/files/2022-07/policy_student_conduct_code.pdf){target="_blank"} \[pdf\]
-    -   Use of Personal Electronic Devices in the Classroom
-    -   Scholastic Dishonesty
-        -   Additional guidelines and resources can be found through the [Office for Community Standards](https://communitystandards.umn.edu/avoid-violations/avoiding-scholastic-dishonesty){target="_blank"} and the [Center for Educational Innovation](https://docs.google.com/document/d/1oDijgUkSX1zTD55nx3j6XxIelNV3d-rImEPjo3lc2bI/edit?usp=sharing){target="_blank"}.
-    -   Makeup Work for Legitimate Absences
-        -   See Administrative Policy: [Makeup Work for Legitimate Absences](https://policy.umn.edu/education/makeupwork){target="_blank"}
-    -   Appropriate Student Use of Class Notes and Course Materials
-    -   University Grading Scales
-        -   See Administrative Policy: [Grading and Transcripts](https://policy.umn.edu/education/gradingtranscripts){target="_blank"}
-    -   Sexual Harassment, Sexual Assault, Stalking and Relationship Violence
-        -   See Administrative Policy: [Sexual Harassment, Sexual Assault, Stalking and Relationship Violence](https://policy.umn.edu/hr/sexharassassault){target="_blank"}
-    -   Equity, Diversity, Equal Opportunity, and Affirmative Action
-        -   See Board of Regents Policy: [Equity, Diversity, Equal Opportunity and Affirmative Action](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_equity_diversity_equal_opportunity_and_affirmative_action.pdf){target="_blank"} \[pdf\] and Administrative Policy: [Discrimination](https://policy.umn.edu/hr/discrimination){target="_blank"}
-    -   Academic Freedom and Responsibility
-        -   See Board of Regents Policy: [Academic Freedom and Responsibility](https://regents.umn.edu/sites/regents.umn.edu/files/2024-05/policy_academic_freedom_and_responsibility.pdf){target="_blank"} \[pdf\]
+  - Education & Student Life Policies
+    - See the online [Policy Library](https://policy.umn.edu/education?source=front){target="_blank"}
+  - Student Conduct Code
+    - See Board of Regents Policy: [Student Conduct Code](https://regents.umn.edu/sites/regents.umn.edu/files/2022-07/policy_student_conduct_code.pdf){target="_blank"} \[pdf\]
+  - Use of Personal Electronic Devices in the Classroom
+  - Scholastic Dishonesty
+    - Additional guidelines and resources can be found through the [Office for Community Standards](https://communitystandards.umn.edu/avoid-violations/avoiding-scholastic-dishonesty){target="_blank"} and the [Center for Educational Innovation](https://docs.google.com/document/d/1oDijgUkSX1zTD55nx3j6XxIelNV3d-rImEPjo3lc2bI/edit?usp=sharing){target="_blank"}.
+  - Makeup Work for Legitimate Absences
+    - See Administrative Policy: [Makeup Work for Legitimate Absences](https://policy.umn.edu/education/makeupwork){target="_blank"}
+  - Appropriate Student Use of Class Notes and Course Materials
+  - University Grading Scales
+    - See Administrative Policy: [Grading and Transcripts](https://policy.umn.edu/education/gradingtranscripts){target="_blank"}
+  - Sexual Harassment, Sexual Assault, Stalking and Relationship Violence
+    - See Administrative Policy: [Sexual Harassment, Sexual Assault, Stalking and Relationship Violence](https://policy.umn.edu/hr/sexharassassault){target="_blank"}
+  - Equity, Diversity, Equal Opportunity, and Affirmative Action
+    - See Board of Regents Policy: [Equity, Diversity, Equal Opportunity and Affirmative Action](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_equity_diversity_equal_opportunity_and_affirmative_action.pdf){target="_blank"} \[pdf\] and Administrative Policy: [Discrimination](https://policy.umn.edu/hr/discrimination){target="_blank"}
+  - Academic Freedom and Responsibility
+    - See Board of Regents Policy: [Academic Freedom and Responsibility](https://regents.umn.edu/sites/regents.umn.edu/files/2024-05/policy_academic_freedom_and_responsibility.pdf){target="_blank"} \[pdf\]
 
--   [CVM Social Media Policy](https://drive.google.com/file/d/1NRfIegGulGph_VEP0FiLLMDpafihrjvj/view){target="_blank"}
+- [CVM Social Media Policy](https://drive.google.com/file/d/1NRfIegGulGph_VEP0FiLLMDpafihrjvj/view){target="_blank"}
 
--   [CVM Honor and Behavioral Conduct Code](https://drive.google.com/file/d/1WlP73WuT3Dv-citzR6eS6rVHsq-gULfk/view){target="_blank"}
+- [CVM Honor and Behavioral Conduct Code](https://drive.google.com/file/d/1WlP73WuT3Dv-citzR6eS6rVHsq-gULfk/view){target="_blank"}

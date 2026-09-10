@@ -35,30 +35,30 @@ Under the Tools menu, select Global Options.
 
 For "General" (on the left side), and Basic (on the top):
 
--   Unselect "Restore .RData into workspace at startup"
--   "Save workspace to .RData on exit" select "Never"
+- Unselect "Restore .RData into workspace at startup"
+- "Save workspace to .RData on exit" select "Never"
 
 For “R Markdown” (on the left side),
 
--   unselect “Show output inline for all R Markdown documents”.
+- unselect “Show output inline for all R Markdown documents”.
 
 # Setting up R
 
 ## File Management
 
--   Make a folder for this class using your operating system file manager. Use only letters, numbers, and underscores for the name of this folder. For example, `VMED5915_Fall2025` .
--   Make a subfolder called "data" within it.
--   Download these files and put them in the data subfolder.
-    -   <http://www.stat.umn.edu/~rend0020/5915_data/books1.csv>
-    -   <http://www.stat.umn.edu/~rend0020/5915_data/books1.xlsx>
+- Make a folder for this class using your operating system file manager. Use only letters, numbers, and underscores for the name of this folder. For example, `VMED5915_Fall2026` .
+- Make a subfolder called "data" within it.
+- Download these files and put them in the data subfolder.
+  - <http://www.stat.umn.edu/~rend0020/5915_data/books1.csv>
+  - <http://www.stat.umn.edu/~rend0020/5915_data/books1.xlsx>
 
 ## Creating a "Project" for this Class
 
--   File \> New Project \> Existing Directory
--   Choose the directory you created for this class.
--   Close Rstudio and practice re-opening the project
--   Orientation to the panes
--   Getting help
+- File \> New Project \> Existing Directory
+- Choose the directory you created for this class.
+- Close Rstudio and practice re-opening the project
+- Orientation to the panes
+- Getting help
 
 # R Basics
 
@@ -143,12 +143,12 @@ To make a new Quarto file using our class template:
 new_assignment("yourname_HW01", "Homework 1", "Your Name")
 ```
 
--   How to execute R code from a "chunk"
+- How to execute R code from a "chunk"
 
--   How to render the file using the menu
+- How to render the file using the menu
 
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
 
--   [Back to site](week01c.qmd)
+- [Back to site](week01c.qmd)
 :::
