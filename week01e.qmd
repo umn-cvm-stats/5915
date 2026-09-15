@@ -213,7 +213,7 @@ Use `read_csv` or `read_excel`
 - for Excel, use the optional argument `sheet` to specify the sheet by name or position (default is first sheet)
 
 ```{r}
-d <- read_excel(here("data", "books2.xlsx"), skip=11)
+d <- read_excel(here("data", "books2fix.xlsx"), sheet="books", skip=11)
 ```
 
 ## Checking that it read properly {.smaller}
@@ -230,7 +230,7 @@ It didn't! `area` should be a numeric variable!
 - Use `c` to specify several possible missing values
 
 ```{r}
-d <- read_excel(here("data", "books2.xlsx"), skip=11, na="NA")
+d <- read_excel(here("data", "books2fix.xlsx"), sheet="books", skip=11, na="NA")
 ```
 
 ## Check again... {.smaller}
