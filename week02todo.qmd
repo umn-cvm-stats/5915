@@ -1,5 +1,5 @@
 ---
-title: "TODO 2: Homework 1"
+title: "TODO 2"
 format: html
 editor: visual
 ---
@@ -11,9 +11,15 @@ library(readxl)
 library(here)
 ```
 
+There are two parts here, scroll down or see links on right.
+
+- Suggested Practice and Review
+
+- Homework To Turn In
+
 # Suggested Practice and Review
 
-*These are not to be turned in; though I will ask how it went at our next meeting. Answers are available here. If this is more than feels appropriate for you, feel free to focus your efforts on the parts that are most useful for your learning.*
+*These are not to be turned in; though I will ask how it went at our next meeting. Answers are available here. If this is more than feels appropriate for you, feel free to focus your efforts on the parts that are most useful for your learning. [See (some) answers here](week02x_notes.html).*
 
 ## Review Questions
 
@@ -121,6 +127,12 @@ Here are some specific articles with accessible data files:
 - I've used the "grammar of graphics" from `ggplot` and have explained the parts I'm using, but not really given a big overview; skim through [MDSR Chapter 3](https://mdsr-book.github.io/mdsr3e/04-dataI.html){target="_blank"} to get a better idea of how the pieces fit together.
 
 - Look through [IMS Chapter 4](https://openintro-ims.netlify.app/explore-categorical){target="_blank"} (4.1 to 4.5) to see more examples of exploring categorical data. See 4.4 about pie charts particularly. While you're there peek ahead of Chapter 5 about numeric data.
+
+- See the [umncvmstats documentation](https://aaronrendahl.github.io/umncvmstats/articles) on
+
+  - [About Data](https://aaronrendahl.github.io/umncvmstats/articles/data.html), especially [working with data](https://aaronrendahl.github.io/umncvmstats/articles/data.html#working-with-data) and [a summary of useful data functions](https://aaronrendahl.github.io/umncvmstats/articles/data.html#useful-functions)
+
+  - [About Graphics](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html)
 
 # Homework To Turn In
 
