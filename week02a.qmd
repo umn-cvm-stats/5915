@@ -28,13 +28,13 @@ library(umncvmstats)
 
 ## Exploring categorical variables
 
--   What is a categorical variable?
-    -   identification
-    -   binary
-    -   ordinal
-    -   (general) categorical
--   Computing counts and percents
--   Plotting counts with bar plots
+- What is a categorical variable?
+  - identification
+  - binary
+  - ordinal
+  - (general) categorical
+- Computing counts and percents
+- Plotting counts with bar plots
 
 ## Data for today {.smaller}
 
@@ -57,11 +57,11 @@ skim(amu)
 
 ## Factors {.smaller}
 
--   assignment `<-`, pipe `|>`,
--   `mutate` makes a new variable with `newname = [expression]`
--   `factor` turns a variable into categories using the existing values
--   `fct_relevel` changes the order of the values
--   Also: `fct_recode` to change the values
+- assignment `<-`, pipe `|>`,
+- `mutate` makes a new variable with `newname = [expression]`
+- `factor` turns a variable into categories using the existing values
+- `fct_relevel` changes the order of the values
+- Also: `fct_recode` to change the values
 
 ```{r}
 amu <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
@@ -109,8 +109,8 @@ Use the `sum` function within a `mutate` expression to calculate the percent.
 amu |> count(AntimicrobialProtocols) |> mutate(percent=n/sum(n)*100)
 ```
 
--   What is a percent vs a proportion?
--   How many decimal places should we report?
+- What is a percent vs a proportion?
+- How many decimal places should we report?
 
 ## Computing Percents "by" subgroups
 
@@ -121,8 +121,8 @@ amu |> count(Size, AntimicrobialProtocols) |>
 
 Which of these are shown in this table?
 
--   85.7% of large practices use antimicrobial protocols.
--   85.7% of practices that use antimicrobial protocols are large.
+- 85.7% of large practices use antimicrobial protocols.
+- 85.7% of practices that use antimicrobial protocols are large.
 
 How are these different?
 
@@ -136,8 +136,8 @@ Do we really believe the "true" value is 85.7? Why or why not?
 
 Our inference functions will use the "formula" notation
 
--   `response ~ explanatory`
--   If no explanatory variable, use `1`.
+- `response ~ explanatory`
+- If no explanatory variable, use `1`.
 
 ```{r}
 one_proportion_inference(AntimicrobialProtocols ~ 1, data=amu)
@@ -146,9 +146,9 @@ one_proportion_inference(AntimicrobialProtocols ~ Size, data=amu)
 
 ## Plotting Counts
 
--   `data` tells `ggplot` what data set to use
--   `mapping` maps the variables in the data set (say, `Sex`) to `aes`thetics of the plot (say, the `x`-axis).
--   `geom_*` adds `geom`etric elements, in this case, bars.
+- `data` tells `ggplot` what data set to use
+- `mapping` maps the variables in the data set (say, `Sex`) to `aes`thetics of the plot (say, the `x`-axis).
+- `geom_*` adds `geom`etric elements, in this case, bars.
 
 ```{r}
 #| fig-alt: "Bar plot of the count that use (yes) or don't use (no) antimicrobial protocols."
@@ -184,9 +184,9 @@ ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols)) + geom_bar() + facet_wra
 
 ------------------------------------------------------------------------
 
--   Try swapping roles of `x` and `fill` (and `facet`).
--   Which version would you prefer for answering the question:
-    -   Which size facility is more likely to have antimicrobial protocols?
+- Try swapping roles of `x` and `fill` (and `facet`).
+- Which version would you prefer for answering the question:
+  - Which size facility is more likely to have antimicrobial protocols?
 
 ## Customizing Plots {.smaller}
 
@@ -203,29 +203,29 @@ ggplot(data=amu, mapping=aes(x=AntimicrobialProtocols, fill=Size)) + geom_bars()
 
 ## Customizing Plots in Quarto
 
--   Use the `fig.width` and `fig.height` chunk options to control the size of the plot in Quarto.
--   These go at the top of the chunk.
--   Default is usually about 6
+- Use the `fig-width` and `fig-height` chunk options to control the size of the plot in Quarto.
+- These go at the top of the chunk.
+- Default is usually about 6
 
 ```         
-#| fig.width: 6
-#| fig.height: 6
+#| fig-width: 6
+#| fig-height: 6
 ```
 
 ## Thoughts on plots
 
--   Thoughts on barplots for categorical variables vs "barplots" for continuous variables
--   Thoughts on barplots vs pie charts (see MDS text)
--   How to use color
--   Order matters, use `fct_recode` to change levels
--   Flip axes to make easier to read; try `+ coord_flip()`
--   Put things that you want to compare next to each other
+- Thoughts on barplots for categorical variables vs "barplots" for continuous variables
+- Thoughts on barplots vs pie charts (see MDS text)
+- How to use color
+- Order matters, use `fct_recode` to change levels
+- Flip axes to make easier to read; try `+ coord_flip()`
+- Put things that you want to compare next to each other
 
 ## Plotting Percents (if time...) {.smaller}
 
--   Compute the percents as shown earlier
--   Specify the height of the bar as `y`
--   Use `geom_col` instead of `geom_bar`
+- Compute the percents as shown earlier
+- Specify the height of the bar as `y`
+- Use `geom_col` instead of `geom_bar`
 
 ```{r}
 p1 <- amu |> count(Size, AntimicrobialProtocols) |> 
@@ -251,9 +251,9 @@ ggplot(p1) + aes(x=AntimicrobialProtocols, y=percent, fill=Size) +
 
 ------------------------------------------------------------------------
 
--   But don't really want to plot both "Yes" and "No"
--   Use `filter` to select rows of a data set
--   Use double `==` to test for equality
+- But don't really want to plot both "Yes" and "No"
+- Use `filter` to select rows of a data set
+- Use double `==` to test for equality
 
 ```{r}
 #| fig-alt: "Column plot of the percent that use antimicrobial protocols, by size."
@@ -282,7 +282,7 @@ ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
 
--   [Back to site](week02a.qmd)
+- [Back to site](week02a.qmd)
 :::
 
 ```{r}
