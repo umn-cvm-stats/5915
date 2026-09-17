@@ -27,11 +27,11 @@ conflicts_prefer(dplyr::filter, dplyr::lag)
 
 ## For Today
 
--   Contrast conditional proportions in each direction, especially in the context of a laboratory test.
+- Contrast conditional proportions in each direction, especially in the context of a laboratory test.
 
--   Compute and explain several different ways of comparing proportions.
+- Compute and explain several different ways of comparing proportions.
 
--   Explain the difference between overall (marginal) proportion and conditional proportion and the potential "paradox" of how they can tell different stories.
+- Explain the difference between overall (marginal) proportion and conditional proportion and the potential "paradox" of how they can tell different stories.
 
 # Conditional Proportions
 
@@ -61,21 +61,21 @@ aa
 
 A couple marginal (overall) proportions:
 
--   The proportion of centers that have protocols:\
-    P( Yes ) = 28 / 45 = 0.62
+- The proportion of centers that have protocols:\
+  P( Yes ) = 28 / 45 = 0.62
 
--   The proportion of centers that are large:\
-    P( Large ) = 14 / 45 = 0.31
+- The proportion of centers that are large:\
+  P( Large ) = 14 / 45 = 0.31
 
 A couple conditional proportions:
 
--   The proportion of large centers that have protocols.\
-    Or... the proportion of centers that have protocols, given that they are large.\
-    P( Yes \| Large ) = 12 / 14 = 0.86
+- The proportion of large centers that have protocols.\
+  Or... the proportion of centers that have protocols, given that they are large.\
+  P( Yes \| Large ) = 12 / 14 = 0.86
 
--   The proportion of centers with protocols that are large.\
-    Or... the proportion of centers that are large, given that they have protocols.\
-    P( Large \| Yes ) = 12 / 28 = 0.43
+- The proportion of centers with protocols that are large.\
+  Or... the proportion of centers that are large, given that they have protocols.\
+  P( Large \| Yes ) = 12 / 28 = 0.43
 
 Marginal may not equal Conditional !
 
@@ -85,11 +85,11 @@ Direction of Condition Matters!
 
 The "Standard Q" COVID-19 antigen test had
 
--   a sensitivity of 86%\
-    P( tested positive \| actually positive )
+- a sensitivity of 86%\
+  P( tested positive \| actually positive )
 
--   a specificity of 99%\
-    P( tested negative \| actually negative )
+- a specificity of 99%\
+  P( tested negative \| actually negative )
 
 You tested positive, what's the probability you're actually positive?
 
@@ -97,11 +97,11 @@ It's not 86% — why not?
 
 ## Positive/Negative Predictive Value
 
--   Positive Predictive Value (PPV):\
-    P( actually positive \| tested positive )
+- Positive Predictive Value (PPV):\
+  P( actually positive \| tested positive )
 
--   Negative Predictive Value (NPV):\
-    P (actually negative \| tested negative )
+- Negative Predictive Value (NPV):\
+  P (actually negative \| tested negative )
 
 Depends on the *prevalence*: P( actually positive )
 
@@ -172,15 +172,15 @@ my22(a4)
 ```
 :::
 
--   Positive Predictive Value (PPV):\
-    P( Actual Pos \| Test Pos ) = 86 / 105 = 82%
+- Positive Predictive Value (PPV):\
+  P( Actual Pos \| Test Pos ) = 86 / 105 = 82%
 
--   Negative Predictive Value (NPV):\
-    P (Actual Neg \| Test Neg ) = 1881 / 1895 = 99.3%
+- Negative Predictive Value (NPV):\
+  P (Actual Neg \| Test Neg ) = 1881 / 1895 = 99.3%
 
 Best practice: write out using actual numbers of people.
 
--   With 5% prevalence, if 2,000 people were tested, there would be 86 true-positives, 19 false-positives, 1881 true-negatives, and 14 false-negatives.
+- With 5% prevalence, if 2,000 people were tested, there would be 86 true-positives, 19 false-positives, 1881 true-negatives, and 14 false-negatives.
 
 ## Rare disease...
 
@@ -237,11 +237,11 @@ Though NPV is 99.9%.
 
 **90% of those that died from COVID were vaccinated** ...
 
--   In both words and by using P( \_\_\_ \| \_\_\_ ), define this as a conditional proportion
+- In both words and by using P( \_\_\_ \| \_\_\_ ), define this as a conditional proportion
 
--   Should we use this to decide if vaccination is helpful?
+- Should we use this to decide if vaccination is helpful?
 
--   If not, what conditional proportion(s) should we use?
+- If not, what conditional proportion(s) should we use?
 
 # Comparing Proportions
 
@@ -250,17 +250,17 @@ Though NPV is 99.9%.
 There's a sign outside the library that says going to the library increases the odds of graduating in four years by 40%!   I didn't believe it...
 
 ::: incremental
--   First, causality: better to say that those who go to the library have increased odds.
+- First, causality: better to say that those who go to the library have increased odds.
 
--   Second, about the numbers. I looked up the original paper (referenced on the sign!) and the rate increases from about 60% to 68%. Hmmm....
+- Second, about the numbers. I looked up the original paper (referenced on the sign!) and the rate increases from about 60% to 68%. Hmmm....
 :::
 
 ## Notation
 
 We want to compare
 
--   P( graduate \| go to library )
--   P( graduate \| don't go to library )
+- P( graduate \| go to library )
+- P( graduate \| don't go to library )
 
 Two different conditional proportions, but from two rows in the table.
 
@@ -270,11 +270,11 @@ I'll call these p~0~ (for those that don't go) and p~1~ (for those that go)
 
 There are (at least) five ways to talk about changes in proportions:
 
--   Absolute change: p~1~ - p~0~
--   Relative change: (p~1~ - p~0~)/p~0~
--   Ratio: p~1~/p~0~
--   Odds ratio: (p~1~ / (1 - p~1~)) / (p~0~ / (1 - p~0~))
--   Number needed to Treat/Harm: 1 / (p~1~ - p~0~)
+- Absolute change: p~1~ - p~0~
+- Relative change: (p~1~ - p~0~)/p~0~
+- Ratio: p~1~/p~0~
+- Odds ratio: (p~1~ / (1 - p~1~)) / (p~0~ / (1 - p~0~))
+- Number needed to Treat/Harm: 1 / (p~1~ - p~0~)
 
 Also need to be clear about the direction you're reporting.
 
@@ -302,13 +302,13 @@ Increase of 13%! (0.68 - 0.60) / 0.60 = 0.13
 
 What are odds?
 
--   the ratio of "success" to "failure". So a 50% success rate has odds of 1:1=1.
+- the ratio of "success" to "failure". So a 50% success rate has odds of 1:1=1.
 
 Odds ratio of 1.42:
 
--   odds of graduating if go: 0.68 / (1 - 0.68) = 2.125
--   odds of graduating if don't: 0.6 / (1 - 0.6) = 1.5
--   so odds ratio of 2.125/1.5 = 1.42
+- odds of graduating if go: 0.68 / (1 - 0.68) = 2.125
+- odds of graduating if don't: 0.6 / (1 - 0.6) = 1.5
+- so odds ratio of 2.125/1.5 = 1.42
 
 *For those who go to the library, the odds of graduating in four years are 1.42 times higher than those who don't (a roughly 40% increase).*
 
@@ -324,11 +324,11 @@ Number Needed to Treat: 1 / (0.68 - 0.60) = 12.5
 
 Suppose graduation rate for those who don't go to the library is 30% (and go is still 68%).
 
--   Absolute change: 38 percentage points = 0.68 - 0.30
--   Relative change: 126% = (0.68 - 0.30)/0.30
--   Ratio: 2.26 times = 0.68 / 0.30
--   Odds ratio: 4.95 = (0.68 / (1 - 0.68)) / (0.3 / (1 - 0.3))
--   NNT: 2.63 = 1 / 0.38
+- Absolute change: 38 percentage points = 0.68 - 0.30
+- Relative change: 126% = (0.68 - 0.30)/0.30
+- Ratio: 2.26 times = 0.68 / 0.30
+- Odds ratio: 4.95 = (0.68 / (1 - 0.68)) / (0.3 / (1 - 0.3))
+- NNT: 2.63 = 1 / 0.38
 
 Note: ratio much clearer than relative change when change is greater than 100% (ie, doubles or more)!
 
@@ -338,20 +338,20 @@ Suppose with no treatment, risk is 2%, and with treatment, risk is 0.2%.
 
 Compute the...
 
--   Absolute change: p~1~ - p~0~
--   Relative change: (p~1~ - p~0~)/p~0~
--   Ratio: p~1~/p~0~
--   Odds ratio: (p~1~ / (1 - p~1~)) / (p~0~ / (1 - p~0~))
--   Number needed to Treat/Harm: 1 / (p~1~ - p~0~)
+- Absolute change: p~1~ - p~0~
+- Relative change: (p~1~ - p~0~)/p~0~
+- Ratio: p~1~/p~0~
+- Odds ratio: (p~1~ / (1 - p~1~)) / (p~0~ / (1 - p~0~))
+- Number needed to Treat/Harm: 1 / (p~1~ - p~0~)
 
 ## Notes and recommendations
 
--   Easy to mislead your audience, especially when percentages are small
--   Include actual proportions in addition to a change
--   Use "percentage points" to talk about absolute difference
--   Use relative change only for decreases or increases \< 100%; for \> 100% use ratio.
--   For case/control studies, can't compute relative risk (why not?) But can compute OR.
--   But when outcome is rare, RR \~ OR, because 1 - p1 and 1 - p0 are both about 1.
+- Easy to mislead your audience, especially when percentages are small
+- Include actual proportions in addition to a change
+- Use "percentage points" to talk about absolute difference
+- Use relative change only for decreases or increases \< 100%; for \> 100% use ratio.
+- For case/control studies, can't compute relative risk (why not?) But can compute OR.
+- But when outcome is rare, RR \~ OR, because 1 - p1 and 1 - p0 are both about 1.
 
 # Multivariate thinking and confounding
 
@@ -363,11 +363,11 @@ What if there's another variable that's actually causing the higher graduation r
 . . .
 :::
 
--   maybe people who study are more likely to graduate...
+- maybe people who study are more likely to graduate...
 
--   and people who study also happen to go to the library.
+- and people who study also happen to go to the library.
 
--   How would we tell which is really associated with graduation?
+- How would we tell which is really associated with graduation?
 
 ## Berkeley admissions, by gender
 
@@ -375,9 +375,9 @@ A well known example is about gender bias among graduate school admissions to Un
 
 Overall, women are much less likely to be admitted!
 
--   P ( Admit \| Man ) = 45%
+- P ( Admit \| Man ) = 45%
 
--   P ( Admit \| Woman ) = 30%
+- P ( Admit \| Woman ) = 30%
 
 A 15 percentage point difference!
 
@@ -445,17 +445,17 @@ Is gender related to admission rate?
 
 ## Confounders
 
--   Overall, applicants who are men are more likely to be admitted
+- Overall, applicants who are men are more likely to be admitted
 
--   Overall, applicants to Dept A and B are more likely to be admitted
+- Overall, applicants to Dept A and B are more likely to be admitted
 
--   But men are more likely to apply to Dept A and B.
+- But men are more likely to apply to Dept A and B.
 
 Department is a **confounder**.
 
--   We can't tell just from the overall rates if gender or department matter more.
+- We can't tell just from the overall rates if gender or department matter more.
 
--   Need to look at the rates by gender within department.
+- Need to look at the rates by gender within department.
 
 ## Conclusions
 
@@ -463,11 +463,11 @@ What do we conclude about gender bias?
 
 ## Simpson's "Paradox"
 
--   This often called "Simpson's Paradox" (not really a paradox)
--   Instead a reminder that overall proportions can be different from conditional proportions.
+- This often called "Simpson's Paradox" (not really a paradox)
+- Instead a reminder that overall proportions can be different from conditional proportions.
 
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
 
--   [Back to site](week02b.qmd)
+- [Back to site](week02b.qmd)
 :::
