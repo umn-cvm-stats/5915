@@ -11,19 +11,32 @@ library(readxl)
 library(here)
 ```
 
-Due by start of class on Thu Sep 18. If you're having computing trouble, please be in touch with me for one-on-one assistance. NOTE: Please don't skip class to finish. If you need more time, just arrange it with me ahead of time. Also note that I have Thursday afternoons blocked off to grade, so hope to return feedback to you by the end of the day.
+# Suggested Practice and Review
 
-Please write this assignment in Rstudio using Quarto, render to HTML, and upload the resulting html file in Canvas. I may check that we can render your qmd file ourselves, so be sure to use best practices for markdown, especially about reading in external files. Be sure to start with the HW template.
+*These are not to be turned in; though I will ask how it went at our next meeting. Answers are available here. If this is more than feels appropriate for you, feel free to focus your efforts on the parts that are most useful for your learning.*
 
-# Practice and further exploration
+## Review Questions
 
-*These are not to be turned in. [Answers are available here.](week02x_notes.html)*
+- In class I talked about five ways to represent differences in proportions; let's practice on another scenario.
 
--   In class I talked about five ways to represent differences in proportions; we didn't have time to do computations about a situation with smaller proportions.
+  Suppose with no treatment, the risk of developing a certain disease is 2%, and with treatment, the risk is reduced to 0.2%. Compute each of the five values we discussed in class and write a sentence about each. You can decide which direction makes sense to you (that is, which is p1 and which is p0), but be sure to put that context in your sentence.
 
-    Suppose with no treatment, the risk of developing a certain disease is 2%, and with treatment, the risk is reduced to 0.2%. Compute each of the five values we discussed in class and write a sentence about each. You can decide which direction makes sense to you (that is, which is p1 and which is p0), but be sure to put that context in your sentence.
+- You should be able to identify the type of a given variable, for example, what kind of variable is each of these?
 
--   Review computing counts and proportions; run this code and contrast the output. What's the difference in the `N` and `p` columns?
+  - Sex (of a cow at a production farm)
+  - Weight
+  - Gene (eg, aa/aA/AA)
+  - count of animals found in a region
+  - alive/dead
+  - diet (control/test diet A/test diet B)
+
+- The CDC states that "nearly 9 out of 10 lung cancer deaths are caused by smoking cigarettes or secondhand smoke exposure." Does this mean you have a 90% percent chance of getting cancer if you smoke? Why or why not?
+
+- "Just living with a smoker increases your chance of developing lung cancer or heart disease from secondhand smoke by as much as 30 percent." Do you think this is an absolute or relative difference? Why or why not?
+
+## Computing Review
+
+- Review computing counts and proportions; run this code and contrast the output. What's the difference in the `N` and `p` columns?
 
 ```{r}
 #| eval: false
@@ -51,46 +64,17 @@ amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |>
   mutate(N=sum(n), p=n/sum(n), .by=c(Size, AntimicrobialProtocols))
 ```
 
--   R select/filter examples: Read more on how to work with data files in [this documentation](https://aaronrendahl.github.io/umncvmstats/articles/data.html#working-with-data), and see especially the part on code [for comparing](https://aaronrendahl.github.io/umncvmstats/articles/data.html#for-comparing) things. Using the `mtcars2` data set (that's included in the`umncvmstats` package), can you:
+- R select/filter examples: Read more on how to work with data files in [this documentation](https://aaronrendahl.github.io/umncvmstats/articles/data.html#working-with-data), and see especially the part on code [for comparing](https://aaronrendahl.github.io/umncvmstats/articles/data.html#for-comparing) things. Using the `mtcars2` data set (that's included in the`umncvmstats` package), can you:
 
-    -   Using `==`, filter to get the set of cars with 6 cylinders (the variable `cyl`)
-    -   Using `<`, filter to get the set of cars with mpg less than 20
-    -   Using those and `&`, filter to get the set of cars with both 6 cylinders and mpg less than 20
-    -   Arrange those four cars by increasing weight (`wt`) by piping the result into arrange.
-    -   Create a new variable (say, `X`) that is true if the condition above is true (6 cyl and \< 20 mpg). (No need for an if_else, just use the boolean expression on the right side.)
+  - Using `==`, filter to get the set of cars with 6 cylinders (the variable `cyl`)
+  - Using `<`, filter to get the set of cars with mpg less than 20
+  - Using those and `&`, filter to get the set of cars with both 6 cylinders and mpg less than 20
+  - Arrange those four cars by increasing weight (`wt`) by piping the result into arrange.
+  - Create a new variable (say, `X`) that is true if the condition above is true (6 cyl and \< 20 mpg). (No need for an if_else, just use the boolean expression on the right side.)
 
--   Quarto figure size chunk options: In quarto, you can use chunk options to control the size of the plots; see some [documentation here](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto). Make a test Quarto document with a plot, and try changing the size. Perhaps with width 12 and height 12, or width 4 and height 6.
+- Quarto figure size chunk options: In quarto, you can use chunk options to control the size of the plots; see some [documentation here](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto). Make a test Quarto document with a plot, and try changing the size. Perhaps with width 12 and height 12, or width 4 and height 6.
 
--   More on Simpson's paradox: the [Wikipedia page](https://en.wikipedia.org/wiki/Simpson%27s_paradox) is quite good.
-
--   I've used the "grammar of graphics" from `ggplot` and have explained the parts I'm using, but not really given a big overview; skim through [MDSR Chapter 3](https://mdsr-book.github.io/mdsr3e/04-dataI.html){target="_blank"} to get a better idea of how the pieces fit together.
-
--   Look through [IMS Chapter 4](https://openintro-ims.netlify.app/explore-categorical){target="_blank"} (4.1 to 4.5) to see more examples of exploring categorical data. See 4.4 about pie charts particularly. While you're there peek ahead of Chapter 5 about numeric data.
-
-# Quiz prep
-
-\*This is not to be turned in. [Answers available here.](week02todo_notes.html#quiz-prep)
-
-These are the kinds of questions from this week (and last week) that will be on the first quiz.
-
-1)  For a given study, what is the sample and what is the population? Are you comfortable making an inference about the population from the sample? Why or why not?
-
-2)  For a given study, are you comfortable making a claim about causation? Why or why not?
-
-3)  Identify what kind of variables these are (multiple choice). For example...
-
-    -   Sex (of a cow at a production farm)
-    -   Weight
-    -   Gene (eg, aa/aA/AA)
-    -   count of animals found in a region
-    -   alive/dead
-    -   diet (control/test diet A/test diet B)
-
-4)  The CDC states that "nearly 9 out of 10 lung cancer deaths are caused by smoking cigarettes or secondhand smoke exposure." Does this mean you have a 90% percent chance of getting cancer if you smoke? Why or why not?
-
-5)  "Just living with a smoker increases your chance of developing lung cancer or heart disease from secondhand smoke by as much as 30 percent." Do you think this is an absolute or relative difference? Why or why not?
-
-# Suggested R practice (not to be turned in)
+## Data Exploration Practice
 
 Find a small-ish data set of interest to you. This could be from your research, from your research group, from a paper of interest (many have data in the supplemental materials). If you can't find one, see the links below.
 
@@ -98,11 +82,11 @@ I suggest it have at least one categorical variable and two numerical variables,
 
 Be sure your data set is tidy, rectangular, and has computer-friendly column names. Then put it in a `data` subfolder and do the following:
 
--   Read it into R, using `here` to tell R that it is in the `data` subfolder.
--   Use `skim` and `descriptive_statistics` to summarize it.
--   Make a count of a categorical variable.
--   Make a bar plot of that same variable.
--   Make a scatterplot of two of the numerical variables.
+- Read it into R, using `here` to tell R that it is in the `data` subfolder.
+- Use `skim` and `descriptive_statistics` to summarize it.
+- Make a count of a categorical variable.
+- Make a bar plot of that same variable.
+- Make a scatterplot of two of the numerical variables.
 
 Use Quarto chunks to save the R code of interest, and add some commentary around the chunks. Try rendering it. If you get an error, see if you can fix it. I suggest building the Quarto file up and rendering as you go, instead of waiting until you're done to try rendering.
 
@@ -118,19 +102,29 @@ There are also a number of online data sources, see for example [https://dasl.da
 
 Here are some specific articles with accessible data files:
 
--   [Can only poorer European countries afford large carnivores?](https://doi.org/10.1371/journal.pone.0194711){target="_blank"}
+- [Can only poorer European countries afford large carnivores?](https://doi.org/10.1371/journal.pone.0194711){target="_blank"}
 
--   [Losing seasonal patterns in a hibernating omnivore? Diet quality proxies and faecal cortisol metabolites in brown bears in areas with and without artificial feeding](https://doi.org/10.1371/journal.pone.0242341){target="_blank"}
+- [Losing seasonal patterns in a hibernating omnivore? Diet quality proxies and faecal cortisol metabolites in brown bears in areas with and without artificial feeding](https://doi.org/10.1371/journal.pone.0242341){target="_blank"}
 
--   [Accelerometry-assessed sleep duration and timing in late childhood and adolescence in Scottish schoolchildren: A feasibility study](https://doi.org/10.1371/journal.pone.0242080){target="_blank"}
+- [Accelerometry-assessed sleep duration and timing in late childhood and adolescence in Scottish schoolchildren: A feasibility study](https://doi.org/10.1371/journal.pone.0242080){target="_blank"}
 
--   [Relationship between impact characteristics and launch direction in softball hitting: A study involving elite players](https://doi.org/10.1371/journal.pone.0260520){target="_blank"}
+- [Relationship between impact characteristics and launch direction in softball hitting: A study involving elite players](https://doi.org/10.1371/journal.pone.0260520){target="_blank"}
 
--   [Detection of canine obstructive nasal disease using infrared thermography: A pilot study](https://doi.org/10.1371/journal.pone.0291440){target="_blank"}
+- [Detection of canine obstructive nasal disease using infrared thermography: A pilot study](https://doi.org/10.1371/journal.pone.0291440){target="_blank"}
 
--   [Hypnotic suggestion versus sensory modulation of bodily awareness](https://doi.org/10.1371/journal.pone.0291493){target="_blank"}
+- [Hypnotic suggestion versus sensory modulation of bodily awareness](https://doi.org/10.1371/journal.pone.0291493){target="_blank"}
 
-# Homework 1
+## More Resources
+
+- More on Simpson's paradox: the [Wikipedia page](https://en.wikipedia.org/wiki/Simpson%27s_paradox) is quite good.
+
+- I've used the "grammar of graphics" from `ggplot` and have explained the parts I'm using, but not really given a big overview; skim through [MDSR Chapter 3](https://mdsr-book.github.io/mdsr3e/04-dataI.html){target="_blank"} to get a better idea of how the pieces fit together.
+
+- Look through [IMS Chapter 4](https://openintro-ims.netlify.app/explore-categorical){target="_blank"} (4.1 to 4.5) to see more examples of exploring categorical data. See 4.4 about pie charts particularly. While you're there peek ahead of Chapter 5 about numeric data.
+
+# Homework To Turn In
+
+*Please write this up in Quarto and submit it before the next meeting.*
 
 In a study about deer disease and sex, researchers wanted to study if the sex of a deer was associated with being infected with a certain disease. They trapped a bunch of deer and for each, recorded their sex, their age group (Fawn, Yearling, Adult), and whether or not they were infected.
 

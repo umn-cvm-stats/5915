@@ -1,6 +1,6 @@
 ---
 title: "Notes 2"
-subtitle: Notes on Not Turned In
+subtitle: Notes for Week 2
 format: html
 editor: visual
 ---
@@ -13,13 +13,13 @@ library(readxl)
 library(umncvmstats)
 ```
 
-## Practice and further exploration
+## Review Questions:
 
 ### Differences in Proportions
 
 *Suppose with no treatment, the risk of developing a certain disease is 2%, and with treatment, the risk is reduced to 0.2%. Compute each of the five values we discussed in class and write a sentence about each. You can decide which direction makes sense to you (that is, which is p1 and which is p0), but be sure to put that context in your sentence.*
 
--   absolute difference:
+- absolute difference:
 
 ```{r}
 2 - 0.2
@@ -27,7 +27,7 @@ library(umncvmstats)
 
 The absolute decrease in risk with the treatment is 1.8 percentage points. Alternatively, the absolute increase in risk if you choose not to get the treatement is 1.8 percentage points.
 
--   relative difference (as a percent)
+- relative difference (as a percent)
 
 ```{r}
 (0.2-2)/2*100     # using no treatment as baseline
@@ -38,7 +38,7 @@ Those that get the treatment reduce their risk by 90% compared with those that d
 
 Those that don't get the treatment increase their risk by 900% compared with those that don't, a change from 0.2% to 2%. \[Isn't that confusing! This is actually 10x more risk, see below.\]
 
--   ratio
+- ratio
 
 ```{r}
 0.2/2
@@ -49,7 +49,7 @@ Those that get the treatment have 0.1 times the risk of those that don't, a chan
 
 Those that don't get the treatment have 10 times the risk of those that don't, a change from 2% to 0.2%.
 
--   odds ratio
+- odds ratio
 
 ```{r}
 odds_trt <- 0.002/ (1-0.002) # odds with treatment
@@ -62,7 +62,7 @@ The odds of getting the disease for those that are treated are 0.098 times the o
 
 The odds of getting the disease are 10.2 times higher for those that are not treatment, compared with those that are.
 
--   Number Needed To Treat
+- Number Needed To Treat
 
 ```{r}
 1/(0.02 - 0.002)
@@ -70,7 +70,30 @@ The odds of getting the disease are 10.2 times higher for those that are not tre
 
 55.6 patients need to receive the treatment to obtain one more that doesn't get the disease.
 
-### Counts and Proportions
+*Identify what kind of variables these are (multiple choice). For example...*
+
+- Sex (of a cow at a production farm)
+  - Binary
+- Weight
+  - Numerical
+- Gene (eg, aa/aA/AA)
+  - Categorical, ordered
+- count of animals found in a region
+  - Numerical
+- alive/dead
+  - Binary
+- diet (control/test diet A/test diet B)
+  - Categorical
+
+*The CDC states that "nearly 9 out of 10 lung cancer deaths are caused by smoking cigarettes or secondhand smoke exposure." Does this mean you have a 90% percent chance of getting cancer if you smoke? Why or why not?*
+
+No, this is the wrong direction of a conditional proportion. The CDC statement is about the proportion of those who smoked, out of those who died for lung cancer. The question is about the proportion of those who will get lung cancer, out of those who smoke.
+
+*"Just living with a smoker increases your chance of developing lung cancer or heart disease from secondhand smoke by as much as 30 percent." Do you think this is an absolute or relative difference? Why or why not?*
+
+I think it's likely that it is a relative difference. To an absolute difference, this would mean that cancer rate is 30 percentage points higher, so would have to be at least 30% for those that live with a smoker. I don't think it's that high. More likely that the numbers are both relatively small, something like 3% vs 4% (so a relative difference of 33%.)
+
+### Computing Review
 
 ```{r}
 amu <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
@@ -112,40 +135,3 @@ mtcars2 |> filter(cyl == '6' & mpg < 20)
 mtcars2 |> filter(cyl == '6' & mpg < 20) |> arrange(wt)
 mtcars2 |> mutate(X = cyl == '6' & mpg < 20) 
 ```
-
-## Quiz prep
-
-These are the kinds of questions from this week (and last week) that will be on the first quiz.
-
-1)  For a given study, what is the sample and what is the population? Are you comfortable making an inference about the population from the sample? Why or why not?
-
-You should be able to identify that the sample are the particular subjects that were looked in this study, while the population is the group of all subjects that one wants to make a claim about, and consider whether these particular subjects are representative of the whole.
-
-For example, suppose one did a study of different diets for cows. The sample would be the particular cows in this study, while the population would be, say, all cows in Minnesota, possibly including future cows . If these cows were taken from all of Minnesota and we believed future cows were similar to current cows, we might be comfortable making an inference, but if, say, they were only the one sample herd here at U, we might not.
-
-2)  For a given study, are you comfortable making a claim about causation? Why or why not?
-
-You should be able to identify if a study is observational or experimental, and comment that claims about causation are only appropriate for experimental studies.
-
-3)  Identify what kind of variables these are (multiple choice). For example...
-
-    -   Sex (of a cow at a production farm)
-        -   Binary
-    -   Weight
-        -   Numerical
-    -   Gene (eg, aa/aA/AA)
-        -   Categorical, ordered
-    -   count of animals found in a region
-        -   Numerical
-    -   alive/dead
-        -   Binary
-    -   diet (control/test diet A/test diet B)
-        -   Categorical
-
-4)  The CDC states that "nearly 9 out of 10 lung cancer deaths are caused by smoking cigarettes or secondhand smoke exposure." Does this mean you have a 90% percent chance of getting cancer if you smoke? Why or why not?
-
-No, this is the wrong direction of a conditional proportion. The CDC statement is about the proportion of those who smoked, out of those who died for lung cancer. The question is about the proportion of those who will get lung cancer, out of those who smoke.
-
-5)  "Just living with a smoker increases your chance of developing lung cancer or heart disease from secondhand smoke by as much as 30 percent." Do you think this is an absolute or relative difference? Why or why not?
-
-I think it's likely that it is a relative difference. To an absolute difference, this would mean that cancer rate is 30 percentage points higher, so would have to be at least 30% for those that live with a smoker. I don't think it's that high. More likely that the numbers are both relatively small, something like 3% vs 4% (so a relative difference of 33%.)
