@@ -288,5 +288,5 @@ ggplot(p1b) + aes(x=Size, y=percent) + geom_col()
 ```{r}
 #| include: false
 ## This generates a simple R script with the code from this file.
-# knitr::purl("week02a.qmd", documentation=1)
+knitr::purl("week02a.qmd", documentation=1)
 ```
