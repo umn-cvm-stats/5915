@@ -9,6 +9,9 @@ format:
     code-line-numbers: false
   docx: default
 format-links:
+  - text: R script
+    href: week03a.R
+    icon: file-text
   - text: Quarto
     href: week03a.qmd
     icon: file-text
@@ -25,8 +28,8 @@ library(umncvmstats)
 
 ## Data sets
 
--   Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
--   Data set 2: [Albumin Level and Renal Disease](%22http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv%22)
+- Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
+- Data set 2: [Albumin Level and Renal Disease](http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv)
 
 ## Fish Oil data
 
@@ -74,10 +77,10 @@ skim(alb)
 
 What are we looking for?
 
--   check that nothing is terribly wrong
--   get a better intuitive sense of our data
--   look for the shape of the distribution
-    -   is it symmetric? roughly normal?
+- check that nothing is terribly wrong
+- get a better intuitive sense of our data
+- look for the shape of the distribution
+  - is it symmetric? roughly normal?
 
 histograms, density plots, and (later) boxplots
 
@@ -125,10 +128,10 @@ ggplot(data=goats, mapping=aes(x=ADG)) +
 
 Can you make a histogram for birth weight (`bw0`)?
 
--   check that nothing is terribly wrong
--   get a better intuitive sense of our data
--   look for the shape of the distribution
-    -   is it symmetric? roughly normal?
+- check that nothing is terribly wrong
+- get a better intuitive sense of our data
+- look for the shape of the distribution
+  - is it symmetric? roughly normal?
 
 ### for Albumin
 
@@ -161,8 +164,8 @@ ggplot(data=alb, mapping=aes(x=Albumin)) +
 
 Two things we often want to know about a data set
 
--   where's the middle?
--   how spread out is it?
+- where's the middle?
+- how spread out is it?
 
 Several options for both.
 
@@ -229,8 +232,8 @@ How to choose which measures to report?
 
 When data is normally distributed,
 
--   \~ 65% of data within one SD of mean
--   \~ 95% of data within two SDs of mean
+- \~ 65% of data within one SD of mean
+- \~ 95% of data within two SDs of mean
 
 From your earlier plot, take a guess as what the SD of birthweight is.
 
@@ -238,19 +241,19 @@ Then compute it and check your answer.
 
 ## ± Standard deviation ≠ Range!
 
--   Note that to get an idea of the range...
-    -   you need to go out two (or more) standard deviations from the mean!
--   Start building intuition about SD.
-    -   Whenever you see one, think about what the range might be.
+- Note that to get an idea of the range...
+  - you need to go out two (or more) standard deviations from the mean!
+- Start building intuition about SD.
+  - Whenever you see one, think about what the range might be.
 
 *(Note for later: Standard Deviation ≠ Standard Error)*
 
 ## Boxplot
 
--   center line: median
--   box: 25th/75th percentiles
--   whiskers: to nearest point within 1.5 IQR of the box
--   outliers: any points beyond the whiskers
+- center line: median
+- box: 25th/75th percentiles
+- whiskers: to nearest point within 1.5 IQR of the box
+- outliers: any points beyond the whiskers
 
 ```{r}
 #| fig-width: 7
@@ -292,11 +295,11 @@ ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
 
 Some code options:
 
--   Need to hide boxplot outliers so they don't plot twice.
--   `geom_beeswarm` recommended over `geom_point` so points don't overlap
--   Optionally set `pch` (the point type) to be fillable circles, with white fill color
--   Optionally set spread of data points using `spacing`
--   Consider `flip`ping the axes.
+- Need to hide boxplot outliers so they don't plot twice.
+- `geom_beeswarm` recommended over `geom_point` so points don't overlap
+- Optionally set `pch` (the point type) to be fillable circles, with white fill color
+- Optionally set spread of data points using `spacing`
+- Consider `flip`ping the axes.
 
 ------------------------------------------------------------------------
 
@@ -315,12 +318,12 @@ ggplot(data=goats, mapping=aes(x=trt, y=ADG)) +
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
 
--   [Next slides](week03b_slides.html)
--   [Back to site](week03a.qmd)
+- [Next slides](week03b_slides.html)
+- [Back to site](week03a.qmd)
 :::
 
 ```{r}
 #| include: false
 ## This generates a simple R script with the code from this file.
-# knitr::purl("week03a.qmd", documentation=1)
+knitr::purl("week03a.qmd", documentation=1)
 ```
