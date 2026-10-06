@@ -5,7 +5,9 @@ format:
   revealjs:
     output-file: week03b_slides.html
     scrollable: true
+    auto-stretch: false
     code-line-numbers: false
+    smaller: true
   docx: default
 format-links:
   - text: Quarto
@@ -31,8 +33,8 @@ conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 
 # Data sets
 
--   Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
--   Data set 2: [Albumin Level and Renal Disease](%22http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv%22)
+- Data set 1: [Fish Oil Supplements in Goats](http://www.stat.umn.edu/~rend0020/5915_data/fishoilgoats.xlsx)
+- Data set 2: [Albumin Level and Renal Disease](%22http://www.stat.umn.edu/~rend0020/5915_data/ALB_CR.csv%22)
 
 # Plotting Mean/SD
 
@@ -84,19 +86,25 @@ ggplot(data = goats_summary,
        y = "Average Daily Gain (Mean ± SD)")
 ```
 
--   Bars should represent "how much stuff",
-    -   so always need to start at zero
-    -   but then may be hard to see differences between groups
--   Error bars should always go above and below
-    -   (don't make "dynamite" plots...)
--   ALWAYS label what error bars are
-    -   SD (*standard deviation*)?
-    -   SE (*standard error*)?
-    -   CI (*confidence interval*)?
-    -   ME (*margin of error*)?
--   CAUTION: can visually misrepresent your data!
-    -   Visual difference above and below bar
-    -   Visually, the error bars can look like the range of the data.
+## About bars
+
+- Bars should represent "how much stuff",
+  - so always need to start at zero
+  - but then may be hard to see differences between groups
+- Error bars should always go above and below
+  - (don't make "dynamite" plots...)
+- ALWAYS label what error bars are
+  - SD (*standard deviation*)?
+  - SE (*standard error*)?
+  - CI (*confidence interval*)?
+  - ME (*margin of error*)?
+- CAUTION: can visually misrepresent your data!
+  - Visual difference above and below bar
+  - Visually, the error bars can look like the range of the data.
+
+## Adding points to the plot {.smaller}
+
+Can add points to the plot also; this is a fun tweak because the plot uses *two* data sets at once; the primary one is `goats_summary`, which is used for the bars and errorbars, and then also the raw `goats` data, which is used for `geom_beeswarm`.
 
 ```{r}
 #| fig-width: 5
@@ -116,14 +124,13 @@ ggplot(data = goats_summary,
        y = "Average Daily Gain (Mean ± SD)")
 ```
 
-## Plotting means with dots and error bars
+## Plotting means with dots instead {.smaller}
 
--   Can be preferred to use dots instead of bars
-    -   When differences are small relative to size of bars
-    -   When can't include zero on the plot
--   Less visual issues
--   Still need to label well!
--   Can add points to this plot too (not shown)
+- Can be preferred to use dots instead of bars
+  - When differences are small relative to size of bars
+  - When can't include zero on the plot
+- Less visual issues
+- Still need to label well!
 
 ```{r}
 #| fig-width: 5
@@ -141,6 +148,27 @@ ggplot(data = goats_summary,
        y = "Average Daily Gain (Mean ± SD)")
 ```
 
+## Adding points {.smaller}
+
+Just need to tweak the aesthetics of the points so that the means look different from the points. Here I set the mean points to be larger, and the data points to be fillable (`pch=21`) with white fill.
+
+```{r}
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: |
+#|   Dot plot of means by treatment group, 
+#|   with error bars for plus/minus one standard deviation, and points.
+ggplot(data = goats_summary,
+       mapping = aes(x = trt)) +
+  geom_point(aes(y = meanADG), size=3) +
+  geom_errorbar(aes(ymin = meanADG - sdADG, 
+                    ymax = meanADG + sdADG), 
+                width = 0.3) +
+  geom_beeswarm(data=goats, mapping=aes(y=ADG), fill="white", pch=21) +
+  labs(x = "Diet Supplement Group", 
+       y = "Average Daily Gain (Mean ± SD)")
+```
+
 # Log Transformations
 
 ## Albumin data
@@ -154,7 +182,7 @@ alb <- read_csv(here("data", "ALB_CR.csv"), skip=4, na=".") |>
   filter(!is.na(AC_Ratio))
 ```
 
-------------------------------------------------------------------------
+### histogram of the raw data, on the log scale
 
 ```{r}
 #| fig-width: 7
@@ -166,7 +194,7 @@ ggplot(data=alb, mapping=aes(x=Albumin)) +
   scale_x_log10()
 ```
 
-------------------------------------------------------------------------
+### boxplot of the raw data, on the log scale
 
 ```{r}
 #| fig-width: 7
@@ -181,42 +209,44 @@ ggplot(data=alb, mapping=aes(x=Gender, y=Albumin)) +
 
 ## Why the log transformation?
 
--   the log transform is often preferred
-    -   more normal/symmetric
-    -   can better match science
-    -   can talk about results in terms of percent change
--   but doesn't work if zeros (need to add a small number first)
+- the log transform is often preferred
+  - more normal/symmetric
+  - can better match science
+  - can talk about results in terms of percent change
+- but doesn't work if zeros (need to add a small number first)
 
 logos "proportion, ratio, word" + arithmos "number"
 
 ## Why logarithm?
 
--   A logarithm converts a "multiplicative" difference (Δ) to an "additive" difference.
+- A logarithm converts a "multiplicative" difference (Δ) to an "additive" difference.
 
--   a 10x difference is the same on the log scale
+- a 10x difference is the same on the log scale
 
-    -   1 to 10: Δ 9 originally, Δ 1 unit on log-10 scale
-    -   10 to 100: Δ 99 originally, Δ 1 unit on log-10 scale
+  - 1 to 10: Δ 9 originally, Δ 1 unit on log-10 scale
+  - 10 to 100: Δ 99 originally, Δ 1 unit on log-10 scale
 
--   More generally, any percent change is the same
+- More generally, any percent change is the same
 
--   Can make sense scientifically!
+- Can make sense scientifically!
 
 ## Reviewing mathematics
 
 Start with "base 10"
 
--   10 = 10^1^, so log(10)=1
--   100 = 10^2^, so log(100)=2
--   1000 = 10^3^, so log(1000)=3
+- 10 = 10^1^, so log(10)=1
+- 100 = 10^2^, so log(100)=2
+- 1000 = 10^3^, so log(1000)=3
 
 Every 10x, log increases by 1.
 
--   1 = 10^0^, so log(1) = 0
--   0.1 = 10^-1^, so log(0.1) = -1
--   0.001 = 10^-2^, so log(0.001) = -2
+- 1 = 10^0^, so log(1) = 0
+- 0.1 = 10^-1^, so log(0.1) = -1
+- 0.001 = 10^-2^, so log(0.001) = -2
 
 ## in-between numbers
+
+Let's try some numbers that aren't exactly powers of 10.
 
 ```{r}
 log10(0.1)
@@ -229,39 +259,111 @@ log10(500)
 
 ## Back-transforming
 
-Can "back-transform" using exponentiation ...
+Those are really hard to interpret.
+
+Can "back-transform" using exponentiation!
+
+Start with one you can do in your head
+```{r}
+log10(10)
+10^1
+```
+
+And then we'll explore a few more:
+```{r}
+log10(0.5)
+10^(-0.30103)
+```
+
+And two more (by powers of 10):
 
 ```{r}
-c(log10(0.5), 10^(-0.30103))
-c(log10(10), 10^1)
-c(log10(50), 10^1.69897)
-c(log10(500), 10^2.69897)
+log10(50)
+10^1.69897
+```
+
+&nbsp;
+
+```{r}
+log10(500)
+10^2.69897
 ```
 
 ## Differences and Ratios
 
--   Especially useful for differences!
--   A difference on the log scale can be converted to a ratio.
+- Especially useful for differences!
+- A difference on the log scale can be converted to a ratio.
+
+### THIS IS THE MOST USEFUL THING TODAY!
+
+Consider an increase of 0.5 to 50, a 100x increase.
+
+Working on the log scale we have
 
 ```{r}
-log10(50) - log10(0.5)
+log10(50)
+log10(0.5)
+```
+
+The difference on the log scale is
+
+```{r}
+1.699 - ( -0.301)
+```
+
+which is a 100x time difference.
+
+```{r}
 10^2
 ```
+
+## Practicing...
+
+For each of the following...
+
+- How many times different are the two values?
+- How would you talk about this difference in a sentence?
+
+A difference of 1.1 on the log10 scale?
+
+A difference of 0.35 on the log10 scale?
+
+A difference of 0.01 on the log10 scale?
+
+A difference of 2.1 on the log10 scale?
+Try to estimate this one in your head first
 
 ## Different bases:
 
 Choice of base doesn't matter:
 
--   choose 2 or 10 for interpretative reasons
--   choose "natural log" (2.718...) for computing reasons
-    -   `log` and `exp` use natural log
+- choose 2 or 10 for interpretative reasons
+- choose "natural log" (2.718...) for computing reasons
+  - in R, `log` and `exp` use natural log
 
 ```{r}
 log(50) - log(0.5)
 exp(log(50) - log(0.5))
 ```
 
-## back-transformed means from log-scale?
+## Practicing...
+
+For each of the following...
+
+- How many times different are the two values?
+- How would you talk about this difference in a sentence?
+
+A difference of 1.1 on the (natural) log scale?
+
+A difference of 0.35 on the (natural) log scale?
+
+A difference of 0.01 on the (natural) log scale?
+
+- Remember, in R, `log` and `exp` use natural log.
+
+## back-transformed means?
+
+But not only are differences useful, so are the actual values!
 
 ```{r}
 #| fig-width: 7
@@ -278,14 +380,15 @@ The mean on the log-scale could be a good measure of center!
 
 ## The geometric mean
 
--   back-transformed mean from log scale
-    -   also called the "geometric" mean
--   is not the true mean! but can be more useful
+- back-transformed mean from log scale
+  - also called the "geometric" mean
+- is not the true mean! but can be more useful
+
+Lets compute the mean on the log scale and the geometric mean (ie, the backtransform it), and compare with the mean and median on the regular scale.
 
 ```{r}
 alb |> mutate(logA=log(Albumin)) |>
   summarize(mean_logA=mean(logA), 
-            sd_logA=sd(logA),
             exp_mean_logA=exp(mean_logA),
             meanA=mean(Albumin),
             medianA=median(Albumin),
@@ -293,16 +396,18 @@ alb |> mutate(logA=log(Albumin)) |>
   as_gt() |> fmt_number(decimals=3)
 ```
 
-Don't backtransform SD though...
+What if you computed the median on the log scale and back-transformed?
 
--   makes mathematical sense but is very uncommon
--   backtransformed SD would be × / ÷ instead of ±
-    -   \+ 1 SD would be \~3.5 times higher
-    -   \- 1 SD would be \~1/3.5 = 0.28 times lower
+- thoughts?
 
-```{r}
-exp(c(1.242, 1.274))
-```
+What if you computed the SD on the log scale and back-transformed?
+
+- It's probably not what you think!
+- makes great mathematical sense but is uncommon
+- backtransformed SD would be × / ÷ instead of ±
+  - the SD here is about 1.25, and exp(1.25) = 3.5
+  - \+ 1 SD would be \~3.5 times higher
+  - \- 1 SD would be \~1/3.5 = 0.28 times lower
 
 ## Computing ratios from the log-scale
 
@@ -407,7 +512,7 @@ plot0 + plot1 + plot2
 ::: {.content-hidden unless-format="revealjs"}
 # Navigation
 
--   [Back to site](week03b.qmd)
+- [Back to site](week03b.qmd)
 :::
 
 ```{r}

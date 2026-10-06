@@ -7,35 +7,35 @@ format:
 
 # Suggested Reading
 
--   IMS text [Chapter 11](https://openintro-ims.netlify.app/foundations-randomization){target="_blank"} and [Chapter 12](https://openintro-ims.netlify.app/foundations-bootstrapping), and also [Section 19.1](https://openintro-ims.netlify.app/inference-one-mean#sec-boot1mean){target="_blank"}; see in particular
+- IMS text [Chapter 11](https://openintro-ims.netlify.app/foundations-randomization){target="_blank"} and [Chapter 12](https://openintro-ims.netlify.app/foundations-bootstrapping), and also [Section 19.1](https://openintro-ims.netlify.app/inference-one-mean#sec-boot1mean){target="_blank"}; see in particular
 
-    -   11.1, which has an example similar to what we did in class
+  - 11.1, which has an example similar to what we did in class
 
-    -   12.1, which has an example of a confidence interval
+  - 12.1, which has an example of a confidence interval
 
-    -   11.4 and 12.4, which have summaries of the conceptual ideas of p-values and confidence intervals and how to use sampling processes to form and understand the conclusions.
+  - 11.4 and 12.4, which have summaries of the conceptual ideas of p-values and confidence intervals and how to use sampling processes to form and understand the conclusions.
 
-    -   19.1, which applies bootstrap to numerical data and considers SD vs SE.
+  - 19.1, which applies bootstrap to numerical data and considers SD vs SE.
 
--   [MDSR text Chapter 9](https://mdsr-book.github.io/mdsr3e/09-foundations.html){target="_blank"}; see in particular,
+- [MDSR text Chapter 9](https://mdsr-book.github.io/mdsr3e/09-foundations.html){target="_blank"}; see in particular,
 
-    -   the introductory paragraphs to the whole chapter and also to section 9.1
+  - the introductory paragraphs to the whole chapter and also to section 9.1
 
-    -   section 9.7 on the [perils of p-values](https://mdsr-book.github.io/mdsr3e/09-foundations.html#sec-p-perils){target="_blank"}.
+  - section 9.7 on the [perils of p-values](https://mdsr-book.github.io/mdsr3e/09-foundations.html#sec-p-perils){target="_blank"}.
 
--   See these [additional resources](week05resources.qmd){target="_blank"} too.
+- See these [additional resources](week05resources.qmd){target="_blank"} too.
 
 # Suggested Exercises
 
 From the IMS book, [Chapter 11 Exercises](https://openintro-ims.netlify.app/foundations-randomization.html#chp11-exercises){target="_blank"}
 
--   Exercise 11.7 walks you through some potential conclusions and then a randomization test.
+- Exercise 11.7 walks you through some potential conclusions and then a randomization test.
 
 From the IMS book, [Chapter 12 Exercises](https://openintro-ims.netlify.app/foundations-bootstrapping.html#chp12-exercises){target="_blank"}
 
--   Exercise 12.1. I didn't focus on notation in class; see [12.1.1](https://openintro-ims.netlify.app/foundations-bootstrapping.html#observed-data).
+- Exercise 12.1. I didn't focus on notation in class; see [12.1.1](https://openintro-ims.netlify.app/foundations-bootstrapping.html#observed-data).
 
--   Exercise 12.5, 12.6, 12.7
+- Exercise 12.5, 12.6, 12.7
 
 See answers in the [IMS Appendix](https://openintro-ims.netlify.app/exercise-solutions.html){target="_blank"} for the odd exercises.
 

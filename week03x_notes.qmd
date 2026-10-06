@@ -1,5 +1,5 @@
 ---
-title: "Notes 3"
+title: "TODO 3 Notes/Answers"
 format: html
 ---
 
@@ -33,7 +33,7 @@ Odd numbered exercises have answers in the [Appendix](https://openintro-ims.netl
 
 - For an article that reports a mean ± SD of 23.2 ± 7.3, I'd expect most (\~95%) of the data to be between 8.6 and 37.8, that is, 2 SD above and 2 SD below the mean. A maximum value of 40, although outside of that range, wouldn't be terribly surprising.
 
-## Quiz Prep notes
+## Notes on general questions
 
 For determining an appropriate measure of center and spread, you first need to consider if you the distribution of the data is symmetric and roughly normal. If so mean/SD are appropriate; if not, median/quantiles are preferred.
 

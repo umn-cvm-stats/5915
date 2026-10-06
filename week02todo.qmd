@@ -136,7 +136,7 @@ Here are some specific articles with accessible data files:
 
 # Homework To Turn In
 
-*Please write this up in Quarto and submit it before the next meeting, in the Meeting 2 (Week 2/3) assignment. You can either combine with next weeks or submit two separate html report files.*
+*Please write this up in Quarto and submit it before the next meeting, in the Meeting 2 (Week 2/3) assignment. You can either combine with* [next week's portion](http://users.stat.umn.edu/~rend0020/5915_2026/week03todo.html#homework-to-turn-in) *or submit two separate html report files.*
 
 In a study about deer disease and sex, researchers wanted to study if the sex of a deer was associated with being infected with a certain disease. They trapped a bunch of deer and for each, recorded their sex, their age group (Fawn, Yearling, Adult), and whether or not they were infected.
 

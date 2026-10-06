@@ -40,7 +40,7 @@ Answers to odd numbered exercises can be found in [Appendix A.5](https://openint
 
 - Suppose an article reports a mean ± SD of 23.2 ± 7.3. Where do you expect most of the data to be? Would you be surprised to know that the maximum data point was 40? Why or why not?
 
-#### And some 
+#### And some general questions to review
 
 - For a given plot, (barplot, boxplot, histogram), be able to describe what you see and answer questions about the data and relationships in context.
 
@@ -56,13 +56,15 @@ Answers to odd numbered exercises can be found in [Appendix A.5](https://openint
 
 - Assessing appropriateness of mean ± SD plots. For example, if a given plot accurately shows the center and spread of the data, and if a bar or a dot is appropriate in a given situation.
 
-# Homework 2, Part One
+# Homework To Turn In
 
-This will be part of the assignment due October 2.
+*Please write this up in Quarto and submit it before the next meeting, in the Meeting 2 (Week 2/3) assignment, along with [last week's portion](http://users.stat.umn.edu/~rend0020/5915_2026/week02todo.html#homework-to-turn-in).*
+
+*You can either combine with last weeks or submit two separate html report files.*
 
 In an experiment to determine whether seeding clouds with silver iodide increases rainfall, 52 clouds were randomly assigned to be seeded or not. The amount of rain they generated was then measured (in acre-feet).
 
-[Download clouds.csv](../5915_data/clouds.csv), or use the direct link below. The first five rows are metadata.
+The data is in [clouds.csv](../5915_data/clouds.csv). The first five rows are metadata.
 
 1.  To explore how the amount of rain differs between by seeding treatment, make both a boxplot with beeswarmed points and a histogram plot faceted by treatment . Feel free to try different options for each, but only include one plot of each type in your submission. However, don't log-transform yet, we'll try that later.
 
