@@ -31,7 +31,7 @@ See the "To Discuss" section for what I want you to prepare for our next meeting
 
 The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was designated an official heart transplant candidate, meaning that they were gravely ill and would most likely benefit from a new heart. Some patients got a transplant (the treatment group) and some did not (the control group). The survival status of the patients was recorded (alive or dead). ([Turnbull, Brown, and Hu 1974](https://openintro-ims.netlify.app/references#ref-Turnbull+Brown+Hu:1974){target="_blank"}). We'll work through ideas about both hypothesis testing and confidence intervals using this data.
 
-Answers can be found here (TBD).
+[Answers can be found here.](week05xnotes.html)
 
 ## 1) Hypothesis Testing
 
@@ -194,7 +194,7 @@ Choose an article to read from the [list of resources](week05resources.html). Be
 
 ## Part 2) Questions on Heart Transplant Exercise
 
-See heart transplant exercise above, and the answer key (TBD). Bring any questions you have.
+See heart transplant exercise above, and the [answer key](week05xtodo.html) Bring any questions you have.
 
 ## Part 3) Interpreting p-values
 
