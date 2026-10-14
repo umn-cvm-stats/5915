@@ -1,9 +1,11 @@
 ---
-title: "TODO 5: Meeting 2"
+title: "TODO 5 (for Meeting 3)"
 format:
   html:
     css: custom.css
 ---
+
+See the "To Discuss" section for what I want you to prepare for our next meeting. There's nothing to turn in ahead of time for this week, though you should turn in the html from last week.
 
 # Suggested Reading
 
@@ -25,35 +27,15 @@ format:
 
 - See these [additional resources](week05resources.qmd){target="_blank"} too.
 
-# Suggested Exercises
+# Suggested Exercise (Heart Transplant Data)
 
-From the IMS book, [Chapter 11 Exercises](https://openintro-ims.netlify.app/foundations-randomization.html#chp11-exercises){target="_blank"}
+The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was designated an official heart transplant candidate, meaning that they were gravely ill and would most likely benefit from a new heart. Some patients got a transplant (the treatment group) and some did not (the control group). The survival status of the patients was recorded (alive or dead). ([Turnbull, Brown, and Hu 1974](https://openintro-ims.netlify.app/references#ref-Turnbull+Brown+Hu:1974){target="_blank"}). We'll work through ideas about both hypothesis testing and confidence intervals using this data.
 
-- Exercise 11.7 walks you through some potential conclusions and then a randomization test.
+Answers can be found here (TBD).
 
-From the IMS book, [Chapter 12 Exercises](https://openintro-ims.netlify.app/foundations-bootstrapping.html#chp12-exercises){target="_blank"}
-
-- Exercise 12.1. I didn't focus on notation in class; see [12.1.1](https://openintro-ims.netlify.app/foundations-bootstrapping.html#observed-data).
-
-- Exercise 12.5, 12.6, 12.7
-
-See answers in the [IMS Appendix](https://openintro-ims.netlify.app/exercise-solutions.html){target="_blank"} for the odd exercises.
-
-# To Discuss
-
-## Part 1) Science and Statistical Inference
-
-Choose an article to read from the [list of resources](week05resources.html). Be prepared to discuss:
-
-1.  a point you found interesting or helpful in your understanding
-
-2.  a point you found surprising or that you have a question about
-
-## Part 2) Heart Transplants (Hypothesis Testing)
+## 1) Hypothesis Testing
 
 (This is based on [IMS Exercise 11.8](https://openintro-ims.netlify.app/foundations-randomization.html#chp11-exercises){target="_blank"}.)
-
-The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was designated an official heart transplant candidate, meaning that they were gravely ill and would most likely benefit from a new heart. Some patients got a transplant (the treatment group) and some did not (the control group). The survival status of the patients was recorded (alive or dead). ([Turnbull, Brown, and Hu 1974](https://openintro-ims.netlify.app/references#ref-Turnbull+Brown+Hu:1974){target="_blank"})
 
 Here is a 2x2 table of the results:
 
@@ -112,7 +94,7 @@ ggplot(ps) + aes(p) +
 
 > Since the transplantations are not done on a randomized basis, the data constitute what has been called by Wold an observational study. The control group to be used as a basis for comparing survival experience among transplanted patients is not at all clear. In previous publications, \[the authors\] used as the control group those patients selected for surgery who did not receive a heart. ... This was not a fair control group since the principal reason a transplant candidate does not receive a heart is that he dies before a donor can be found. The analyses presented in this article were developed to take care of this bias, to provide a fair assessment of the extension of lifetime effected through heart transplantation."
 
-## Part 3) Heart Transplants (Confidence Intervals)
+## 2) Confidence Intervals
 
 Let's look at how long the 24 who got the treatment and survived actually lived.
 
@@ -184,7 +166,37 @@ Additionally,
 
 7.  Explain the difference between your answer in #3 (95% of the survival times) and your answer in #5 (95% confidence interval). Which would a potential patient be more interested in?
 
-## Part 4) Interpreting p-values
+# Additional Suggested Exercises
+
+From the IMS book, [Chapter 11 Exercises](https://openintro-ims.netlify.app/foundations-randomization.html#chp11-exercises){target="_blank"}
+
+- Exercise 11.7 walks you through some potential conclusions and then a randomization test.
+
+From the IMS book, [Chapter 12 Exercises](https://openintro-ims.netlify.app/foundations-bootstrapping.html#chp12-exercises){target="_blank"}
+
+- Exercise 12.1. I didn't focus on notation in class; see [12.1.1](https://openintro-ims.netlify.app/foundations-bootstrapping.html#observed-data).
+
+- Exercise 12.5, 12.6, 12.7
+
+See answers in the [IMS Appendix](https://openintro-ims.netlify.app/exercise-solutions.html){target="_blank"} for the odd exercises.
+
+# To Discuss
+
+No need to turn anything in for this, just come prepared to discuss the following:
+
+## Part 1) Science and Statistical Inference
+
+Choose an article to read from the [list of resources](week05resources.html). Be prepared to discuss:
+
+1.  a point you found interesting or helpful in your understanding
+
+2.  a point you found surprising or that you have a question about
+
+## Part 2) Questions on Heart Transplant Exercise
+
+See heart transplant exercise above, and the answer key (TBD). Bring any questions you have.
+
+## Part 3) Interpreting p-values
 
 Are each of the following claims correct, or not? Explain in 1-2 sentences.
 
@@ -198,7 +210,7 @@ Are each of the following claims correct, or not? Explain in 1-2 sentences.
 
 5.  p=0.30, so we found no difference between the groups.
 
-## Part 5) Interpreting confidence intervals
+## Part 4) Interpreting confidence intervals
 
 *This is mostly [IMS Exercise 12.8](https://openintro-ims.netlify.app/foundations-bootstrapping#sec-chp12-exercises){target="_blank"}.*
 
