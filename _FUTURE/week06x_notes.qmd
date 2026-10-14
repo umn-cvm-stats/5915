@@ -30,7 +30,7 @@ The Z-score and p-value are
 2*pnorm(-6/2.83)
 ```
 
--   Compare the two intervals from 1) with your answer from 2). Are you surprised?
+- Compare the two intervals from 1) with your answer from 2). Are you surprised?
 
 This might be surprising because although the two individual 95% confidence intervals overlap, the difference is still statistically significant at the 0.05 significance level and the 95% CI for the difference does not include zero. This can happen; we cannot use overlapping confidence intervals as a substitute for actually doing the comparison of interest. More on this later.
 

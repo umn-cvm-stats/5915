@@ -19,11 +19,9 @@ conflicts_prefer(dplyr::filter, dplyr::lag)
 
 Review [IMS Chapter 13](https://openintro-ims.netlify.app/foundations-mathematical.html){target="_blank"}. The first three sections we covered pretty well in class, and then 13.4-13.6 are case studies about how one can use these ideas to do statistical inference. There's not a lot of exercises in this section, but the odd ones are recommended, remember they have answers in the appendix.
 
-# To Turn In
+# To Discuss
 
-## Part 0: Recap from Last Week
-
-Anything from last week we talked about in our meeting that I asked you to complete or follow up on as part of this assignment.
+No need to turn any of this in, just write up your answers for yourself so that you're ready to discuss when we meet.
 
 ## Part 1: Two Proportions
 
@@ -84,7 +82,7 @@ I simulated the sampling distribution our test statistic would have using shuffl
 
 6.  Use `pnorm` to calculate how often you would expect to have a Z-score that far away from the null value (or more)? Remember to make this two-tailed, so for example, if the Z-score was 2.0, we'd want the probability of greater than 2.0 plus the probability of less than -2.0.
 
--   Check to make sure your value makes sense, given the plot. (No need to respond in the HW about this.)
+    Check to make sure your value makes sense, given the plot.
 
 ```{r}
 #| echo: false
@@ -103,9 +101,9 @@ Let's now dig deeper and determine what some plausible values for the true popul
 
 7.  First, use qnorm to determine the z\* such that the range -z\* to z\* includes 90% of the distribution. That is, the probability of \> z\* will be 0.05 and the probability of \< -z\* will be 0.05, leaving 90% in the middle.
 
-8.  Using the theoretical standard error given above, calculate the margin of error for our 90% confidence interval. (That is, z\* × the standard error.)
+8.  Then using the theoretical standard error given above, calculate the margin of error for our 90% confidence interval. (That is, z\* × the standard error.)
 
-9.  Then calculate the bounds of the 90% confidence interval.
+9.  Finally, calculate the bounds of the 90% confidence interval.
 
 ## Part 2: A single mean
 
@@ -113,7 +111,7 @@ Suppose we are measuring a single numerical variable, and we want to 1) find a c
 
 Here is a boxplot (with swarmed points) of the data.
 
-Our test statistic will simply be the sample mean; for this data set it is 52.4
+Our test statistic will simply be the sample mean; for this data set it is 52.4.
 
 ```{r}
 #| echo: false
@@ -176,11 +174,13 @@ This time let's make a 95% confidence interval for the mean.
 
 9.  Then calculate the bounds of the 95% confidence interval.
 
--   Check to make sure your value makes sense, given the plot above. (No need to respond in the HW about this.)
+    Check to make sure your value makes sense, given the plot above.
 
-# More practice (Not to be turned in)
+# More practice
 
-[Answers will be available here.](week06x_notes.qmd)
+Let me know if you have questions on any of these, I'd be happy to discuss further.
+
+[Answers are be available here.](week06x_notes.qmd)
 
 For each of the following, assume the CLT applies and the sampling distribution of the test statistic is normally distributed with the given standard error. When asked to compute a confidence interval, report the margin of error as well as the bounds, and when asked to compute a p-value, report the Z-score as well as the p-value.
 
@@ -190,7 +190,7 @@ You haven't seen some of these tools yet; the idea is realize that all of them a
 
 2.  In the same study, the average difference in mean between the two groups is 6 with a standard error of 2.83. Compute a 95% CI and a two-sided p-value for a null hypothesis of no difference.
 
--   Compare the two intervals from 1) with your answer from 2). Are you surprised?
+- Compare the two intervals from 1) with your answer from 2). Are you surprised?
 
 3.  In a regression, the estimated slope is 1.4 with a standard error of 0.9. Compute a 99% CI and a two-sided p-value for a null hypothesis of a zero slope.
 
