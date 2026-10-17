@@ -194,7 +194,7 @@ Choose an article to read from the [list of resources](week05resources.html). Be
 
 ## Part 2) Questions on Heart Transplant Exercise
 
-See heart transplant exercise above, and the [answer key](week05xtodo.html) Bring any questions you have.
+See heart transplant exercise above, and the [answer key](week05xnotes.html). Bring any questions you have.
 
 ## Part 3) Interpreting p-values
 

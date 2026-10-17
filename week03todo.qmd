@@ -1,5 +1,5 @@
 ---
-title: "TODO 3 (Meeting 2)"
+title: "TODO 3 (for Meeting 2)"
 format: html
 engine: knitr
 ---
@@ -16,7 +16,7 @@ There are two parts here, scroll down or see links on right.
 
 ## Logarithm Review
 
-- [See these logarithm review exercises.](week03logtodo.qmd) If you remember this well from previous math courses, this hopefully will be super easy, but even still perhaps will help you gain more intuition about what the logarithm is and why it's useful for us.
+- [See these logarithm review exercises.](week03ylog_todo.qmd) If you remember this well from previous math courses, this hopefully will be super easy, but even still perhaps will help you gain more intuition about what the logarithm is and why it's useful for us.
 
 ## Additional Resources
 
