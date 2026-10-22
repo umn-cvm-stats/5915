@@ -2,7 +2,7 @@
 title: "TODO 7: Proportions"
 ---
 
-Here some analyses about proportions for you to try. I suggest you do all of them, but will only ask you to turn in one of these. Here are the [guidelines for writing up analysis](week07todo_guidelines.html).
+Here some analyses about proportions for you to try. I strongly suggest you do all of them, but you only need to turn in one of these. Use the [Guidelines for Writing Up Analyses](week07todo_guidelines.qmd) for this assignment.
 
 # Proportion Inference Analyses
 
