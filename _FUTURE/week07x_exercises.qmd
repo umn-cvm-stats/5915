@@ -1,6 +1,8 @@
 ---
-title: "Week 7 Exercises: Proportions"
+title: "TODO 7: Proportions"
 ---
+
+Here some analyses about proportions for you to try. I suggest you do all of them, but will only ask you to turn in one of these, and also one from a similar list for next week. Here are the [guidelines for writing up analysis](week07todo_guidelines.html).
 
 # Proportion Inference Analyses
 
@@ -55,7 +57,7 @@ skim(cats)
 
 For this question, you'll use an independence test and a pairwise proportion tests. Be sure also report the proportions and confidence intervals for the individual proportions too, as that's important context. For plots, consider the same type of plots as in Part 1.
 
--   Also, for this question, be sure to consider what your results mean, and interpret the statistical significance appropriately. I've chosen this data set on purpose so that the results should feel odd. Make sure you think about how you might explain these results to a member of your research group who hasn't had a statistics class.
+- Also, for this question, be sure to consider what your results mean, and interpret the statistical significance appropriately. I've chosen this data set on purpose so that the results should feel odd. Make sure you think about how you might explain these results to a member of your research group who hasn't had a statistics class.
 
 ## Part 3: Dog Jealousy
 
@@ -74,4 +76,4 @@ skim(dogs)
 
 For this part, you'll use a paired proportion test. Again, be sure also report the proportions and confidence intervals for the individual proportions too, as that's important context. You could use either of the plot types mentioned above here also, though the interpretation is somewhat different for the bar plot.
 
--   Also, for this question, make sure you know what the proportion reported as part of the paired proportion test is and can describe it in context.
+- Also, for this question, make sure you know what the proportion reported as part of the paired proportion test is and can describe it in context.
