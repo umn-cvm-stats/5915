@@ -1,5 +1,5 @@
 ---
-title: "Week 8 Exercises: Means"
+title: "TODO 8: Means"
 ---
 
 ```{r}
@@ -9,6 +9,8 @@ library(tidyverse)
 library(readxl)
 library(umncvmstats)
 ```
+
+Here some analyses about mean for you to try. I strongly suggest you do all of them, but you only need to turn in one of these. Use the [Guidelines for Writing Up Analyses](week07todo_guidelines.qmd) for this assignment.
 
 # Mean Inference Analyses
 
