@@ -65,8 +65,8 @@ website:
     - section: "Resources"
       contents:
         - auto: "*resources*"
-  site-url: "http://www.stat.umn.edu/~rend0020/5915_2025"
-  repo-url: "https://github.umn.edu/rend0020/5915_2025"
+  site-url: "http://www.stat.umn.edu/~rend0020/5915_2026"
+  repo-url: "https://github.com/umn-cvm-stats/5915"
 
 execute:
   freeze: auto
