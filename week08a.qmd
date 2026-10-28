@@ -30,11 +30,11 @@ library(gt)
 
 We'll now shift to a new discussion, focusing on continuous variables and making inferences about means. Here's how the methods we'll be learning about map to variable types and roles:
 
--   Continuous (and roughly normal) response and
-    -   no predictor: 1-sample t-test/CI
-    -   binary predictor: 2-sample t-test/CI
-    -   categorical predictor: ANOVA
-    -   continuous predictor: linear regression
+- Continuous (and roughly normal) response and
+  - no predictor: 1-sample t-test/CI
+  - binary predictor: 2-sample t-test/CI
+  - categorical predictor: ANOVA
+  - continuous predictor: linear regression
 
 If you have a continuous and right skewed response, it's likely a log-transformation can help; we'll talk about that. If you have a numeric or continuous response that's not roughly normally distributed, even after transformation, you'll like need a "non-parametric" method; we may talk about these depending on time.
 
@@ -44,8 +44,8 @@ So there's two conditions we'll need for these methods to be appropriate:
 
 2)  We need the data to be normally distributed enough that the Central Limit Theorem holds. That is, if there's enough data, the sampling distribution of the mean will be roughly normal. What's "enough"?
 
--   when sample size small (\<30?), need to visually check that data looks pretty close to normal AND need to believe from subject matter knowledge that the data should be close to normal
--   when sample size large (\>30?), data doesn't need to be quite so normal, but shouldn't be notably skewed nor should there be massive outliers. We're looking to see if the data's mostly in the middle and comes out more or less evenly on both sides.
+- when sample size small (\<30?), need to visually check that data looks pretty close to normal AND need to believe from subject matter knowledge that the data should be close to normal
+- when sample size large (\>30?), data doesn't need to be quite so normal, but shouldn't be notably skewed nor should there be massive outliers. We're looking to see if the data's mostly in the middle and comes out more or less evenly on both sides.
 
 Use histograms and density plots to check; formal tests are not recommended, as they miss notable non-normality with small sample sizes, and detect unimportant non-normality with larger sample sizes.
 
@@ -53,22 +53,22 @@ Use histograms and density plots to check; formal tests are not recommended, as 
 
 Going back to our big ideas about inference:
 
--   Population parameter: population mean
--   Sample statistic to use as a point estimate: sample mean
+- Population parameter: population mean
+- Sample statistic to use as a point estimate: sample mean
 
 As before, the sample mean will not equal the population mean: each time you do a study you'll get a different sample mean because of sampling variability. But we know the sample mean will end up somewhat close to the population mean, and we'll use that to make inferences, like we did with proportions:
 
--   To get confidence intervals, we'll ± a certain number of standard errors, depending on the desired confidence
--   To get a p-value, we'll determine how many standard errors our sample mean is away from the null hypothesis mean, and calculate how often we'd see that big a difference or bigger.
+- To get confidence intervals, we'll ± a certain number of standard errors, depending on the desired confidence
+- To get a p-value, we'll determine how many standard errors our sample mean is away from the null hypothesis mean, and calculate how often we'd see that big a difference or bigger.
 
 ## Standard deviation vs standard error
 
 Reviewing terms...
 
--   **standard deviation**: refers to the spread of the data
--   **standard error**: standard deviation of the sampling distribution of the sample mean; tells us about the precision of our estimate of the mean
--   **margin of error**: how much you go out from the sample mean to get a confidence interval (the ±); also tells us about the precision of our estimate of the mean
--   **confidence interval**: the two bounds of the interval, after going out the margin of error
+- **standard deviation**: refers to the spread of the data
+- **standard error**: standard deviation of the sampling distribution of the sample mean; tells us about the precision of our estimate of the mean
+- **margin of error**: how much you go out from the sample mean to get a confidence interval (the ±); also tells us about the precision of our estimate of the mean
+- **confidence interval**: the two bounds of the interval, after going out the margin of error
 
 It can be tricky when reading a paper to know which of these is being reported, and even when you know, it can be tricky to interpret the output correctly.
 
@@ -145,15 +145,13 @@ d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/data_temp.csv")
 one_t_inference( x ~ 1, data=d, null=3)
 ```
 
-**Note:** you currently get a warning about "variable type unclear"; everything is correct, the warning is due to an oversight in my printing code. I'll put out a fix later this week.
-
 ## Types of *t*-test
 
 The *t* test has the same varieties as the proportion tests.
 
--   one-sample
--   paired
--   two-sample
+- one-sample
+- paired
+- two-sample
 
 What we just did is called a "one-sample" *t*-test.
 
@@ -161,15 +159,15 @@ What we just did is called a "one-sample" *t*-test.
 
 Two sample *t*-test
 
--   One measure on two groups of indviduals
-    -   classic case: treatment/control
--   Inference on difference in mean between two groups
+- One measure on two groups of indviduals
+  - classic case: treatment/control
+- Inference on difference in mean between two groups
 
 Paired *t*-test
 
--   Two measures on same individuals
-    -   classic case: before/after
--   Inference on difference in mean between two measures
+- Two measures on same individuals
+  - classic case: before/after
+- Inference on difference in mean between two measures
 
 *Also see the Open Intro text for written discussion.*
 
@@ -219,9 +217,9 @@ To assess the differences in counts between the inner and outer meniscus, a pair
 
 The average vessel count was higher in the outer meniscus than in the inner meniscus by an average of 20.0 (95% CI: 10.2, 29.8); this was statistically significant (p=0.0011).
 
--   Be clear about the direction of the effect.
--   Round estimates to meaningful values only.
--   Round p-values to two significant figures; usually, though only to four decimal places. If less than that, use p\<0.0001.
+- Be clear about the direction of the effect.
+- Round estimates to meaningful values only.
+- Round p-values to two significant figures; usually, though only to four decimal places. If less than that, use p\<0.0001.
 
 ## With a log-transformation
 
