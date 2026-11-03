@@ -3,6 +3,10 @@ title: "One-way ANOVA"
 format:
   html:
     css: custom.css
+  revealjs:
+    css: custom.css
+    output-file: week09a_slides.html
+    scrollable: true
   docx: default
 format-links:
   - text: Quarto
@@ -37,9 +41,9 @@ So the big story, of course, is where we are in our toolbox; we are continuing w
 
 ANalysis Of VAriance:
 
--   compares variability between groups to variability within groups
-    -   between groups: how different are group means than overall mean?
-    -   within groups: how different are data points than group mean?
+- compares variability between groups to variability within groups
+  - between groups: how different are group means than overall mean?
+  - within groups: how different are data points than group mean?
 
 ::: transcript
 Many times we have more than two levels in an explanatory factor; there's more than two groups. So we need something a little bit different when we have more than two groups, and that thing is called ANOVA. ANOVA stands for analysis of variance; AN is from "analysis", O is from "of", VA is from variance.
@@ -74,9 +78,9 @@ In the groups on the left, the variability within the groups is bigger compared 
 
 ### "Assumptions"
 
--   Independent data points
--   (roughly) Normally distributed within groups
--   Equal variance in all groups
+- Independent data points
+- (roughly) Normally distributed within groups
+- Equal variance in all groups
 
 Can use model diagnostic plots, but usually with simple anova, just use boxplots.
 
@@ -151,11 +155,11 @@ As we started to see when we were introducing regression, when you're building a
 model_anova(m)
 ```
 
--   df: number of independent data points estimating that term
--   sumsq (Sum of Squares): total variability explained by that term
--   meansq (Mean Squares): average variability explained by each independent data point for that term
--   F: ratio of average variability explained between-group to within-group
--   p.value: the p-value for how often that large a ratio would happen if the null was true
+- df: number of independent data points estimating that term
+- sumsq (Sum of Squares): total variability explained by that term
+- meansq (Mean Squares): average variability explained by each independent data point for that term
+- F: ratio of average variability explained between-group to within-group
+- p.value: the p-value for how often that large a ratio would happen if the null was true
 
 ::: transcript
 So one thing we might do is we might make an anova table. This function is one from our umncvmstats package that says, make an anova table for the model called m. So model_anova on m prints out a table that looks like this. For a standard ANOVA with just one variable. It's going to have 2 rows in it. It's going to have a row for the variable of interest, and it's going to have a row for the residuals. (This is sometimes called the error, which isn't a great term, because it gets mixed up with there being something wrong. There's nothing wrong with it.) The residuals are just how different the data points are from the group means. So these two rows here are getting at the two kinds of variability we want to compare when we're doing an Anova.
@@ -376,9 +380,18 @@ I don't know what a difference on the log scale means in context, but if I expon
 A full write-up...
 
 ::: transcript
-For a full write-up, this should be pretty much the same as all the write-ups you've been doing for this week, with both a methods section and a results section. The method section is going to start with our scientific story, and the talk about the method we used and the variables we used in it. So here, I'd say something like "To study how the concentration of Aldrin depended on the depth, I fit an ANOVA model with the log of Aldrin as the response variable and depth as the explanatory variable." I then want to talk about what output I'm going to use for this. I'd say something like, "I'm going to look at the overall ANOVA table, and means and pairwise differences for the three depths. I'll back transform to present geometric means and ratios, and report 95% confidence intervals and p-values." Then we're starting to do things that have enough assumptions that we want to make sure we remember how we checked the assumptions. So we then would add something like "The assumptions of equal variance and normality were checked by using a box plot."
+For a full write-up, this should be pretty much the same as all the write-ups you've been doing for this week, with both a methods section and a results section. The method section is going to start with our scientific story, and the talk about the method we used and the variables we used in it. I then talk about what output I'm going to use for this. And finally, we're starting to do things that have enough assumptions that we want to make sure we remember how we checked the assumptions.
+:::
 
-For the results section, we're gonna talk about the actual levels of each value in addition to the differences, because that kind of context is usually important. With 3 levels, we can probably all fit it in text, but as you get more and more levels going on, there'd be a point at some point where, when you're writing a paper, you would put it in a table rather than in in a paragraph, depending on your journal and your preference. You might even put three levels in a table. So we might say, "On the surface, the geometric mean was were 4.15 units of pollution (95% CI: 3.60 to 4.79), compared with 4.94 (95% CI: 4.28, 5.69) in the mid-depth and 5.86 (95% CI: 5.08, 6.76) at the bottom. The difference between the surface and the bottom was statistically significant (p=0.0045), with the bottom having 1.41 times as much pollutant (95% CI: 1.11, 1.80). The difference between the bottom and mid-depth and between the mid-depth and the surface were not statistically significant (p=0.21 and p=0.20, respectively; the mid-depth had 1.19 times as much as the surface (95% CI: 0.93, 1.52) and the bottom had 1.19 times as much as the mid-depth (95% CI: 0.93, 1.52)."
+To study how the concentration of Aldrin depended on the depth, I fit an ANOVA model with the log of Aldrin as the response variable and depth as the explanatory variable. I'm going to look at the overall ANOVA table, and means and pairwise differences for the three depths. I'll back transform to present geometric means and ratios, and report 95% confidence intervals and p-values. The assumptions of equal variance and normality were checked by using a box plot.
 
+::: transcript
+For the results section, we're gonna talk about the actual levels of each value in addition to the differences, because that kind of context is usually important. With 3 levels, we can probably all fit it in text, but as you get more and more levels going on, there'd be a point at some point where, when you're writing a paper, you would put it in a table rather than in in a paragraph, depending on your journal and your preference. You might even put three levels in a table. So we might say, 
+:::
+
+
+On the surface, the geometric mean was were 4.15 units of pollution (95% CI: 3.60 to 4.79), compared with 4.94 (95% CI: 4.28, 5.69) in the mid-depth and 5.86 (95% CI: 5.08, 6.76) at the bottom. The difference between the surface and the bottom was statistically significant (p=0.0045), with the bottom having 1.41 times as much pollutant (95% CI: 1.11, 1.80). The difference between the bottom and mid-depth and between the mid-depth and the surface were not statistically significant (p=0.21 and p=0.20, respectively; the mid-depth had 1.19 times as much as the surface (95% CI: 0.93, 1.52) and the bottom had 1.19 times as much as the mid-depth (95% CI: 0.93, 1.52).
+
+::: transcript
 Isn't that funny? They've got exactly the same ratios and confidence intervals. I didn't remember that. I didn't use this one last year, but I used it a couple of years ago. So that's a complete Results section, including all of that information. Your journal, your field, your advisor, might almost certainly will have you include less. But you're going to want all of that when you come back to it 6 months from now, or however long it is to actually write up your paper. So you want to make sure you have all that information so that you can use it. And if they let you put all that in the paper, people reading the paper will be really thankful, they'll say, oh, I can know exactly what they did, I don't have to read between the lines and figure it out!
 :::
