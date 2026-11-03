@@ -6,3 +6,8 @@ div.transcript {
 .blockquote {
   color: #585858;
 }
+
+/* Hide transcript class in Reveal.js slides */
+.reveal div.transcript {
+  display: none;
+}
