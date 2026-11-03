@@ -1,5 +1,5 @@
 ---
-title: "Week 10: Linear Regression"
+title: "TODO 10: Linear Regression"
 ---
 
 The following will walk you through several options for an analysis from a published paper, starting with what they did, but then looking at other options they might have considered as well.
