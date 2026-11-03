@@ -1,10 +1,10 @@
 ---
-title: "Week 10 Exercises: Linear Regression"
+title: "Week 10: Linear Regression"
 ---
 
 The following will walk you through several options for an analysis from a published paper, starting with what they did, but then looking at other options they might have considered as well.
 
-It's recommended that you do all of this, but I'll only have you turn portions in. See [Week 10 TODO](week10todo.html).
+You are only required to submit the first part, though I do recommend you do all of it.
 
 ## Part 1: What the paper did
 
