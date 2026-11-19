@@ -1,5 +1,5 @@
 ---
-title: "Week 11 Exercise Notes"
+title: "Week 11 Todo Notes"
 format-links:
   - text: Quarto
     href: HW11notes.qmd
@@ -27,13 +27,13 @@ ggplot(fev) + aes(x=age, y=fev, color=smoke) + geom_point() +
 
 overall sex effect:
 
--   males seem to have higher average fev
+- males seem to have higher average fev
 
 interactions:
 
--   age seems to has a stronger effect for males than females
+- age seems to has a stronger effect for males than females
 
--   effect of smoking though, seems similar in males and females
+- effect of smoking though, seems similar in males and females
 
 ```{r}
 m <- lm(fev ~ age * smoke * sex, data=fev)

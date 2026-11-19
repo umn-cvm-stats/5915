@@ -1,6 +1,8 @@
 ---
-title: "Week 11 Exercises: Multiple Regression"
+title: "TODO 11: Multiple Regression"
 ---
+
+As in past weeks, I highly recommend you do both parts, but only am requiring you to turn in one part.
 
 # Part 1: **Sprouts**
 
@@ -38,7 +40,7 @@ Identifying base temperature for alfalfa germination: Implications for frost see
 
 A series of papers in the late 70s and early 80s studied the relationship between respiratory function (measured by forced expiratory volume, FEV) in youth and exposure to cigarette smoke. This subset of the data looks at youth ages 11-17, and has data on their FEV and their smoking status, as well as age, height, and sex. Our primary question is
 
--   How does FEV depend on smoking status, and does this depend on the age of the youth?
+- How does FEV depend on smoking status, and does this depend on the age of the youth?
 
 Source: <http://jse.amstat.org/v13n2/datasets.kahn.html>
 
@@ -62,8 +64,8 @@ This involves a three-way interaction; we haven't done anything like this in cla
 
 **How does adding sex change our understanding?**
 
--   Make a plot as before, but faceted by sex. What do you see? Do you see visual evidence for either an overall sex effect or interactions between either sex or smoking status?
+- Make a plot as before, but faceted by sex. What do you see? Do you see visual evidence for either an overall sex effect or interactions between either sex or smoking status?
 
--   Fit a linear model with fev as the response, and age, smoking status, sex and all interactions as predictors. To get all possible interactions use a formula like this in the lm function: `fev ~ age * smoke * sex`.
+- Fit a linear model with fev as the response, and age, smoking status, sex and all interactions as predictors. To get all possible interactions use a formula like this in the lm function: `fev ~ age * smoke * sex`.
 
--   Using either model_trends or the coefficients from the model summary, how does fev change with age (ie, what is the slope of the line) for each of the four groups, male smokers, male non-smokers, female smokers, and female non-smokers?
+- Using either model_trends or the coefficients from the model summary, how does fev change with age (ie, what is the slope of the line) for each of the four groups, male smokers, male non-smokers, female smokers, and female non-smokers?
