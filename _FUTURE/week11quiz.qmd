@@ -8,35 +8,35 @@ title: "TODO 11: Quiz 3"
 
 Quiz 3a gives you a number of situations and asks you to choose which analysis (of the following options) would be most appropriate.
 
--   one sample proportion inference
+- one sample proportion inference
 
--   two sample proportion inference
+- two sample proportion inference
 
--   paired proportion inference
+- paired proportion inference
 
--   independence test (chi-squared/Fisher's)
+- independence test (chi-squared/Fisher's)
 
--   one-sample t inference
+- one-sample t inference
 
--   two-sample t inference
+- two-sample t inference
 
--   paired t inference
+- paired t inference
 
--   ANOVA
+- ANOVA
 
--   None of the above
+- None of the above
 
 Quiz 3b has some interpretation questions about ANOVA and linear regression. Note, though, there are no questions about two-way ANOVA or multiple regression. These questions involve the ideas of
 
--   why these methods are appropriate
+- why these methods are appropriate
 
--   interpretation of model coefficients (for both ANOVA and regression)
+- interpretation of model coefficients (for both ANOVA and regression)
 
--   relationship between model coefficients and model means/predicted values
+- relationship between model coefficients and model means/predicted values
 
--   interpretation of compact letter displays from Tukey HSD pairwise comparisons (the "group" column in the output) from an ANOVA
+- interpretation of compact letter displays from Tukey HSD pairwise comparisons (the "group" column in the output) from an ANOVA
 
--   comparison of confidence intervals vs predictions intervals from a regression
+- comparison of confidence intervals vs predictions intervals from a regression
 
 # Recommended Preparation:
 
