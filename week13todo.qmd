@@ -1,32 +1,30 @@
 ---
-title: "Week 13 Exercises: Power and Sample Size"
+title: "TOD 13: Power and Sample Size"
 ---
 
 # Power and Sample Size Exercises
 
-It's recommended that you do all of this; see the TODO, though for what I want you to turn in and/or prepare for our meetings.
-
 ## Part 1: Numerical calculations
 
-For the following, I strongly encourage you to draw the plots, similarly to on the animated website we used on Tuesday, <https://rpsychologist.com/d3/nhst/>.
+I'd like you to do some Z-score calculations, like we did a few weeks ago, and compare to the the animation from class, <https://rpsychologist.com/d3/NHST/>.
 
 Suppose we were doing a one-sample Z-test (so the test statistic is the sample mean), with a null hypothesis of 0, where n=40 and we know that SD=1.
 
-1.  What's the standard error of the sample mean?
+1.  What's the standard error of the sample mean? Compute using the formula SD/sqrt(n). Visually check in the animation that this feels right, and explain what you checked for.
 
-2.  What's the critical value for a significance level of 0.04? That is, how large would the sample mean have to be to get *p*=0.04? (Use `qnorm`).
+2.  What's the critical value for a significance level of 0.04? That is, how large would the sample mean have to be to get *p*=0.04? (Use `qnorm`). Visually check in the animation that this feels right, and explain what you checked for.
 
-3.  Suppose the population mean was 0.6. How much larger is that the null, in terms of standard deviations (ie, the Z-score)?
+3.  Suppose the true population mean was 0.5.
 
-4.  What's the power? (Use `pnorm`).
+    a\. How much larger is that the null, in terms of standard deviations (ie, the Cohen's d)?
 
-Check your answers using the animated website.
+    b\. How much larger is that than the critical value, in terms of standard errors?
+
+4.  What's the power? (Use `pnorm`). Check your answer using the animation.
 
 ## Part 2: Power for the Bears Study
 
-### Setup...
-
-(Nothing to turn in from this part...)
+*First the setup...*
 
 Remember the bears example? Let's imagine these researchers want to do a similar study on the bears from the artificially fed area, and are planning how many samples they need to take. They first need to estimate the within group SD. We'll do the analyses on the log scale, just like we did earlier.
 
