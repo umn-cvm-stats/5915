@@ -1,30 +1,30 @@
 ---
-title: "Week 12 Exercises: Logistic Regression"
+title: "TODO 12: Logistic Regression"
 ---
 
-It's recommended that you do all of this, but I'll only have you turn portions in. See [Week 13 TODO](week13todo.html).
+It's recommended that you do all of this, but I'll only have you turn portions in.
 
 # Part 1: On odds and log odds
 
-**[See answers here.](week12x_notes.html)**
+[**See answers here.**](week12x_notes.html)
 
 Review of probabilities vs odds vs log odds:
 
--   For probabilities of 0.1, 0.3, 0.5, 0.7, and 0.9, compute the odds and log odds.
+- For probabilities of 0.1, 0.3, 0.5, 0.7, and 0.9, compute the odds and log odds.
 
--   For log odds of -2, -1, 0, 1, and 2, compute the odds and probabilities. (Remember, log odds always use the natural log.)
+- For log odds of -2, -1, 0, 1, and 2, compute the odds and probabilities. (Remember, log odds always use the natural log.)
 
 A logistic regression models the log odds of the event using a linear equation.
 
 Suppose the model estimates that the log odds = 0.5 + 0.3 \* x.
 
--   What is the odds and the probability for an observation with x = 1? How about x = 2?
+- What is the odds and the probability for an observation with x = 1? How about x = 2?
 
 Odds ratios: An increase in the log odds can be converted to an odds ratio by exponentiating.
 
--   What is the odds ratio associated with a one unit increase in x, from the above model?
+- What is the odds ratio associated with a one unit increase in x, from the above model?
 
--   Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
+- Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
 
 # Part 2: Survival of dogs with septic peritonitis
 
