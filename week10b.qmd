@@ -322,3 +322,17 @@ diag_plots(m1)
 ### Spline model?
 
 Let's try this together.
+
+```{r}
+m <- lm(Ozone ~ ns(Temp, 3), data=airq)
+model_anova(m)
+diag_plots(m)
+
+mps <- model_predictions(m, at=list(Temp=57:97))
+ggplot(mps, mapping=aes(x=Temp)) + 
+  geom_point(aes(y=Ozone), data=airq) + 
+  geom_line(aes(y=prediction)) +
+  geom_ribbon(aes(ymin=predict.low, ymax=predict.high), alpha=0.2)
+
+
+```
