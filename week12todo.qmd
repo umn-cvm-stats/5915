@@ -2,11 +2,9 @@
 title: "TODO 12: Logistic Regression"
 ---
 
-It's recommended that you do all of this, but I'll only have you turn portions in.
+# Review odds and log odds
 
-# Part 1: On odds and log odds
-
-[**See answers here.**](week12x_notes.html)
+*Not required to turn in. [See answers here.](week12x_notes.html)*
 
 Review of probabilities vs odds vs log odds:
 
@@ -26,7 +24,9 @@ Odds ratios: An increase in the log odds can be converted to an odds ratio by ex
 
 - Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
 
-# Part 2: Survival of dogs with septic peritonitis
+# Analysis: Survival of dogs with septic peritonitis
+
+*Please turn this part in.*
 
 A recent Journal of Veterinary Emergency and Critical care article studied how the route and timing of nutrition in dogs with septic peritonitis was associated with survival. Septic peritonitis is a serious condition, where bacteria has entered the abdomen, often from a perforation in the colon. As a result, the animal often will go without nutrition for a while, and sometimes the decision is made to feed the animal intravenously if their stomach cannot handle food. Of interest is if those that are fed intravenously go longer without nutrition, and if survival is associated with intravenous feeding or time without food.
 
