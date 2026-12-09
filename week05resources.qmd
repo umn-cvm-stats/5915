@@ -1,0 +1,27 @@
+---
+title: "Resources about Inference"
+---
+
+## From our two texts
+
+- IMS text [Chapter 11](https://openintro-ims.netlify.app/foundations-randomization){target="_blank"}, [Chapter 12](https://openintro-ims.netlify.app/foundations-bootstrapping), and [Section 19.1](https://openintro-ims.netlify.app/inference-one-mean#sec-boot1mean){target="_blank"}
+
+- [MDSR text Chapter 9](https://mdsr-book.github.io/mdsr3e/09-foundations.html){target="_blank"}
+
+## Articles
+
+Selected articles on improving interpretation and use of *p*-values. Most links are through [lib.umn.edu](http://www.lib.umn.edu){target="_blank"}, you may have to log in. Also see the library page on [using a bookmark to log in](https://www.lib.umn.edu/services/remote-access#s-41441){target="_blank"}.
+
+- Nature article on [Scientific Method: Statistical Errors](https://www-nature-com.ezp2.lib.umn.edu/articles/506150a){target="_blank"}; "*P* values, the 'gold standard' of statistical validity, are not as reliable as many scientists assume..."
+
+- [Editorial in Nature](https://www.nature.com/articles/d41586-019-00874-8){target="_blank"} (2019) about "ditching statistical significance"
+
+- The accompanying [article in Nature](https://www-nature-com.ezp1.lib.umn.edu/articles/d41586-019-00857-9){target="_blank"} arguing against misuse of *p*-values and statistical significance (2019)
+
+- Scientific American [*The Significant Problem of P Values*](https://www.scientificamerican.com/article/the-significant-problem-of-p-values/){target="_blank"} (2019)
+
+- [*Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations*](https://link-springer-com.ezp1.lib.umn.edu/article/10.1007/s10654-016-0149-3){target="_blank"} (2016)
+
+- A somewhat more technical [Nature Methods article about interpreting p-values](https://www-nature-com.ezp1.lib.umn.edu/articles/nmeth.4210){target="_blank"} (2017)
+
+- Article in JVIM: Weng H-Y, Messam LLM. Reporting and interpreting statistical results in veterinary medicine: Calling for change. *J Vet Intern Med*. 2025; 39(1):e17258. doi:[10.1111/jvim.17258](%22https://doi.org/10.1111/jvim.17258%22){target="_blank"}

@@ -1,0 +1,163 @@
+---
+title: "Final Exam 2019"
+format: html
+editor: visual
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+```
+
+# Instructions
+
+*Expectations of Academic Integrity: You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone online (ie, writing a question on a help site). If this isn't clear, please ask.*
+
+Please submit a single Rmd file by email, with sections for each question. You should knit your file and inspect the resulting html to make sure it looks as you want it to; that's the output I will be looking at. *If you have coding questions, please ask! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want.*
+
+For each question, please write a report on your analyses, containing these three sections.
+
+#### **Methods:**
+
+-   What is the question the analysis will answer?
+
+-   What is the method used?
+
+-   What are the variables, and what role do they have? Any transformations? Interactions?
+
+-   How will you verify the method is appropriate?
+
+-   What output will answer the question? Any backtransformations?
+
+For questions that ask more than one scientific question, include the methods for all in this section, perhaps in two paragraphs.
+
+#### **Details:**
+
+-   Exploratory plots
+
+-   Full code and output from software
+
+-   Verification of method being appropriate, including diagnostic plots as needed
+
+-   Text explaining why you made all your choices
+
+-   Text explaining what all your output means, EDIT Dec 14: if not explained in the methods or results section, no need to duplicate explanation. That is, you might summarize something in the results section (for example, that diagnostic plots looked okay) but more details might be needed to explain why. Imagine yourself as reading this a year from now, and make sure there is enough information for you to understand why you made the conclusions you made.
+
+#### **Results:**
+
+-   Include estimated values and confidence intervals in addition to p-values.
+
+    -   Be sure to make the direction of the effect clear.
+
+    -   Include a confidence interval for every estimate you report.
+
+-   Explain the meaning in the context of the original question.
+
+-   It may be helpful to make a table or graphic to demonstrate the results.
+
+-   Have the subject matter questions been answered?
+
+If you're unsure what choice to make in a given situation, unless you choose something that totally doesn't make sense, if you explain why you chose what you did and the pros and cons of it as needed, that'll be sufficient for full credit. I'm much more interested in your reasoning than your choices.
+
+Also, please use whatever R functions you like, no need to do anything "by hand."
+
+Finally, you might choose to do different things for each part of a question; I've tried to model starting with simple analyses and building up complexity as you go. Which is not only a good thing to do in real life, but also (in an exam situation) gives people who might be struggling with more complex things a chance to shine on earlier parts.
+
+Note that I may have slightly changed the data or the story from the real situation. So if you look up these papers (yes, they're real!) things may not match exactly.
+
+# **1) Are fractured teeth harder to extract in horses?**
+
+A recent JAVMA article reported on the rate of successful tooth extraction in horses. There were several reasons for the extraction, and they wanted to know if the rate of success was associated with the reason.
+
+The primary distinction was whether or not the tooth was fractured; of those with a fracture, 14/31 were successful; while for those without a fracture, 46/58 were successful.
+
+A secondary distinction was the type of fracture; of those with a midline sagittal fracture, 4/9 were successful, while for those with a buccal or palatal slab fracture, 10/22 were successful.
+
+-   What are the success rates for each group, and how confident are you in those values? (that is, compute point estimates and confidence intervals).
+
+-   Are there differences in the success rates, either related to fracture or not, or related to the type of fracture?
+
+# **2) Can only poorer European countries afford large carnivores?**
+
+A recent PLOS ONE study asked "Can only poorer European countries afford large carnivores?" They looked the population density of brown bears, gray wolves, and Eurasian lynx in 23 European countries (11 Western and 12 Eastern) to see how the density was associated with the country gross domestic product (GDP). 
+
+You should consider log-transforming both the density and the GDP. They chose to log-transform the density; you don't have to make the same choice, but you should support the choices you do make.
+
+(Don't panic if the log of the density is negative, remember that exp(0) = 1, so any density less than 1 will have a log density less than 0.)
+
+We'll look only at the wolf data. The data set has one row per country, with columns for Region (Eastern or Western), per capita GDP (in \$1000), and wolf density (count per 1000 km\^2).
+
+Data:
+
+```{r}
+#| results: hide
+read_csv("http://www.stat.umn.edu/~rend0020/data/wolfdensity.csv")
+```
+
+-   First, let's look at just eastern vs western countries. How does per capita GDP differ by region? How does wolf density differ by region? \[Edit 12/12 to clarify that these are separate questions.\]
+
+-   Second, let's look at just GDP, ignoring the region. How does wolf density differ by GDP?
+
+-   Finally, is the relationship between wolf density and GDP different in the eastern and the western countries? How so?
+
+# **3) How and when to feed dogs with septic peritonitis?**
+
+A recent Journal of Veterinary Emergency and Critical care article studied how the route and timing of nutrition in dogs with septic peritonitis was associated with survival. Septic peritonitis is a serious condition, where bacteria has entered the abdomen, often from a perforation in the colon. As a result, the animal often will go without nutrition for a while, and sometimes the decision is made to feed the animal intravenously if their stomach cannot handle food. Of interest is if those that are fed intravenously go longer without nutrition, and if survival is associated with intravenous feeding or time without food.
+
+This retrospective study looked at 68 animals with septic peritonitis, and recorded the following information on each:
+
+1.  Whether the dog had intravenous (parenteral) nutrition or not (PN: Yes/No) 
+
+2.  How many hours the dog went without calories after admission (HoursNoCal)
+
+3.  Whether or not the dog survived (1=Yes, 0=No)
+
+4.  Compare the number of hours without calories in the PN group to the non-PN group.
+
+5.  Compare the survival rate in the PN group to the non-PN group.
+
+6.  For those with PN only, how does survival depend on hours without calories? Clinically, it's interesting to have estimates of the survival rate at 12 hours and 48 hours without calories.
+
+The following code reads in the data set, and creates a subset for those with PN only.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/data/PNsurvival.csv")
+dPN <- filter(d, PN=="Yes")
+```
+
+# **4) Public attitudes toward genetically modified dairy cattle**
+
+A recent PLOS ONE study explored public attitudes toward genetic modification (GM) in dairy cattle. They wanted to know if either the particular GM scenario or the purpose of the GM was associated with attitude. There were two scenarios and five purposes (three types, plus none and all), as follows.
+
+Scenarios: disease resistance (D) or hornlessness (P)
+
+Purpose: Animal welfare (AW), Cost (EC), Worker welfare (WW), none specified, or all three
+
+They performed a survey, where each person was given one (and only one) of the ten situations, and then asked whether they thought genetic modification was good, appropriate, and acceptable in that situation, using a 7-point Likert scale (1=not good, 7=very good, etc) for each. These three scores were averaged to get a single attitude score for each individual; use this average score in the following questions, not the three individual scores.
+
+-   How does the public attitude toward GM of cattle depend on the scenario and the purpose?  Specifically, what are differences in attitudes between the five purposes, for each scenario? \[Edited Dec 17 to make this one bullet point, as the second question is part of how you'll answer the first.\]
+
+Note: They performed a two-way ANOVA. Please evaluate the appropriateness of this choice, and then regardless of whether you agree or not, go ahead and perform it as well and comment on the appropriateness.
+
+Here's code to read in the data.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/data/GMattitudes.csv") |>
+  mutate(across(c("purpose", "scenario"), as_factor))
+```
+
+You may find it helpful to see a histogram of the attitude scores for each combination.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3
+#| fig-alt: |
+#|   Histograms of attitudes for each combination
+#|   of scenario and purpose.
+ggplot(d) + aes(AttitudeScore) + geom_histogram(center=0, binwidth=0.333) +
+  facet_grid(scenario~purpose) + scale_x_continuous(breaks=1:7)
+```
+
+\

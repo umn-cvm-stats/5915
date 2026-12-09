@@ -1,0 +1,60 @@
+---
+title: "Week 11 Todo Notes"
+format-links:
+  - text: Quarto
+    href: HW11notes.qmd
+    icon: file-text
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+```{r}
+#| message: false
+fev <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/fev.csv")
+```
+
+```{r}
+#| fig-alt: |
+#|   Scatterplot of FEV by age, with points colored by smoking 
+#|   status and facetted by sex.
+ggplot(fev) + aes(x=age, y=fev, color=smoke) + geom_point() +
+  facet_wrap(~sex) + geom_smooth(method="lm")
+```
+
+overall sex effect:
+
+- males seem to have higher average fev
+
+interactions:
+
+- age seems to has a stronger effect for males than females
+
+- effect of smoking though, seems similar in males and females
+
+```{r}
+m <- lm(fev ~ age * smoke * sex, data=fev)
+model_anova(m)
+model_slopes(m, age ~ smoke + sex)
+```
+
+Could do more also...
+
+The overall effect of smoking (averaging over males/females)
+
+```{r}
+combine_tests(
+  model_slopes(m, age ~ smoke),
+  pairwise_model_slopes(m, age ~ smoke))
+```
+
+The effects separately for males/females.
+
+```{r}
+combine_tests(
+  model_slopes(m, age ~ smoke | sex),
+  pairwise_model_slopes(m, age ~ smoke | sex))
+```

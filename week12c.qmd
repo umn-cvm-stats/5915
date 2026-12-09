@@ -1,0 +1,84 @@
+---
+title: "Odds Ratio vs Risk Ratio"
+format:
+  html: default
+  docx: default
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(gt)
+```
+
+One reason to use odds ratio instead of absolute or relative differences in proportion, is that in some study designs, one doesn't know the actual proportions of the outcome!
+
+Suppose one did a case/control study, where you choose people to be included based on their outcome status, and then look back to see what risk factors they had.
+
+This is usually done when the outcome is rare, so that one can guarantee you'll have enough individuals with the outcome to be able to perform a useful analysis.
+
+## Cross-sectional study
+
+Suppose one did a "cross-sectional" study where you selected individuals totally at random from the population, and the numbers one got looked like this.
+
+```{r}
+#| echo: false
+tibble(group=c("Group A", "Group B"), case=c("a1", "b1"), control=c("a2", "b2")) |> 
+  gt() |> cols_align(align = "right")
+```
+
+-   Proportion in A: a1/(a1+a2), and proportion in B: b1/(b1+b2).
+
+-   Odds: for group A would be a1/a2, and the odds for group B would be b1/b2,
+
+-   Odds ratio: (a1/a2) / (b1/b2).
+
+## Cohort study
+
+In a cohort study, one chooses individuals so that you have equal numbers in each group. Suppose that meant we had to oversample Group A by k times, then the table might look like this.
+
+```{r}
+#| echo: false
+tibble(group=c("Group A", "Group B"), case=c("k*a1", "b1"), control=c("k*a2", "b2")) |> 
+  gt() |> cols_align(align = "right")
+```
+
+-   Proportion in A: k a1/(k a1+k a2) = a1/(a1+a2), and proportion in B: b1/(b1+b2).
+
+-   Odds: for group A would be k a1/ k a2 = a1 / a2, and the odds for group B would be b1/b2,
+
+-   Odds ratio: (a1/a2) / (b1/b2).
+
+These all match what they should be.
+
+## Case-control study
+
+In a case-control study, one chooses individuals so that you have equal numbers of cases and controls. Suppose that meant we had to oversample the cases by k times, then the table might look like this.
+
+```{r}
+#| echo: false
+tibble(group=c("Group A", "Group B"), case=c("k*a1", "k*b1"), control=c("a2", "b2")) |> 
+  gt() |> cols_align(align = "right")
+```
+
+-   Proportion in A: k a1/(k a1+ a2), and proportion in B: k b1/(k b1+b2).
+
+-   Odds: for group A would be k a1/ a2, and the odds for group B would be k b1/b2.
+
+These don't match what they should be! (And neither does RR.)
+
+However...
+
+-   Odds ratio: (k a1/a2) / (k b1/b2) = (a1/a2) / (b1/b2).
+
+The odds ratio does match what it should be.
+
+AND conveniently, the OR is approximately the RR when the proportion is small – which is exactly the situation in which one would use a case-control study.

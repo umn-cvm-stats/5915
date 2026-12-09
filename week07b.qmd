@@ -1,0 +1,326 @@
+---
+title: "Proportion Tests Example"
+format:
+  html: default
+  revealjs:
+    output-file: week07b_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Belgium Covid Data
+    href: "data/SARS-CoV-2-Liantis-study.csv"
+    icon: file-bar-graph
+  - text: Quarto
+    href: week07b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+---
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag)
+```
+
+## COVID prevalence in Belgium
+
+Exploratory study of risk factors related to SARS-CoV-2 prevalence in nursing homes in Flanders (Belgium) during the first wave of the COVID-19 pandemic.
+
+Heidi Janssens, Stefan Heytens, Eline Meyers, Brecht Devleesschauwer, Piet Cools, Tom Geens.
+
+[PLOS ONE, Published: October 5, 2023](https://doi.org/10.1371/journal.pone.0292596)
+
+## About the study
+
+-   In fall of 2020, collected blood samples from \~60 residents and staff at \~20 nursing homes.
+
+-   Did more complex things to study risk factors, we'll focus on this:
+
+    -   "Prevalences (and 95% confidence intervals) were reported as frequencies of positive SARS-CoV-2 antibody tests proportional to the total sample size, using a one sample proportion test with continuity correction."
+
+-   We'll also ask if there were differences between residents and staff.
+
+## About the data
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/SARS-CoV-2-Liantis-study.csv") |>
+  mutate(Group=factor(Group),
+         Status=factor(Status),
+         Gender=factor(Gender),
+         Province=factor(Province),
+         Urban=factor(Urban)) |>
+  select(-NHcode)
+```
+
+```{r}
+skim(d)
+```
+
+## What next??
+
+-   data cleaning?
+-   explore data, graphically and numerically
+
+Remember our main question is about the prevalence of positive tests in the residents and the staff.
+
+## A partial review of our toolbox
+
+What are the types and roles of the variables of interest?
+
+```{r}
+#| echo: false
+tmp <- tibble(expl=c("no explanatory<br>variable", 
+                     "binary<br>explanatory", 
+                     "categorical<br>explanatory", 
+                     "numerical<br>explanatory"), 
+              cat=c("one-proportion test", 
+                    "two-proportion test",
+                    "independence test", 
+                    "logistic regression"),
+              num=c("one-sample t-test", 
+                    "two-sample t-test", 
+                    "ANOVA",
+                    "linear regression"))
+tmp |> gt() |>  tab_options(table.font.size = "90%") |>
+  fmt_markdown(columns = everything()) |>
+  cols_label(
+    expl = " ",
+    cat = "binary<br>response",
+    num = "numerical<br>response",
+    .fn = md
+  )
+```
+
+## What tools do we need here?
+
+What are types and roles of variables of interest?
+
+-   response variable: `Status`
+    -   binary , `Pos` / `Neg`
+-   explanatory variable: `Group`
+    -   binary, `res` (residents) / `hcw` (health care workers)
+
+So what tools do we use?
+
+-   For exploring the data:
+    -   Graphically: barplots
+    -   Numerically: counts/percents
+-   For inference:
+    -   one sample proportion CIs (for each group)
+    -   two sample proportion inference (to compare groups)
+
+## Exploring data
+
+A bar plot
+
+```{r}
+#| fig-alt: |
+#|   Bar plot of positive/negative status by group.
+ggplot(d) + aes(Group, fill=Status) + geom_bars() 
+```
+
+counts and percents are reported as part of the new inference function...
+
+```{r}
+#| echo: false
+#| eval: false
+
+# could get counts and percents manually
+
+# overall
+d |> count(Status) |> mutate(N=sum(n), p=n/N) |> 
+  filter(Status=="Pos")
+
+# by group
+d |> count(Status, Group) |> mutate(N=sum(n), p=n/N, .by=Group) |> 
+  filter(Status=="Pos")
+```
+
+## Proportions and confidence intervals
+
+```{r}
+one_proportion_inference(Status ~ 1, data=d)
+one_proportion_inference(Status ~ Group, data=d)
+```
+
+-   Use `~ 1` to do for all (ie, just one big group)
+-   Use `~ Group` to do separately by values of the variable `Group`
+
+## The Difference
+
+What if we want to test for differences between residents and staff?
+
+```{r}
+two_proportion_inference(Status ~ Group, data=d)
+```
+
+## Writing it up
+
+Methods:
+
+-   What question was being answered?
+-   What method was used?
+-   What variables were used, and in what roles?
+-   What output will be used?
+-   How will any assumptions be checked?
+
+Results:
+
+-   Never report a p-value without a measure of the size of the effect.
+-   Never report a point estimate without a corresponding confidence interval.
+-   Be clear about the direction of your effect.
+-   Always write about results in the context.
+
+Prefer to keep aims, methods, and results in the same order.
+
+For differences, report the results from individual groups too.
+
+## A writeup...
+
+**Methods:** To assess the rates of staff and residents, proportions and confidence intervals were computed, using the Wilson method. To assess differences in positive rate between staff and residents, a two-sample proportion test was used, and p-value and 95% CI was reported.
+
+**Results:** The residents had a positive rate of 18.9% (95% CI: 16.0%, 22.1%), while the health care workers had a positive rate of 14.9% (95% CI: 11.9%, 18.3%). The residents had a higher positive rate by 4.0 percentage points (95% CI: -0.4, 8.4), this difference was not statistically significant (p=0.08).
+
+# Using `umncvmstats` output
+
+## Making one table
+
+One could combine the several calls above into one table
+
+-   can put multiple things after the `~`
+-   can combine output using `combine_tests`
+
+```{r}
+combine_tests(
+  one_proportion_inference(Status ~ 1 + Group, data=d),
+  two_proportion_inference(Status ~ Group, data=d))
+```
+
+## Using underlying data
+
+-   These functions know how to format their output
+-   To get the underlying data, use `as_tibble`
+-   One can then make plots, etc.
+
+In practice, suggest storing result in a variable...
+
+```{r}
+res2 <- one_proportion_inference(Status ~ Group, data=d)
+```
+
+... and then asking for that variable to show the formatted output
+
+```{r}
+res2
+```
+
+... and using that same variable to get the underlying data to make a plot
+
+(which you normally wouldn't display in your report!)
+
+```{r}
+#| fig-width: 3
+#| fig-height: 6
+#| fig-alt: |
+#|   Column plot (with confidence intervals) of the
+#|   proportion positive by group.
+out2 <- as_tibble(res2)
+out2
+ggplot(out2, mapping=aes(x=.x_value, y=proportion)) +
+  geom_col() + 
+  geom_errorbar(aes(ymin=conf.low, ymax=conf.high), width=0.5) +
+  labs(x="Group", y="proportion positive (95% CI)")
+```
+
+# More on comparing proportions
+
+## What if a variable had three levels?
+
+Urban:
+
+-   hoog (stad): *high (city)*
+-   midden (rand): *middle (edge)*
+-   laag (platteland): *low (countryside)*
+
+## Separate one proportion CIs
+
+```{r}
+one_proportion_inference(Status ~ Urban, data=d)
+```
+
+## Independence test
+
+An "omnibus" test:
+
+-   null hypothesis is that the proportion in all the groups is the same
+-   two options:
+    -   chi-squared test, okay when all expected counts \> 5
+    -   Fisher's test, a little conservative but always okay to use
+-   `independence_test` will choose for you, or use `method` argument
+
+```{r}
+independence_test(Status ~ Urban, data=d)
+```
+
+## Pairwise proportion tests
+
+-   Can also *pairwise* proportion tests, each group against the others.
+-   Need to adjust for *multiple comparisons*
+
+This output shows both unadjusted and adjusted *p*-values.
+
+```{r}
+pairwise_proportion_inference(Status ~ Urban, data=d)
+```
+
+# Another story
+
+```{r}
+library(tidyverse)
+library(readxl)
+library(here)
+amu <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, AntimicrobialProtocols, AntifungalProtocols)
+```
+
+```{r}
+one_proportion_inference(AntimicrobialProtocols + AntifungalProtocols ~ 1, data=amu)
+```
+
+Is there evidence that antimicrobial protocols and antifungal protocols have different use rates?
+
+-   Can't use two-sample proportion test!
+-   That compares the same proportion in two groups
+-   Now we have two different proportions in the same group!
+
+## Paired proportion test
+
+Idea is to look at those that differ. The null hypothesis is that it would be equally likely to differ in each direction.
+
+```{r}
+xtabs(~AntimicrobialProtocols + AntifungalProtocols, data=amu)
+```
+
+Here there are 10 that differ
+
+-   9/10 (90%) have antimicrobial but not antifungal.
+-   Only 1/10 (10%) is the other way.
+-   We'd expect 50% of each if the null was true.
+
+```{r}
+paired_proportion_inference(AntimicrobialProtocols - AntifungalProtocols ~ 1, data=amu)
+```
+
+In code, put both variables before `~`, with `-`, as we're looking for a difference between them.

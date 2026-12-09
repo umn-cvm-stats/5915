@@ -1,0 +1,150 @@
+---
+title: "Science and Statistics"
+format:
+  html:
+    css: custom.css
+  revealjs:
+    output-file: week01a_slides.html
+    scrollable: true
+  docx: default
+format-links:
+  - text: Quarto
+    href: week01a.qmd
+    icon: file-text
+engine: knitr
+---
+
+## What is statistics? What is it useful for?
+
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
+From [Introduction to Modern Statistics](https://openintro-ims.netlify.app/){target="_blank"} by Çetinkaya-Rundel and Hardin:
+
+> Scientists seek to answer questions using rigorous methods and careful observations. These observations ... form the backbone of a statistical investigation and are called data. Statistics is the study of how best to collect, analyze, and draw conclusions from data.
+
+So why do we do statistics --- to help you answer your scientific questions!
+
+That's what I do, hopefully can help you do too.
+
+## What’s a scientific question?
+
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
+A question about a measurable, repeatable, phenomena that can be characterized by observation or experimentation.
+
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
+### **What are your scientific questions?**
+
+## Kinds of scientific questions
+
+Generally, they might be
+
+- descriptive
+- relational
+- causal
+
+They might be either
+
+- "yes/no" (testing a hypothesis)
+- or, more likely, "how much" (characterizing a phenomena)
+
+## Why "characterize" a phenomena?
+
+"How much" is usually much more interesting!
+
+What are some "parameters" we might want to estimate to characterize the phenomena of interest?
+
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
+- means
+
+- proportions
+
+- correlations
+
+- relationships (slopes)
+
+- etc...
+
+## Why statistics?
+
+Because "measurable and repeatable" sounds good, but in most cases...
+
+- we can't measure the phenomena perfectly precisely, and
+
+- we can't repeat the results exactly.
+
+Why not?
+
+## Sampling variability
+
+Lots of reasons why a phenomena might not be perfectly measurable and repeatable...
+
+- But statistics doesn't consider bias... that's up to you as a researcher to consider.
+
+Sampling variability is variability that is inherent to our measurement or sampling.
+
+- Even if we do the experiment again in exactly the same way, we'll (usually) have different results.
+
+If you don't have this kind of variability, don't need statistics!
+
+Statistics is how we evaluate evidence in the presence of this variability.
+
+## Validity of claim
+
+- sample vs population
+- descriptive vs inferential statistics
+- sample statistic vs population parameter
+
+Is the sample representative of the population? Can we use it make an inference?
+
+A random sample is preferred, though no sample will be perfectly representative due to random chance -- but this is what statistics is about! Other reasons are not considered!
+
+## Nature of claim
+
+- observational vs experimental study
+
+An experimental study is one where the researcher applies a treatment to some of the subjects, preferably by random assignment. This kind of study provides experimental evidence for causation.
+
+## Strength of claim
+
+- more exploratory vs more confirmatory
+- hypothesis-generating vs hypothesis-testing
+
+A more confirmatory study has a clearly defined hypothesis and analysis plan, and sticks to that plan. This leads to stronger evidence.
+
+Look for the *timing* of the investigator's choices. Were they before the data was collected and analyzed? Or during the process? Or even afterwards? The more they made their plan ahead of time, the more confirmatory the study is.
+
+Think of this as a continuum, not an either-or.
+
+## Rigor of claim
+
+- random sampling vs convenience sampling
+  - how were the subjects (units) of the study chosen?
+- random assignment (and blocking)
+  - how was it decided which subjects (units) got which treatment?
+
+A study can have both, neither, or just one.
+
+Other considerations...
+
+- control group? (and blinding/sham/placebo)
+- confounders?
+- replication vs psuedoreplication
+  - both within studies and across studies, and the perils of psuedoreplication
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+- [Back to site](week01a.qmd)
+- [Next Slides](week01b_slides.html)
+:::

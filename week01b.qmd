@@ -1,0 +1,48 @@
+---
+title: "Getting to Know You"
+format:
+  html: default
+  revealjs:
+    output-file: week01b_slides.html
+engine: knitr
+---
+
+# Getting to know each other
+
+## Getting to know me (past/present/future)
+
+Aaron Rendahl, PhD in Statistics (2008, University of Minnesota)
+
+- Manager of Statistical Consulting Center, in UMN School of Statistics 2008--2017
+  - Collaborated with many CVM and St. Paul researchers in that role
+- CVM Faculty since 2017, role roughly half collaborating with researchers and half teaching.
+- Future? In many ways, this is the perfect job for me.
+
+## Getting to know the course
+
+[Course Information and Policies](syllabus.html){target="_blank"}
+
+Grading may be unique; with the small number of students I'm going to try assess and grading collaboratively.
+
+- I will provide weekly assignments for you to work on. Sometimes I may ask you to upload your work to Canvas, other times I may ask you to prepare to discuss it with me, and other times it may just be work for you to do on your own for your own learning.
+
+- We will meet bi-weekly (or more often, if needed) to discuss the assignments. I will make it clear what these discussions will be about. These will be a chance for us to get to know each other better, and for you to demonstrate the ability to talk about statistical ideas in conversation with another scientist.
+
+- At the end of the semester, there will be a final take-home exam of several analyses, and a final one-on-one meeting with final discussion topics, including the analyses you did.
+
+## Getting to know you
+
+Please share your preferred name, your gender pronouns, and something about:
+
+1.  your past; could be a location, a role, or anything else you are comfortable sharing
+
+2.  your present (including department and advisor, if applicable), and
+
+3.  your future; where do you hope to be in X years?
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+- [Back to site](week01b.qmd)
+- [Next Slides](week01c_slides.html)
+:::

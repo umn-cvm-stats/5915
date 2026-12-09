@@ -1,0 +1,63 @@
+---
+title: "Guidelines for Writing up Analyses"
+---
+
+For all homework assignments involving a data analysis, I expect you to write three sections: Details, Methods, and Results. At least one plot should also be included.
+
+## Details
+
+The "Details" section is where you show your work. Think of this audience for this section as the next researcher in your lab (possibly future you...) who needs to understand what you did.
+
+Here's a rough checklist of how to accomplish this.
+
+- Read in the data and make sure it looks okay. I may give you code that skips the metadata and converts the categorical variables to factors. Make sure you know how to do that, I may not always provide that code.
+
+- Determine how the variables in the data set relate to the questions of interest. What types are they, and what roles do they play? In some assignments, I'll usually only give you the variables you'll need. In the future, there may be other variables in the data set that relate to other questions.
+
+- Make exploratory plot(s) about the variables of interest. Confirm that everything looks as you expect it to and start building some intuition about the question of interest.
+
+- If appropriate, also calculate some descriptive statistics, for the same reasons. These may be reported as part of the analysis output, if so, no need to do so here.
+
+- Decide what kind of analysis is appropriate by using your decisions above about what types of variables they are and what roles they play. For most assignments, I'll tell you what analyses to do, but make sure you consider for yourself why those methods are appropriate here. If necessary, check any assumptions. Write a note to "future you" about why you made your choices (or why the given choice was appropriate).
+
+- Determine what output you're going to need to answer the question. Note that I try to phrase the questions intentionally to ask you to consider how big the difference is, rather than simply asking something like "is there an association."
+
+Remember, the idea is to explain enough so that you could understand what you did and why when you go back to it six months from now. Once you've done the above, you should now have enough information to begin writing the methods section, though you may have to add information later based on exactly which version of the test is chosen. Then...
+
+- Do the analysis. Depending on the analysis, you may include your work either here or directly in the results section. Either way, be sure to provide enough explanation that a future reader can know what you did from the explanation, not from the code.
+
+## Methods
+
+You should now have enough information to begin writing the methods section, though you may have to add information later based on exactly which version of the test is chosen. This should be a "complete" methods section, including (from [Week 7](http://users.stat.umn.edu/~rend0020/5915_2026/week07b.html#writing-it-up)):
+
+- What question was being answered?
+
+- What method was used?
+
+- What variables were used, and in what roles?
+
+- What output will be used?
+
+- How will any assumptions be checked?
+
+## Results
+
+Finally, write a "complete" results section. This will likely include some R code and output, depending on the analysis, but that could also be in the "details" section and simply discussed here.
+
+Guidelines for the results section (from [Week 7](http://users.stat.umn.edu/~rend0020/5915_2026/week07b.html#writing-it-up)):
+
+- Never report a p-value without a measure of the size of the effect.
+
+- Never report a point estimate without a corresponding confidence interval.
+
+- Be clear about the direction of your effect.
+
+- Always write about results in the context.
+
+Prefer to keep aims, methods, and results in the same order.
+
+For differences, report the results from individual groups too; that gives important context to the results.
+
+- Finally, make a plot to accompany your analysis that you think helps to tell the story. This could either be a plot from the raw data or a plot that used the output from the analysis. Be sure to make appropriate labels.
+
+Above all, be sure your results section answers the scientific question.

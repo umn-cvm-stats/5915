@@ -1,0 +1,22 @@
+---
+title: "Essential Statistics for Life Sciences"
+format: 
+  html: default
+---
+
+CMB/VMED 5915\
+University of Minnesota College of Veterinary Medicine\
+Fall 2026\
+Aaron Rendahl, PhD
+
+This course is a broad overview of the principles and methods of statistical analysis used in life sciences research, including biological, veterinary, and translational research, and provides the background needed to understand and apply commonly used statistical methods.
+
+This course will help you be able to:
+
+- Interpret statistical results, both in published papers and in computer output, especially concerning p-values and confidence intervals.
+- Know when common statistical tests are appropriate (and when they are not).
+- Perform essential analyses, including t-tests, proportion tests, ANOVA, and regression, using the R software environment and Quarto for reproducibility.
+
+Essential Statistics for Life Sciences is offered in two 90-minute sessions per week to allow time for meaningful in-class learning activities to take place. Classes will include general instruction and background information, detailed examples of how to perform the analyses, with actual data sets, and discussion on how the topic has been applied in biological research, including reading and assessing papers in the field. Students will be expected to take an active role during class sessions in learning activities, including computing, and small and large group discussion. Classes will be streamed on Zoom and recorded, though my attention will be focused on those in person.
+
+Course Instructor is Aaron Rendahl, PhD, Assistant Professor of Statistics and Informatics in the College of Veterinary Medicine. I have been collaborating with CVM researchers on their research studies since 2008, with over one hundred collaborative publications, and have provided advice and guidance on uncounted more. Chances are, I’ve worked with someone you know! I’m looking forward to again bringing my experience applying and explaining statistical ideas to the classroom. Looking forward to meeting you!

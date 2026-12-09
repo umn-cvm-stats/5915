@@ -1,0 +1,236 @@
+---
+title: "Review Outline"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week15b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: true
+code-overflow: wrap
+---
+
+## Exploring/Presenting Data
+
+### Numerical tools (descriptive statistics):
+
+-   For categorical data: counts and proportions
+
+-   For numerical data: mean, standard deviation, median, quantiles (IQR), min/max (range)
+
+### Graphical tools:
+
+-   categorical data: bar plots
+
+-   numerical data: histograms/density plots
+
+-   numerical response by categorical explanatory: boxplots (possibly with swarmed points)
+
+-   numerical response and numerical explanatory: scatterplots
+
+-   use color and facetting to explore more complex relationships
+
+-   also bar plots/dotplots with error bars
+
+## Understanding statistical inference
+
+-   Understand the idea of sampling distributions and what standard error is
+
+-   Correctly interpret p-values and confidence intervals
+
+-   Understand how margin of error, confidence interval, Z-score and p-value is computed from an estimate/SE/null, using normal based inference
+
+## Methods for statistical inference
+
+A note on the inference methods we've learned: All these methods assume the observations are independent, and for numerical data, assume they're roughly normally distributed. Not all real data looks like this! There are more sophisticated methods for dealing with these situations, so don't try to use these methods when not appropriate.
+
+Always start with an exploratory graphic, to check for bad data and build intuition about the question of interest
+
+### Inference about one variable:
+
+-   one binary variable: **one-sample proportion test**
+
+    -   Report estimate and 95% CI of the proportion, and p-value (if there's a hypothesis of interest)
+
+    -   Three choices:
+
+    -   Asymptotic method: Rule of thumb: \>10 successes and failures, good only if want symmetric CI
+
+    -   Wilson method: Rule of thumb: \>5 successes and failures, gives desired confidence on average (with no continuity adjustment)
+
+    -   Exact (Clopper-Pearson) method: Always okay to use, gives at least desired confidence (so is conservative, with wider CIs and larger p-values than others)
+
+-   one numerical variable: **one-sample t-test**
+
+    -   Data should be roughly normally distributed
+
+    -   May need to log-transform; if so, back-transform to report results
+
+    -   Get estimate and 95% CI for mean, also p-value (if there's a hypothesis of interest)
+
+### Inference about the relationship between two variables:
+
+-   binary response and binary explanatory: **two-sample proportion test**
+
+    -   Note: chi-squared/Fisher and logistic regression also can be used
+
+    -   Report estimate and 95% CI of the difference in proportions and p-value for null hypothesis of no difference
+
+    -   Supplement with estimates and CIs of individual proportions
+
+-   two categorical variables: **chi-squared/Fisher's**
+
+    -   An omnibus test of independence so just a p-value, no estimates or CIs
+
+    -   So should supplement with estimates and possibly CIs of specific proportions of interest
+
+    -   chi-squared method: Should have \>5 expected successes and failures, gives desired Type I error on average (with no continuity adjustment)
+
+    -   Fisher's exact method: Always correct, but is conservative (larger p-value)
+
+-   numerical response and binary explanatory: **two-sample t-test** (or **Wilcoxon test**). For t-test...
+
+    -   Data should be roughly normally distributed in each group, can have different variances though
+
+    -   May need to log-transform; if so, back-transform to report results and report ratio or percent change
+
+    -   Should use the unequal variance version (default in R)
+
+    -   Get estimate and 95% CI for difference and p-value for null hypothesis of no difference
+
+    -   Usually supplement with mean/CI for each group separately
+
+    -   Note: can use ANOVA here too, though that assumes equal variance
+
+    -   Use Wilcoxon test if t-test not appropriate
+
+-   two numerical responses, each measured on same individual: **paired t-test** (or **paired Wilcoxon test**). For t-test...
+
+    -   Differences should be roughly normally distributed
+
+    -   May need to log-transform; if so, back-transform to report results and report ratio or percent change
+
+    -   Get estimate and 95% CI for difference, also p-value for null hypothesis of no difference
+
+    -   Often supplement with mean/CI for each group separately
+
+    -   Use Wilcoxon test when not appropriate.
+
+-   numerical response and categorical explanatory: **ANOVA**
+
+    -   Data should be roughly normally distributed in each group, with about the same variability
+
+        -   If unequal variance can do pairwise t-tests with adjustment for multiple comparisons
+
+    -   May need to log-transform; if so, back-transform to report results and report ratio or percent change
+
+    -   Report ANOVA table to test for an overall effect (omni-bus test)
+
+    -   Report pairwise differences using Tukey HSD adjustment to look for more specific differences
+
+        -   Can use compact letter display with mean/CI for each group to summarize
+
+        -   Can also report estimates, 95% CI and adjusted p-value for each difference separately
+
+-   numerical response and numerical explanatory: **linear regression**
+
+    -   Note: correlation also a useful tool, especially if two variables don't have defined roles
+
+    -   Check assumptions (LINE) using diagnostic plots
+
+    -   May need to log-transform; if so, back-transform to report results and report ratio or percent change
+
+    -   Can use a spline to add curvature to the fit
+
+    -   Usually report estimate and 95% CI for slope, with p-value for no association (slope of 0)
+
+    -   Sometimes report full regression equation
+
+    -   Often examples of predicted (fitted) values for selected values of the predictor can be of interest, with either confidence intervals or prediction intervals (or both)
+
+-   binary response and numerical or categorical explanatory: **logistic regression**
+
+    -   Usually report estimate and 95% CI for odds ratio, with p-value for no association \[log(OR)=0\]
+
+        -   For continuous predictor, OR is like a slope (ie, OR for a unit increase in predictor)
+
+        -   For categorical predictor, use Tukey HSD pairwise comparisons to get pairwise OR and CI
+
+    -   Sometimes report full regression equation
+
+    -   Often examples of predicted (fitted) probabilities and CIs for selected values of the predictor can be of interest, to help interpret the OR
+
+\
+
+**Inference about the relationship between one response variable and more than one predictor variable:**
+
+-   numerical response: general term for analysis is **linear model** or **multiple linear regression**
+
+-   for special case of two categorical explanatory variables, sometimes called **two-way ANOVA**
+
+-   **binary response: logistic model or multiple logistic regression**
+
+    -   For linear model, check assumptions (LINE) using diagnostic plots or (when only categorical predictors) by boxplots; May need to log-transform; if so, back-transform to report results and report ratio or percent change
+
+    -   Consider if model should be additive (effects of each variable just add together) or should have interactions (allowing for effects of one variable to depend on values of another variable)
+
+    -   Report ANOVA table (linear model) or deviance table (logistic model) to test for overall effects of each variable
+
+    -   Generally, report estimates, slopes, and/or pairwise differences of interest, with CI and p-values. For logistic regression, back-transform to probabilities or odds ratios. 
+
+    -   Exactly what is of interest will depend on the scientific question. For each variable of interest, might report an overall effect (if additive model or little evidence of an interaction), or report effects separately for given values of other variables (if interaction)
+
+    -   Often examples of predicted (fitted) estimates (for linear model) or probabilities (for logistic model) and CIs for selected values of the predictor can be of interest, to help interpret the result
+
+### Power
+
+We only did power in the the two-sample t-test situation, though did it for four situations
+
+-   traditional (to claim non-zero difference)
+
+-   precision (to claim that the ME is small)
+
+-   equivalence (to claim that the difference is small)
+
+-   for a particular difference (to claim the difference is bigger than a desired value)\
+
+## **Writing about statistical analyses**
+
+Methods:
+
+-   What is the question this will answer?
+
+    -   Connect back to your aims and try to keep in the same order
+
+-   What is the name of the analysis performed?
+
+-   What variables were used, and in what roles?
+
+-   What output will be examined to answer the questions?
+
+-   How will any assumptions be checked?\
+
+Results: Explain the result in the context of the original question. Be sure to include
+
+-   What’s the direction of the effect?
+
+-   What’s the estimated size of the effect (with CI)?
+
+    -   never report a point estimate without a corresponding confidence interval!
+
+-   If desired, state p-value and significance.
+
+    -   never report a p-value without a measure of the size of the effect!
+
+-   Make a table or graphic to demonstrate the results.
+
+-   Try to keep your results in the same order as your methods and your aims, and use similar language for each, so that a reader can connect them easily
+
+### 

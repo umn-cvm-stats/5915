@@ -1,0 +1,79 @@
+---
+title: "TODO 7: Proportions"
+---
+
+Here some analyses about proportions for you to try. I strongly suggest you do all of them, but you only need to turn in one of these. Use the [Guidelines for Writing Up Analyses](week07todo_writing_resources.qmd) for this assignment.
+
+# Proportion Inference Analyses
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+## Part 1: Cow Isolation
+
+It is believed that some cows prefer isolation when calving, and will move to an individual pen when it is time to give birth. This study tested if they would be more likely to that when the individual pen had a gate on it for additional isolation. In this study, cows either were placed in a location where the individual pen had a gate, or where it did not, and their choice of whether or not to use the pen was recorded.
+
+How does the proportion that use the pen relate to if there's a gate?
+
+Data from [doi:10.1371/journal.pone.0191128](https://doi.org/10.1371/journal.pone.0191128)
+
+```{r}
+#| message: false
+cows <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/cow_isolation.csv", skip=8) |> 
+  mutate(Gate=factor(Gate), inPen=factor(inPen)) |> 
+  select(-ID)
+skim(cows)
+```
+
+For this question, you'll use a two-sample proportion test. Be sure also report the proportions and confidence intervals for the individual proportions too, as that's important context.
+
+For a plot, consider either a bar plot of the counts (see [these examples](http://users.stat.umn.edu/~rend0020/5915_2024/week02a.html#plotting-counts)) or a plot of the estimated proportions for each group with 95% CI error bars (see [this example](http://users.stat.umn.edu/~rend0020/5915_2024/week07b.html#using-umncvmstats-output)), and be sure to label the axes meaningfully.
+
+## Part 2: Cat Dental Procedures
+
+Overuse of antimicrobial products is a growing problem. In this study, records on dental procedures in cats were accessed, the number of extractions performed (None, 1-2, or 3+) and whether or not antimicrobial was used (Yes/No).
+
+How does the proportion that use an antimicrobial relate to the number of extractions?
+
+Data inspired by [doi:10.1371/journal.pone.0295070](https://doi.org/10.1371/journal.pone.0295070)
+
+```{r}
+#| message: false
+cats <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/AntimicrobialDentalWork.csv", skip=4) |>
+  mutate(NumExtractions=factor(NumExtractions) |> 
+           fct_relevel(c("None", "1-2", "3+")),
+         Antimicrobial=factor(Antimicrobial))
+skim(cats)
+```
+
+For this question, you'll use an independence test and a pairwise proportion tests. Be sure also report the proportions and confidence intervals for the individual proportions too, as that's important context. For plots, consider the same type of plots as in Part 1.
+
+- Also, for this question, be sure to consider what your results mean, and interpret the statistical significance appropriately. I've chosen this data set on purpose so that the results should feel odd. Make sure you think about how you might explain these results to a member of your research group who hasn't had a statistics class.
+
+## Part 3: Dog Jealousy
+
+30 dogs were tested to see if they had jealous responses while their owner was playing with either a stuffed dog or a stuffed pumpkin (actually a jack-o-lantern).
+
+How does the proportion with a jealous response relate to the toy type?
+
+Data inspired by [doi:10.1371/journal.pone.0094597](https://doi.org/10.1371/journal.pone.0094597)
+
+```{r}
+#| message: false
+dogs <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/jealousy.csv", skip=4) |> 
+  mutate(StuffedDog=factor(StuffedDog), StuffedPumpkin=factor(StuffedPumpkin))
+skim(dogs)
+```
+
+For this part, you'll use a paired proportion test. Again, be sure also report the proportions and confidence intervals for the individual proportions too, as that's important context. You could use either of the plot types mentioned above here also, though the interpretation is somewhat different for the bar plot.
+
+- Also, for this question, make sure you know what the proportion reported as part of the paired proportion test is and can describe it in context.

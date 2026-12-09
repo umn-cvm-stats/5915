@@ -1,0 +1,424 @@
+---
+title: "Scatterplots and Correlations"
+format:
+  html: default
+  revealjs:
+    output-file: week04a_slides.html
+    scrollable: true
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week04a.qmd
+    icon: file-text
+  - text: Possum Data
+    href: http://www.stat.umn.edu/~rend0020/5915_data/possum.xlsx
+    icon: file-bar-graph
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+---
+
+Download [possum data](http://www.stat.umn.edu/~rend0020/5915_data/possum.xlsx).
+
+## Recap (Categorical)
+
+-   One categorical variable:
+    -   counts/proportions
+    -   barplots
+-   Two categorical variables:
+    -   conditional proportions
+    -   compare proportions (absolute/relative)
+    -   barplots (stacked/side-by-side)
+
+## Recap (Numerical)
+
+-   One numerical variable:
+    -   mean/SD/median/quantiles
+    -   boxplots, histograms, "bar" plots
+    -   log-transformations
+-   One numerical variable, one categorical:
+    -   compute/compare mean (etc) by category
+    -   make separate plots by category
+
+## And now...
+
+-   Two continuous variables
+
+    -   scatterplots, creating and describing
+
+    -   correlation
+
+# Creating scatterplots
+
+## Libraries and Data
+
+```{r}
+#| message: false
+library(conflicted)
+library(tidyverse)
+library(here)
+library(readxl)
+library(umncvmstats)
+conflicts_prefer(dplyr::filter, dplyr::lag)
+```
+
+We'll be using a [dataset about possums](http://www.stat.umn.edu/~rend0020/5915_data/possum.xlsx); this data consists of nine morphometric measurements on each of 104 mountain brushtail possums, trapped at seven Australian sites from Southern Victoria to central Queensland.
+
+```{r}
+possum <- read_excel(here("data","possum.xlsx"), skip=7, na="NA") |>
+  mutate(sex=factor(sex) |> fct_recode("male"="m", "female"="f"),
+         site=factor(site),
+         population=factor(population))
+skim(possum)
+```
+
+## Basic scatterplot code
+
+```{r}
+#| fig-alt: Scatter plot of total length by foot length.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
+  geom_point() +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+```
+
+## color by sex?
+
+```{r}
+#| fig-alt: |
+#|   Scatter plot of total length by foot length,
+#|   with points colored by sex.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) + 
+  geom_point() +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+```
+
+## by sex and pop?
+
+```{r}
+#| fig-alt: |
+#|   Scatter plot of total length by foot length,
+#|   with points colored by sex and faceted by population group.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) + 
+  geom_point() +
+  facet_wrap(~population) +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+```
+
+::: {.content-hidden unless-format="revealjs"}
+
+------------------------------------------------------------------------
+:::
+
+Can you make a plot of tail length (`tail_len`) by skull width (`skull_wid`), with color by population (`population`) and faceted by sex (`sex`)?
+
+::: {.content-hidden unless-format="revealjs"}
+Here's the previous plot...
+
+```{r}
+#| fig-alt: |
+#|   The previous plot repeated: Scatter plot of total length by foot length,
+#|   with points colored by sex.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len, color=sex)) + 
+  geom_point() +
+  facet_wrap(~population) +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+```
+:::
+
+## age?
+
+```{r}
+#| fig-alt: |
+#|   An initial attempt at a scatter plot of total length by age
+#|   with points colored by sex.
+ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) + 
+  geom_point() +
+  labs(x="Age", y="Total Length (cm)")
+```
+
+## Improve the x-axis...
+
+```{r}
+#| fig-alt: |
+#|   A revision of a scatter plot of total length by age
+#|   with points colored by sex. The x-axis now has ticks at integer values.
+ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) + 
+  geom_point() +
+  scale_x_continuous(breaks=seq(0, 10, by=2)) +
+  labs(x="Age", y="Total Length (cm)")
+```
+
+## Fix the overlaid points (beeswarm)
+
+```{r}
+#| fig-alt: |
+#|   Another revision of a scatter plot of total length by age
+#|   with points colored by sex. The points are now beeswarmed.
+ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) +
+  geom_beeswarm() +
+  scale_x_continuous(breaks=seq(0, 10, by=2)) +
+  labs(x="Age (with offset)", y="Total Length (cm)")
+```
+
+## Fix the overlaid points (jitter)
+
+```{r}
+#| fig-alt: |
+#|   Another revision of a scatter plot of total length by age
+#|   with points colored by sex. The points are now jittered.
+ggplot(data=possum, mapping=aes(x=age, y=total_len, color=sex)) + 
+  geom_jitter(width=0.1) +
+  scale_x_continuous(breaks=seq(0, 10, by=2)) +
+  labs(x="Age (with jitter)", y="Total Length (cm)")
+```
+
+## try some options
+
+-   `geom_beeswarm(spacing = ...)`
+
+    spacing controls the relative amount of swarm, 1 is default
+
+-   `geom_jitter(width = ... )`
+
+    `width` controls how wide, adds ± `width` at random
+
+-   Other choice for axis ticks?
+
+What's your favorite version?
+
+# Describing scatterplots
+
+## Words to use...
+
+-   strength: none/weak/moderate/strong?
+
+-   direction: positive/negative?
+
+-   linearity: linear/curvature?
+
+-   shape: oval? funnel?
+
+## Correlation
+
+-   association: general term for relatedness
+
+-   correlation: has specific technical meaning
+
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
+**correlation**: A number between -1 and 1 that indicates the strength of the linear association.
+
+-   -1: completely negative correlation
+-   0: no correlation
+-   +1: completely positive correlation
+
+## Examples
+
+```{r}
+#| eval: false
+guess_cor()
+```
+
+```{r}
+#| echo: false
+#| fig-alt: "A sample scatterplot."
+guess_cor(seed=5966, answer="hide")
+```
+
+-   Use `guess_cor()` to make some random scatterplots.
+-   What is the strength, direction, linearity, and shape?
+-   What do you think the correlation is?
+-   Remember an interesting sample number to share with the class.
+    -   `guess_cor(##)` will recreate that plot
+
+## Try a bunch!
+
+-   Which sample did you guess the closest for? the farthest?
+-   Which sample had the strongest correlation? the weakest?
+-   Which sample was the most non-linear?
+-   Which sample had the oddest shape?
+
+## Computing a correlation
+
+Back to the possums, what's your guess?
+
+```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
+  geom_point() +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+```
+
+## Compute correlation
+
+Using function from `umncvmstats`, this uses *formula notation*.
+
+`response ~ explanatory, data = ...`
+
+Roles don't matter for correlation, though.
+
+```{r}
+correlation_inference(foot_len ~ total_len, data=possum)
+```
+
+We'll discuss confidence intervals and p-values later...
+
+# Fitting a line
+
+## Making a guess
+
+Try changing the intercept and slope to get what you think is the best fit.
+
+```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length,
+#|   with a line added with intercept 0 and slope 1.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
+  geom_point() +
+  geom_abline(intercept=0, slope=1)
+```
+
+## Comparing to "best fit"
+
+Use `geom_smooth` to add the best fit line. How'd you do?
+
+```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length,
+#|   with a line added with intercept 45 and slope 0.62,
+#|   as well as a best fit line using least squares.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
+  geom_point() +
+  geom_abline(intercept=45, slope=0.62) +
+  geom_smooth(method="lm", se=FALSE)
+```
+
+## Why were you (likely) off?
+
+-   Regression lines aren't symmetric!
+
+-   They show the estimated average value of y given x
+
+    -   Imagine slices going each direction
+
+-   correlation is the slope in terms of standard deviations,
+
+    in either direction!
+
+::: {.content-hidden unless-format="revealjs"}
+
+------------------------------------------------------------------------
+
+-   Regression lines aren't symmetric!
+-   Imagine slices going each direction
+:::
+
+```{r}
+#| echo: FALSE
+#| fig-alt: |
+#|   A scatterplot of total length (scaled) by foot length (scaled),
+#|   with a line added with intercept 0 and slope 1, lines
+#|   showing the best fit lines in both directions, and selected
+#|   slices to illustrate the average in each direction.
+possum.cor <- 0.4448318
+tt <- tibble(x=-1, y=-1, w=c(0.5, Inf), h=c(Inf, 0.5), 
+             intercept=0,
+             slope=c(possum.cor, 1/possum.cor),
+             group=c("h", "v"))
+ggplot(data=possum, mapping=aes(scale(foot_len), scale(total_len))) + 
+  geom_point() +
+  geom_tile(data=tt, aes(x=x, y=y, width=w, height=h, fill=group),
+            alpha=0.5) +
+  geom_abline(aes(intercept=0, slope=slope, color=group), data=tt) +
+  geom_abline(intercept=0, slope=1, lty=2) +
+  theme(aspect.ratio=1, legend.position="none")
+```
+
+## "Least squares" fit {.nostretch}
+
+-   y = beta_0 + beta_1 \* x + e
+
+-   minimize sum of squared residuals (e)
+
+-   `lm` function to fit a "linear model"; also uses formula notation
+
+```{r}
+#| fig-alt: |
+#|   A scatterplot of total length by foot length,
+#|   with a line added using the coefficients from the model.
+m1 <- lm(total_len ~ foot_len, data=possum)
+m1
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
+  geom_point() +
+  geom_abline(intercept=57.25, slope=0.436)
+```
+
+In practice, use `geom_smooth(method="lm")` instead of `geom_abline`, as shown earlier.
+
+## Interpreting the values
+
+-   total length = 57.25 + 0.436 × foot length
+-   The slope is 0.436; for every mm increase in the foot length, the total length increases on average by 0.436 cm.
+    -   Generally, for every unit increase in the explanatory variable, the response variable increases by \[the slope\] units.
+-   The intercept is 57.25: An animal with zero foot_length has on average a head length of 57.25 mm.
+    -   Huh?
+
+## What about the other way? {.nostretch}
+
+```{r}
+#| fig-alt: |
+#|   A scatterplot of foot length by total length,
+#|   with a line added using the coefficients from the model.
+m2 <- lm(foot_len ~ total_len, data=possum)
+m2
+ggplot(data=possum, mapping=aes(x=total_len, y=foot_len)) + 
+  geom_point() +
+  geom_abline(intercept=28.96, slope=0.453)
+```
+
+-   foot length = 28.96 + 0.453 × total length
+
+-   for every cm increase in total length, the foot length increases on average by 0.453 mm.
+
+The first way, though...
+
+-   for every mm increase in the foot length, the total length increases on average by 0.436 cm.
+
+## Direction of regression matters!
+
+-   As seen earlier, direction matters.
+-   This why originally called "regression"
+    -   tall parents tend to have children who are shorter than them
+    -   short parents tend to have children who are taller then them
+        -   their children "regress" to the mean
+
+::: {.content-hidden unless-format="revealjs"}
+. . .
+:::
+
+-   And works other way too!
+    -   tall children tend to have parents who are shorter than them
+    -   short children tend to have parents who are taller then them
+        -   the parents also "regress" to the mean!
+            -   their children "regress" to the mean
+
+## Why "least squares"?
+
+-   Generalizes the mean to two dimensions
+
+-   Good mathematical properties (compared to median)
+
+## Try it...
+
+Fit the best-fit line for
+
+-   tail length (`tail_len`) as response
+
+-   by skull width (`skull_wid`) as predictor
+
+Explain what both values mean in words.

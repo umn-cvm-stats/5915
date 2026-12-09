@@ -1,0 +1,11 @@
+---
+title: "Week 3 Resources"
+---
+
+- [IMS Chapter 5](https://openintro-ims.netlify.app/explore-numerical){target="_blank"}, on exploring numerical data
+
+- [IMS Chapter 6](https://openintro-ims.netlify.app/explore-applications){target="_blank"} on improving plots, which we only briefly discussed.
+
+- [MDSR Chapter 3](https://mdsr-book.github.io/mdsr3e/03-datavizII.html) on the grammar of graphics
+
+- [umncvmgraphics: About Graphics](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html)

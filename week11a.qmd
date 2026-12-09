@@ -1,0 +1,372 @@
+---
+title: "Two-way ANOVA"
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week11a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+Remember the bear data from a previous homework?
+
+-   Response: faecal cortisol metabolites (FCM), a "well-established tool to quantify stress in captive and free-ranging species"
+
+-   Explanatory:
+
+    -   Season (spring/fall)
+
+    -   Area (new, see below)
+
+There are two subpopulations of bears in the Polish Carpathian Mountains; one lives in Bieszczady Mountains, where they are artificially fed, and the other lives in the Trata Mountains, where they are not artificially fed. A recent study investigated how seasonal patterns differed between these two groups. In particular, they wanted to know if the bears that are being fed have lost seasonal patterns in their diet and hormones.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/data/bear_scat.csv")
+```
+
+```{r}
+#| fig-alt: |
+#|  Boxplots of FCM by season, by area; with beeswarmed points.
+ggplot(d) + aes(Season, FCM) + facet_wrap(~Area) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm() +
+  scale_y_log10()
+```
+
+## Goals for today
+
+What do the coefficients mean in an ANOVA?
+
+What is the difference between an "additive" two-way ANOVA and one with an interaction?
+
+How do we interpret the results from both?
+
+How do we choose between them?
+
+## A simple (one-way) ANOVA:
+
+Let's ignore area for now. This is almost what you did in the homework...
+
+```{r}
+m1 <- lm(log(FCM) ~ Season, data=d)
+```
+
+```{r}
+model_anova(m1)
+model_coefs(m1) |> set_digits(decimals=2)
+```
+
+Review of model coefficients:
+
+We've only looked at the Anova result before; now we're also going to look at the coefficients, as that will help us understand more complex models.
+
+-   "intercept": estimated mean when all other variables in the model are zero.
+
+-   "Seasonspring": indicator variable (0 or 1) 1 if the Season is "spring" and 0 otherwise. Use `I`(Season = "spring") to denote mathematically.
+
+    Note that "Seasonfall" is missing! It's not needed as we know that Season is "fall" whenever "Seasonspring" is 0. There's always one level that is missing; this level is called the "baseline" level.
+
+-   We can write out a mathematical equation for the estimated mean:
+
+    -   log(FCM) = 7.06 - 0.77 × `I`(Season="spring")
+
+-   From this we could compute the means for both groups
+
+    -   For "fall" 7.063 - 0.77 × 0 = 7.06
+
+    -   For "spring": 7.063 - 0.77 × 1 = 6.29
+
+    -   Checking with `model_means`:
+
+```{r}
+model_means(m1, ~Season, backtransform=FALSE) |> set_digits(decimals=2)
+```
+
+We'd backtransform to write this up.
+
+## A "two-way" ANOVA
+
+A "two-way" ANOVA means there are two categorical predictors -- at the same time.
+
+```{r}
+m2 <- lm(log(FCM) ~ Area + Season, data=d)
+```
+
+```{r}
+model_anova(m2)
+```
+
+### The coefficients
+
+Here are the coefficients for the model:
+
+```{r}
+model_coefs(m2)
+```
+
+-   What are the "baseline" values for Area and Season?
+
+    -   artificially fed (for Area) and fall (for Season)
+
+-   Can you write out the equation (without me explaining further)?
+
+    -   6.50 + 0.87 × `I`(Area is not fed) - 0.32 × `I`(Season is spring)
+
+-   What are the estimates for the four groups?
+
+    -   artificially fed / fall: `6.50 + 0.87 * 0 - 0.32 * 0 = 6.50`
+    -   not fed / fall: `6.50 + 0.87 * 1 - 0.32 * 0 = 7.37`
+    -   artificially fed / spring: `6.50 + 0.87 * 0 - 0.32 \times 1 = 6.18`
+    -   not fed / spring: `6.50 + 0.87 * 1 - 0.32 * 1 = 7.05`
+
+Compare with `model_means` (slight differences due to rounding); we use `+` to specify that we want the means for the Area and Season combinations
+
+```{r}
+model_means(m2, ~ Area + Season, backtransform=FALSE) |> 
+  set_digits(decimals=2)
+```
+
+### All pairwise model means
+
+One could get all pairwise combinations using `pairwise_model_means.`
+
+Here I am letting it backtransform by default.
+
+```{r}
+pairwise_model_means(m2, ~ Area + Season) |> 
+  set_digits(decimals=2)
+```
+
+### More on model_means
+
+One could ask for the means for only Area or only Season; this averages over the other variables in the model.
+
+For Area
+
+-   artificially fed in the spring/fall was 6.18/6.50, for an average of 6.34.
+
+-   not fed in the spring/fall was 7.06/7.37, for an average of 7.22.
+
+```{r}
+model_means(m2, ~ Area, backtransform=FALSE) |> 
+  set_digits(decimals=2)
+```
+
+We could do the same for season...
+
+```{r}
+model_means(m2, ~ Season, backtransform=FALSE) |>
+  set_digits(decimals=2)
+```
+
+These are called "estimated marginal means" or "least squares means".
+
+They can help to understand the effects of a single variable in the model.
+
+But remember that there's no group in the model with that mean!
+
+### On "additive" model; pairwise by another variable
+
+This is an "additive" model, the effects of Area and Season simply get added together. In practice, that means the effect of each don't depend on the other; we're forcing the effect of Area to be the same regardless of the Season, and the effect of Season to be the same regardless of the Area.
+
+The `|` notation in `model_means` and `pairwise_model_means` allows one to separate the combinations by another variable.
+
+```{r}
+a1 <- model_means(m2, ~Season | Area)
+a2 <- pairwise_model_means(m2, ~Season | Area)
+combine_tests(a1, a2)
+```
+
+This model estimates fall to spring ratio is exactly the same in the two areas! This is because this model (so far) isn't complex enough to allow them to differ.
+
+That sometimes is useful -- but not here! Instead we need an interaction in the model to answer the question.
+
+## A two-way ANOVA with interaction
+
+### the ANOVA table
+
+```{r}
+m3 <- lm(log(FCM) ~ Area * Season, data=d)
+model_anova(m3)
+```
+
+What do all the lines of this ANOVA mean?
+
+-   "Area" and "Season" are **main effects**; they capture the overall effect of that variable
+-   `Area:Season` is the **interaction** effect. It captures how different the effect is for each Season between Areas. If the effect of Season is the same in each region, there would be no interaction.
+
+Important Note! If there's an interaction involving a variable, it doesn't make sense to look at the evidence for the main effect for that variable. Think about the story.
+
+-   If there's evidence of an interaction, for say, `Area:Season`, this means we have evidence that there is an Area effect, and that it varies by Season (and vice versa).
+-   If so, there isn't really an "overall" effect of Area or Season, as we know the effect of each depends on the other.
+
+### Interaction ≠ Association
+
+-   An association is a relationship between two variables.
+
+    -   We might find that both A and B are associated with Y.
+
+-   An interaction means that the relationship between two variables depends on a third.
+
+    -   We might find that the association between A and Y depends on the value of B.
+
+    -   (If so, it would also be true that the association between B and Y depends on the value of A.)
+
+    -   This would mean that there's an interaction in the model between A and B.
+
+-   A variable involved in an interaction is sometimes also called a moderator.
+
+### Visual thinking about an interaction
+
+Let's go back to our original plot, and add lines connecting the mean values.
+
+If these lines are parallel, there would be no interaction at all (why not?)
+
+If they are not parallel, that means there's an interaction (why?)
+
+```{r}
+#| echo: false
+#| fig-alt: |
+#|  Boxplots of FCM by season, by area; with beeswarmed points,
+#|  and lines connecting the means.
+ggplot(d) + aes(Season, FCM) + facet_wrap(~Area) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm(pch=21, fill="white") +
+  scale_y_log10() + 
+  stat_summary(fun="mean", geom="line", aes(group=Area))
+```
+
+Here I show only the lines and overlap them in the same plot; this is sometimes called an "interaction plot"; it can help see an interaction more clearly, but also (in this form) doesn't give information about variability. One could add some kind of error bars though.
+
+```{r}
+#| echo: false
+#| fig-alt: |
+#|  Interaction plot of FCM by season and area.
+ggplot(d) + aes(Season, FCM, color=Area) + 
+  scale_y_log10() + 
+  stat_summary(fun="mean", geom="line", aes(group=Area))
+```
+
+### Should we include interactions in our model?
+
+Modeling is as much art as science, and there are pitfalls with choosing based on our results (as in last homework).
+
+Some guidelines, though:
+
+-   If our question is about the interaction, yes.
+
+-   If not, do we have reason to believe ahead of time that there might be an interaction? Then yes.
+
+-   If our question isn't about the interaction AND we don't really believe expect there to be an interaction then we might consider not modeling an interaction.
+
+    -   If we also don't really have enough data to model it meaningfully, we might just use an additive model to start with.
+    -   Or if we don't really see either a statistically significant interaction in the ANOVA table or a meaningful interaction in the plot --- then we're maybe okay using the additive model.
+
+### the coefficients
+
+Here are the coefficients.
+
+```{r}
+model_coefs(m3)
+```
+
+What do think is going on in this model within R? What's the equation here? Hint: (`Area not fed:Seasonspring`) could be better written as `Area not fed` × `Seasonspring`.
+
+### p-values in conflict??
+
+```{r}
+model_anova(m3)
+```
+
+Why are the p-values in the coefficient table different than the p-values in the Anova table?
+
+-   In coefficient table, Seasonspring has p=0.38.
+
+-   In ANOVA table, Season has 0.028.
+
+*Hint:* think about what the null hypotheses are in the coefficient table.
+
+### means, within Season
+
+Let's see what the different effects for each Season are, within Area (and vice versa).
+
+```{r}
+m3a <- model_means(m3, ~Season | Area)
+m3b <- pairwise_model_means(m3, ~Season | Area)
+combine_tests(m3a, m3b)
+```
+
+Now we get different ratios between the two areas! This model can answer our question.
+
+## Writing it up
+
+*For methods, remember: question, method name, variables and roles, output to be used, assumptions.*
+
+To investigate seasonal effects of FCM in the two regions, a two-way ANOVA was fit with, with log(FCM) as the response, and season, region, and their interaction as explanatory variables. Back-transformed means and ratios are reported, with 95% CIs and p-values. Equal variance and normality was checked using boxplots; the data was found to be more normal on the log-scale, so FCM was log-transformed before analysis.
+
+*For results, remember: in context, direction clear, size of effect (not just p-values), and confidence intervals (not just estimates).*
+
+In the wild (not fed) region, the FCM values were on average 2.16 times higher in the fall than in the spring (95% CI: 1.26, 3.71; p=0.0057); they increased from a back-transformed average of 787 (95% CI: 476, 1301) to 1699 (95% CI: 1386, 2081).
+
+However, in the artificially fed region, the FCM values were on average only 1.16 times higher in the fall than in the spring (95% CI: 0.83, 1.61; p=0.38). they increased from a back-transformed average of 512 (95% CI: 425, 617) to 593 (95% CI: 451, 780).
+
+This means that in the wild region, the seasonal effect is 1.86 times higher than in the artificially fed region (95% CI: 0.99, 3.52; p=0.055).
+
+*My package currently doesn't easily compute the "double-difference" (after log, the ratio of the ratios) with the CI. To do that, you have to use the `emmeans` package directly. This code gets the emmeans, then the pairwise differences for season by area, then combines those differences into one table, then does pairwise differences of those differences, and then outputs the results with CI after backtransformation.*
+
+```{r}
+library(emmeans)
+emmeans(m3,  ~Season | Area) |> pairs() |> 
+  update(by=NULL) |> pairs(reverse=TRUE) |> 
+  summary(type="response", infer=TRUE)
+```
+
+## Other options
+
+These don't really make sense here, but might in other settings.
+
+Get all the estimated marginal means and compare them with each other. This is equivalent to doing a one-way ANOVA with all the combinations as unique levels of a single factor.
+
+```{r}
+model_means(m3, ~Season + Area)
+```
+
+Or, we could still get the average mean for a main effect by averaging over the combinations of the other variables in the model. However, these only usually make sense if there's not a meaningful interaction.
+
+```{r}
+model_means(m3, ~Season)
+model_means(m3, ~Area)
+```
+
+## Goat data
+
+These four treatments really are combinations of two factors:
+
+-   First half: FIO or RPF
+
+-   Second half: FIO or RPF
+
+-   So we get four combinations FIO-FIO, FIO-RPF, RPF-FIO, and RPF-RPF.
+
+Maybe the first half really matters, but the second half doesn't. We'd get more power by looking at FIO-\* vs RPF-\*, where \* means the combination across the other variable.
+
+```{r}
+#| eval: false
+goats2 <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/fishoilgoats2.csv")
+ggplot(goats2) + aes(trt1, ADG) + facet_wrap(~trt2) + geom_point()
+```

@@ -1,0 +1,359 @@
+---
+title: "Confounders, Non-Parametrics, Diagnostics"
+format:
+  html: default
+  revealjs:
+    output-file: week04b_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week04b.qmd
+    icon: file-text
+  - text: Possum Data
+    href: http://www.stat.umn.edu/~rend0020/5915_data/possum.xlsx
+    icon: file-bar-graph
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+---
+
+## Libraries and Data
+
+```{r}
+#| message: false
+library(conflicted)
+library(tidyverse)
+library(here)
+library(readxl)
+library(umncvmstats)
+conflicts_prefer(dplyr::filter, dplyr::lag)
+
+possum <- read_excel(here("data","possum.xlsx"), skip=7, na="NA") |>
+  mutate(sex=factor(sex) |> fct_recode("male"="m", "female"="f"),
+         site=factor(site),
+         population=factor(population))
+```
+
+## More Stories about "Regression"
+
+-   Why this funny name?
+
+::: incremental
+-   Galton and fathers and sons
+
+    -   Tall fathers have shorter sons... and tall sons have shorter fathers!
+
+-   The drill sergeant / coaching paradox
+
+    -   Shouting at poor performance works, but praising good performance doesn't?
+
+-   placebo vs regression to the mean
+
+    -   Worse-off patients tend to do better, no matter what the treatment is
+:::
+
+# More on Correlation
+
+## Non-Parametric correlations
+
+-   Pearson's ρ (rho) measures strength of linear relationship.
+
+What if relationship is non-linear or has outliers?
+
+-   Kendall's τ (tau) measures proportion of pairs that are increasing (and scales to -1 to 1)
+
+-   Spearman's ρ (rho) is the usual correlation on the ranks.
+
+These are "non-parametric" analyses
+
+-   analyses are non-parametric, data are not
+
+## Randomly Generated Examples {.smaller}
+
+```{r}
+#| echo: true
+#| fig.width: 9
+#| fig.height: 3
+#| fig-alt: |
+#|  Three correlation plots of the same data; as is, skewed, and the ranks.
+cor1 <- guess_cor(1230, nonp=TRUE, skew=FALSE, answer="show")
+cor2 <- guess_cor(1230, nonp=TRUE, skew=TRUE, answer="show")
+cor3 <- guess_cor(1230, nonp=TRUE, rank=TRUE, answer="show")
+cor1 | cor2 | cor3
+```
+
+The left plot is a random sample of data.
+
+The middle plot adds skew to that data but keeps all the data points in the same order. Note that the non-parametric correlations stay the same, but the usual (Pearson) correlation is higher.
+
+The right plot plots the "ranks" of the data instead of the raw data. The non-parametric correlations again stay the same, and now the usual (Pearson) correlation matches the Spearman correlation.
+
+Try interactively: `> guess_cor(nonp=TRUE)`
+
+Can you find one where they are really different?
+
+## Possum Total Length by Foot Length
+
+```{r}
+#| fig-alt: |
+#|   Scatterplot of total length by foot length.
+ggplot(data=possum, mapping=aes(x=foot_len, y=total_len)) + 
+  geom_point() +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+```
+
+```{r}
+correlation_inference(total_len ~ foot_len, data=possum)
+correlation_inference(total_len ~ foot_len, data=possum,
+                      method="kendall")
+correlation_inference(total_len ~ foot_len, data=possum, 
+                      method="spearman")
+```
+
+# Confounders
+
+## foot length by total length, within population
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| echo: false
+#| fig-alt: |
+#|   Scatterplots of total length by foot length, overall (left),
+#|   and by population (right).
+p1 <- ggplot(data=possum, 
+       mapping=aes(x=foot_len, y=total_len)) + 
+  geom_point() +
+  geom_smooth(method="lm", se=FALSE) +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+p2 <- ggplot(data=possum, 
+       mapping=aes(x=foot_len, y=total_len,
+                   color=population)) + 
+  geom_point() +
+  geom_smooth(method="lm", se=FALSE) +
+  labs(x="Foot Length (mm)", y="Total Length (cm)")
+p1 | p2
+```
+
+The correlation within each of the two populations is stronger than the overall correlation! How can that be?
+
+## Looking at the correlations... {.smaller}
+
+Coding notes: within `umncvmstats`,
+
+-   use `|` to do analyses by a subgroup variable
+-   use `combine_tests` to combine results together into one table
+
+```{r}
+combine_tests(
+  correlation_inference(total_len ~ foot_len, data=possum),
+  correlation_inference(total_len ~ foot_len | population, data=possum)) |>
+    select(-conf.low, -conf.high, -p.value)
+```
+
+### And also at the slopes
+
+```{r}
+#| echo: false
+## Don't worry about how this was coded!
+## The big idea now is think about why the slope changes.
+bind_rows(possum |> mutate(population="All"), possum) |> 
+  nest(.by=population) |>
+  mutate(m=map(data, \(x) lm(total_len~foot_len, data=x)),
+         map_dfr(m, \(x) as_tibble_row(coef(x)))) |>
+  select(-c(data, m)) |>
+  as_gt() |>
+  gt::fmt_number(decimals=2) |>
+  gt::tab_options(table.align="left")
+```
+
+## What's the story here?
+
+Should be familiar, consider the admissions and deer stories...
+
+Consider the earlier plots.
+
+::: {.content-hidden unless-format="revealjs"}
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| echo: false
+#| fig-alt: |
+#|   Scatterplots of total length by foot length, overall (left),
+#|   and by population (right).
+## thought it might be useful to make plots by population
+## but this data is shown clearly enough with the color
+p3 <- ggplot(possum) + aes(population, foot_len) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm() +
+  labs(y="Foot Length (mm)")
+p4 <- ggplot(possum) + aes(population, total_len) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm() +
+  labs(y="Total Length (cm)")
+#((p2 + theme(legend.position="bottom")) | p1 | p4 | p3) +
+#  patchwork::plot_layout(widths=c(1,1,0.3, 0.3))
+p1 | p2
+```
+:::
+
+# Diagnostic Plots
+
+## Can we predict total length from foot length, in possums?
+
+```{r}
+#| fig-alt: |
+#|   Scatterplots of total length by foot length, 
+#|   with fitted line added.
+ggplot(possum) + aes(foot_len, total_len) + 
+  geom_point() + 
+  stat_smooth(method="lm", se=FALSE) +
+  labs(x="Total Length (cm)", y="Head Length (mm)")
+```
+
+## Is a linear regression even appropriate?
+
+-   Remember the residuals?
+
+-   The residuals should not have any pattern
+
+    -   in either the center or the spread.
+
+-   The residuals should be normally distributed
+
+-   Caution with outliers and influential points
+
+-   Finally need observations to be independent
+
+We'll do this visually.
+
+## Exploring residuals {.smaller}
+
+*NOTE:* We'll have a "function" to do these plots automatically. It's valuable to see what it's doing though. It starts by using the `augment` function from the `broom` package to add the fitted values (`.fitted`), the residual values (`.resid`), and others, to our original data.
+
+```{r}
+possum_model <- lm(total_len ~ foot_len, data=possum)
+possum_aug <- broom::augment(possum_model) 
+head(possum_aug)
+```
+
+## Non-linearity (in estimated average) {.smaller}
+
+-   Plot the residual vs fitted values and add a "smooth"
+-   Should be a flat line
+
+```{r}
+#| fig-alt: |
+#|   Diagnostic plot of residuals vs fitted values.
+ggplot(possum_aug) + aes(x=.fitted, y=.resid) + geom_point() +
+  stat_smooth(method="loess", se=FALSE)
+```
+
+## Non-constant variance {.smaller}
+
+-   Plot the absolute value of the residuals vs fitted values
+-   Should also be a flat line
+
+```{r}
+#| fig-alt: |
+#|   Diagnostic plot of absolute value of residuals vs fitted values.
+ggplot(possum_aug) + aes(x=.fitted, y=abs(.resid)) + geom_point() + stat_smooth(method="loess", se=FALSE)
+```
+
+## Normally-distributed residuals {.smaller}
+
+A "qq" plot: points should fall close to the line. This plot has
+
+-   y-axis: actual data points
+-   x-axis: theoretical data points if perfectly normally distributed
+
+```{r}
+#| fig-width: 5
+#| fig-height: 5
+#| fig-alt: |
+#|   A qq-plot of the residuals.
+ggplot(possum_aug) + aes(sample=.resid) + geom_qq() + geom_qq_line()
+```
+
+There's some slight skew to the left here; the lower points are lower than the line (farther out), while the upper points are also lower than the line (so closer in).
+
+Probably not enough to worry about, though skew does worry us more than slightly heavier (farther out) tails or lighter (closer in) tails; they aren't as much of a problem if the pattern is symmetric.
+
+## outliers and "influential" points {.smaller}
+
+-   x-axis is the "influence"; how much it affects the fit
+-   y-axis is the residual
+
+Look for points in the upper right and lower right corners, especially ones that are separated from the rest.
+
+```{r}
+#| fig-alt: |
+#|   Dianostic plot of residuals by influence.
+ggplot(possum_aug) + aes(x=.hat, y=.resid) + geom_point()
+```
+
+"Cook's distance" is a metric that numerically captures this; it's not shown on this plot, though you may hear of it elsewhere.
+
+## REMEMBER: "L I N E"
+
+-   **L**: Linear
+
+-   **I**: Independent
+
+-   **N**: Normally Distributed
+
+-   **E**: Equal Variance
+
+Plus check for influential points.
+
+## Diagnostic Plots (in Practice) {.smaller}
+
+-   The `diag_plots` command in `umncvmstats` builds all four plots.
+-   There is also built-in code in R to build these four plots; it uses "base" graphics, not ggplot.
+-   These use the "standardized residuals", which puts them on a scale with roughly sd=1 (more details beyond scope of this class)
+
+This is the code you should actually use to make diagnostic plots for a model, unless you need to go "behind the scenes" for some reason.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 8
+#| fig-alt: |
+#|   All four diagnostic plots for this model.
+diag_plots(possum_model)
+```
+
+## Summary
+
+-   **Residuals vs Fitted**: Check for linearity (L). Added line should be flat.
+
+-   **Scale-Location**: Check for equal variance (E). Added line should be flat.
+
+-   **Normal Q-Q**: Check for normally distributed residuals (N). Points should fall close to the line.
+
+-   **Residuals vs Leverage**: Check for influential points. Worry about points in upper and lower right corners.
+
+-   Independent (I)? No plot! Need to consider the data collection and study design.
+
+## "bad" models?
+
+But what do "bad" models look like? Let's try a bunch.
+
+```{r}
+#| eval: false
+sample_lm()
+```
+
+Find data sets that meet the following criteria
+
+Write down their number so you can find them again.
+
+-   Find one that looks great.
+-   Find one with curvature.
+-   Find one with unequal variance.
+-   Find one with non-normality.
+-   Find one with a highly influential point.
+-   Find one that is on the borderline of being okay.

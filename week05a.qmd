@@ -1,0 +1,390 @@
+---
+title: "Hypothesis Tests"
+format:
+  html: default
+  revealjs:
+    output-file: week05a_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week05a.qmd
+    icon: file-text
+  - text: Wildlife Data
+    href: "data/AMU_wildlife_survey_v1.xlsx"
+    icon: file-bar-graph
+  - text: Goat Diet Data
+    href: "data/fishoilgoats.xlsx"
+    icon: file-bar-graph    
+engine: knitr
+execute: 
+  warning: false
+---
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(readxl)
+library(here)
+library(gt)
+library(umncvmstats)
+conflicts_prefer(dplyr::filter, dplyr::select, 
+                 dplyr::lag, umncvmstats::as_gt)
+```
+
+```{r}
+#| include: false
+amu2 <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, Size, AntimicrobialProtocols) |> 
+  filter(Size!="Small")
+# ## eventually we'll do this...
+# one_proportion_inference(AntimicrobialProtocols ~ Size, data=amu2)
+# two_proportion_inference(AntimicrobialProtocols ~ Size, data=amu2)
+```
+
+# Inference Part 1
+
+## About "resampling" methods.
+
+- We'll be using "resampling" methods to introduce statistical inference.
+- These are extraordinarily powerful, and many people find them more intuitive than traditional methods, but in our fields the traditional methods are most common.
+- We're introducing them because they help us understand the ideas more clearly than by starting with the traditional methods.
+
+## Data and Question
+
+From the antimicrobial protocol data, does the proportion of having a protocol associated with the size?
+
+(We'll compare only medium and large centers, for now.)
+
+```{r}
+#| echo: false
+amu_count <- amu2 |> count(Size, AntimicrobialProtocols) |>
+  mutate(N=sum(n), proportion=n/N, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes") |>
+  select(-AntimicrobialProtocols)
+amu_count |> as_gt() |> fmt_number("proportion", decimals=3) |>
+  tab_options(table.font.size = "100%") |>
+  tab_header("Proportion with Antibiotic Protocols, by Size")
+```
+
+## Big Idea: Test Statistic
+
+- a single value that captures the information about our scientific question.
+
+- Here we're interested in the proportion with protocolos, so let's look at the absolute difference in those two proportions.
+
+- We'll compute the "observed" value of the test statistic.
+
+## Computing the Test Statistic
+
+```{r}
+#| echo: false
+## don't worry about this code, we'll see simpler ways to do this
+
+amu_count <- amu2 |> count(Size, AntimicrobialProtocols) |>
+  mutate(N=sum(n), proportion=n/N, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes") |>
+  select(-AntimicrobialProtocols)
+amu_diff <- tibble(Size="Difference", proportion=diff(rev(amu_count$proportion)))
+bind_rows(amu_count, amu_diff) |>
+  as_gt() |> fmt_number("proportion", decimals=3) |>
+  tab_options(table.font.size = "100%") |>
+  sub_missing(missing_text="") |>
+  tab_header("Proportion with Antibiotic Protocols, by Size")
+```
+
+There is a 44.5 percentage point difference between the two groups.
+
+## Big Idea: Null vs Alternate Hypothesis
+
+- Null: variables are independent (not associated)
+
+- Alternate: variables are dependent (associated)
+
+If the variables were independent, we'd expect the proportions in the two groups to be equal, so this difference we computed would be zero.
+
+- **It's not zero, so... ?**
+
+## Big Idea: Sampling Variability
+
+- Even if the variables are independent
+  - (ie, the proportions in the two groups are the same)
+- ... we don't expect our test statistic to be exactly zero!
+
+Why not?
+
+## What would we expect?
+
+- What would we expect values of our test statistic to be if the null hypothesis was true?
+
+- Let's explore this by mixing up (permuting) the two groups.
+
+- Why does this make sense?
+
+## "Permuting" the groups
+
+Still have 14 large, 17 medium, and 19 with protocols, but proportions change.
+
+Now (most likely) a smaller difference...
+
+```{r}
+#| echo: false
+amu_permuted1 <- amu2 |> mutate(Size = sample(Size))
+amu_count1 <- amu_permuted1 |> count(Size, AntimicrobialProtocols) |>
+  mutate(N=sum(n), proportion=n/N, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes") |>
+  select(-AntimicrobialProtocols)
+amu_diff1 <- tibble(Size="Difference", proportion=diff(rev(amu_count1$proportion)))
+bind_rows(amu_count1, amu_diff1) |>
+  gt() |> fmt_number("proportion", decimals=3) |>
+  tab_options(table.font.size = "100%") |>
+  sub_missing(missing_text="") |>
+  tab_header("Randomly Permuted Proportions, by Size")
+```
+
+What do you get, though?
+
+::: {.content-hidden unless-format="html"}
+*Run this code, and don't worry about how it works...*
+
+```{r}
+#| eval: false
+library(conflicted)
+library(tidyverse)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::select)
+amu2 <- readxl::read_excel(here::here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, Size, AntimicrobialProtocols) |> 
+  filter(Size!="Small")
+amu_permuted1 <- amu2 |> mutate(Size = sample(Size))
+amu_count1 <- amu_permuted1 |> count(Size, AntimicrobialProtocols) |>
+  mutate(N=sum(n), proportion=n/N, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes") |>
+  select(-AntimicrobialProtocols)
+amu_diff1 <- tibble(Size="Difference", proportion=diff(rev(amu_count1$proportion)))
+bind_rows(amu_count1, amu_diff1) |>
+  gt() |> fmt_number("proportion", decimals=3) |>
+  tab_options(table.font.size = "100%") |>
+  sub_missing(missing_text="") |>
+  tab_header("Randomly Permuted Proportions, by Size")
+```
+:::
+
+## The "expected" test statistic
+
+```{r}
+#| echo: false
+N <- 1000
+```
+
+I'll do this random resampling `r N` times; here's a histogram showing those result, with a range of expected test statistics.
+
+```{r}
+#| echo: false
+#| fig-alt: 
+#|   Histogram of the differences between groups from 1000
+#|   random resamplings.
+set.seed(16)
+diffs <- replicate(N, {
+amu_permuted1 <- amu2 |> mutate(Size = sample(Size))
+amu_count1 <- amu_permuted1 |> count(Size, AntimicrobialProtocols) |>
+  mutate(N=sum(n), proportion=n/N, .by=Size) |>
+  filter(AntimicrobialProtocols=="Yes") |>
+  select(-AntimicrobialProtocols)
+diff(rev(amu_count1$proportion))
+})
+tmp <- tibble(diff=diffs)
+tmpx <- count(tmp, diff) |> arrange(diff) |>
+  mutate(p=sprintf("%0.0f%%", n/sum(n)*100))
+mm <- median(tmpx$diff)
+ww <- min(tmpx |> mutate(dx=diff-lag(diff)) |> pull(dx),
+          na.rm=TRUE)
+ggplot(tmp) + aes(diffs) + 
+  geom_histogram(binwidth = ww/2, center=mm) +
+  geom_text(aes(x=diff, y=n, label=n), data=tmpx, size=8,
+            vjust=-0.3,
+            size.unit = "pt") +
+  geom_vline(xintercept=c(-.445, .445)) +
+  labs(y="Count of permuted differences", 
+       x="permuted difference between group")
+```
+
+## How surprising?
+
+How surprised would you be to observe a difference of 44.5 percentage points, if null were true?
+
+```{r}
+#| include: false
+tmpp <- tmp |> summarize(n=sum(abs(diff) > 0.445), N=n(), p=n/N)
+pnum <- sprintf("%d/%d", tmpp$n, tmpp$N)
+ptxt <- sprintf("%0.1f", tmpp$p*100)
+```
+
+- only about `r ptxt`% of the time did we observed a difference that large (in `r pnum` simulations)
+
+What does that mean?
+
+- We are fairly surprised, so this is some evidence that the null isn't true after all.
+
+## Direction of Evidence
+
+Which of these described what we just did?
+
+- P(observing test statistic \| null is true)
+
+Or...
+
+- P( null is true \| observed test statistic)
+
+*Time for discussion...*
+
+# Recap
+
+## Test Statistic
+
+- To answer a scientific question, first come up with a TEST STATISTIC,
+- a single value you can compute from your data that captures what you're looking for.
+
+## Hypotheses
+
+- Then determine the NULL and ALTERNATIVE HYPOTHESES.
+
+- The null is the no difference/not associated/"not interesting" hypothesis.
+
+- The alternative is that there is a difference/association.
+
+## Sampling Distribution
+
+- Then need to find the SAMPLING DISTRIBUTION (VARIABILITY) of the test statistic under the null.
+
+- What do we expect the test statistic to be if the null was true?
+
+## Compute and compare
+
+- Then compare the OBSERVED TEST STATISTIC vs the "NULL STATISTICS"
+
+- Assuming the null hypothesis is true, compute how often would we expect a value as extreme or more extreme as our observed value.
+
+- This is the "p-value."
+
+## Interpret the result
+
+- "small" p-value: evidence in favor of the alternative hypothesis
+  - we "reject the null", because our data would have unlikely to happen if the null was true
+  - we can claim evidence of a difference
+- "large" p-value: not enough evidence to reject the null, as
+  - the data could plausibly have happened if the null was true
+  - however, cannot claim the null is true (no difference)
+  - we have "absence of evidence", not "evidence of absence"
+
+# Another example...
+
+## Goat data
+
+Is the average daily gain of the kid associated with the diet of the mother?
+
+```{r}
+#| echo: false
+#| fig-alt: |
+#|   Boxplot of average daily gain (ADG) by treatment.
+goats2 <- read_excel(here("data", "fishoilgoats.xlsx"), skip=13) |>
+  mutate(ADG = (bw6 - bw0) / 180 * 1000) |>
+  filter(trt %in% c("fiofio", "rpfrpf")) |>
+  mutate(trt=factor(trt) |> fct_recode("FIO"="fiofio", "RPF"="rpfrpf"))
+ggplot(goats2, mapping=aes(x=trt, y=ADG)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_beeswarm()
+```
+
+What could we use as a test statistic?
+
+What would the null hypothesis be?
+
+## computing test statistic
+
+```{r}
+#| echo: false
+tmp <- goats2 |> summarize(n=n(), meanADG=mean(ADG), .by=trt) 
+gdiff <- abs(diff(tmp$meanADG))
+gdifftxt <- sprintf("%0.1f", gdiff)
+tmp |> bind_rows(tibble(trt="Difference", meanADG=gdiff)) |>
+  as_gt() |> fmt_number("meanADG", decimals=1) |>
+  sub_missing(missing_text="") |>
+  tab_options(table.font.size = "100%") |>
+  tab_header("Means of actual data")
+```
+
+I'll choose the difference in the averages as my test statistic, so `r gdifftxt` grams/day.
+
+How often would we expect that if the null hypothesis were true?
+
+## simulate sampling distribution once
+
+```{r}
+#| echo: false
+tmp <- goats2 |> mutate(trt=sample(trt)) |>
+   summarize(n=n(), meanADG=mean(ADG), .by=trt)
+tmp |> bind_rows(tibble(trt="Difference", meanADG=diff(tmp$meanADG))) |>
+  as_gt() |> fmt_number("meanADG", decimals=1) |>
+  sub_missing(missing_text="") |>
+  tab_options(table.font.size = "100%") |> 
+  tab_header("Means of permuted data")
+```
+
+## simulate sampling distribution many times
+
+```{r}
+#| echo: false
+#| fig-alt: |
+#|   Histogram of the treatment difference from many resamplings.
+set.seed(12)
+N <- 1000
+diffsim <- replicate(N, {
+  sim1 <- goats2 |> mutate(trt=sample(trt)) |>
+    summarize(meanADG=mean(ADG), .by=trt)
+  diff(sim1$meanADG)
+})
+tmp <- tibble(diff=diffsim)
+ggplot(tmp, mapping=aes(x=diff)) + geom_histogram(bins=30) +
+  geom_vline(xintercept=c(-gdiff, +gdiff))
+```
+
+```{r}
+#| include: false
+ppp <- tmp |> summarize(n = sum(abs(diff) > gdiff),
+                 N=n()) |>
+  mutate(p=n/N) |>
+  mutate(x=sprintf("%d/%d (%0.1f%%)", n, N, p*100))
+```
+
+- We see differences larger than `r gdiff` in `r ppp$x` of our simulations,
+- so the p-value is `r format_pvalue(ppp$p, justify = FALSE, addp=TRUE)`
+- a "large" p-value, so it's plausible that the null hypothesis is true
+- but that doesn't rule out that there is a difference!
+
+## On "significance"
+
+- If we pre-specify how small the p-value needs to be to have evidence, that value is called the "significance level", or "alpha".
+
+- Often set to 0.05, but there's nothing special about that except for history.
+
+- If the p-value is less than that, we say the difference is "statistically significant."
+
+- This is a technical term; using simply "significance" is highly discouraged.
+
+- statistical significance is a statement about the observed difference, not the population difference
+
+## Wordings that lead to misinterpretation ...
+
+Large p-values do not mean
+
+- "there is no significant difference between the groups"
+- "no difference was observed"
+- "there was a numerical difference but not a statistical difference"
+
+A large p-value simply means that
+
+- "The observed difference between the groups was not statistically significant."

@@ -1,0 +1,60 @@
+---
+title: "Summary"
+format:
+  html: default
+  docx: default
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+---
+
+Okay to use `t` inference when data is roughly normally distributed (mostly in the middle, mostly symmetric, with no big outliers). The larger the sample size, the more flexible we can we be. Use non-parametric inference otherwise.
+
+## for one mean
+
+-   `one_t_inference`
+    -   for a single numerical variable
+    -   just confidence intervals by default
+    -   can ask for a hypothesis test if specify a null value
+-   `one_wilcoxon_inference`
+    -   actually about the "pseudomedian," not the mean or median
+    -   rarely used, except for paired data
+
+## for two means
+
+-   `two_t_inference`
+    -   compares means between two groups
+    -   gets CI for difference in means
+    -   gets p-value for null of no difference
+-   `two_wilcoxon_inference`
+    -   null hypothesis is that a data point from one group is just as likely to be above a data point from the other group as below
+    -   actually about the "pseudomedian," not the mean or median
+    -   but usually, just *p*-value is reported
+
+## for categorical variables with ≥ 2 levels
+
+-   ANOVA model
+    -   to be continued...
+-   `kruskal_wallis_test`
+    -   omnibus test for any differences between 2 or more groups, generalization of Wilcoxon test
+-   `pairwise_wilcoxon_inference`
+    -   two sample wilcoxon tests for all pairs of groups
+    -   need to adjust *p*-values for multiple comparisons
+
+## for paired samples
+
+-   `paired_t_test`
+    -   compares means of two variables collected on the same individuals
+    -   equivalent to a one sample *t*-test on the difference
+-   `paired_wilcoxon_test`
+    -   equivalent to a one sample Wilcoxon test on the difference
+
+## about log-transformations
+
+Skewed data will often be more normally distributed after a log-transformation, and the mean on the log scale is then also a more appropriate measure of center. A difference on the log scale can also be interpreted as a ratio on the original scale.
+
+Using `log(response)` as the response variable for any of the `t` inference models will automatically backtransform estimates and confidence intervals, use `backtransform=FALSE` to see results on the log scale.

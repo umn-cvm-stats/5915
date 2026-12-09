@@ -1,0 +1,154 @@
+---
+title: "Getting started with R and Rstudio"
+format:
+  html: default
+  revealjs:
+    output-file: week01c_slides.html
+format-links:
+  - text: Quarto
+    href: week01c.qmd
+    icon: file-text
+engine: knitr
+---
+
+See the [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article in the `umncvmstats` package for information on installing and configuring the software, and on the basics of getting started. The following is a summary.
+
+# Getting Started
+
+We'll be using R, Rstudio, and Quarto for all our computing and assignments, along with the `tidyverse` and `umncvmstats` packages. To install packages, open Rstudio and copy these lines into the console.
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+#| eval: false
+install.packages("tidyverse")
+install.packages("here")
+install.packages("devtools")
+devtools::install_github("AaronRendahl/umncvmstats")
+```
+
+## Set important preferences
+
+Under the Tools menu, select Global Options.
+
+For "General" (on the left side), and Basic (on the top):
+
+- Unselect "Restore .RData into workspace at startup"
+- "Save workspace to .RData on exit" select "Never"
+
+For “R Markdown” (on the left side),
+
+- unselect “Show output inline for all R Markdown documents”.
+
+# Setting up R
+
+## File Management
+
+- Make a folder for this class using your operating system file manager. Use only letters, numbers, and underscores for the name of this folder. For example, `VMED5915_Fall2026` .
+- Make a subfolder called "data" within it.
+- Download these files and put them in the data subfolder.
+  - <http://www.stat.umn.edu/~rend0020/5915_data/books1.csv>
+  - <http://www.stat.umn.edu/~rend0020/5915_data/books1.xlsx>
+
+## Creating a "Project" for this Class
+
+- File \> New Project \> Existing Directory
+- Choose the directory you created for this class.
+- Close Rstudio and practice re-opening the project
+- Orientation to the panes
+- Getting help
+
+# R Basics
+
+## Using the console
+
+```{r}
+#| include: false
+options(width=60)
+```
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+1 + 1
+1:30
+```
+
+### Assignment
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+a <- 2 + 2
+a
+```
+
+### Vectorized mathematics
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+a <- 1:5
+b <- 10:14
+a + b
+```
+
+## Libraries
+
+Libraries add functionality; need to load them every time.
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+```
+
+## Reading data
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| eval: false
+d1 <- read_csv(here("data", "books1.csv"))
+d2 <- read_excel(here("data", "books1.xlsx"))
+```
+
+Use upper right pane to view the data.
+
+## Scripts and Quarto files
+
+Commands can be saved in a script or a Quarto file.
+
+A Quarto file mixes code with commentary, and can be "rendered" into a single output file.
+
+To make a new Quarto file using our class template:
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+#| eval: false
+new_assignment("yourname_HW01", "Homework 1", "Your Name")
+```
+
+- How to execute R code from a "chunk"
+
+- How to render the file using the menu
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+- [Back to site](week01c.qmd)
+:::

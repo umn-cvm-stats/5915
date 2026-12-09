@@ -1,0 +1,256 @@
+---
+title: "Syllabus"
+format: 
+  html:
+    css: custom.css
+  docx: default
+editor: visual
+---
+
+Essential Statistics for Life Sciences\
+CMB/VMED 5915\
+University of Minnesota College of Veterinary Medicine\
+Fall 2026
+
+T/Th 10:30am -- 11:50am\
+215 [Veterinary Science](https://campusmaps.umn.edu/veterinary-science){target="_blank"}
+
+Zoom link: See email or Google calendar.
+
+## Instructor Information
+
+**Instructor:** Aaron Rendahl, PhD
+
+- Associate Professor of Statistics and Informatics\
+  Department of Veterinary and Biomedical Sciences\
+  College of Veterinary Medicine
+- [rend0020\@umn.edu](mailto:rend0020@umn.edu)
+- Office hours: as arranged by appointment, or asynchronously by email.
+
+## Course Information
+
+This course is 3 credits, and there are no prerequisites. It is regularly offered during Fall Semester, with a maximum enrollment of 30 students.
+
+### Scheduling and Delivery Mechanism
+
+This course is scheduled as an in-person course. I intend to hold all class sessions in-person except if situational factors arise, such as personal illness of the instructor, when the class may be held synchronously via Zoom.
+
+However, it will also be live on Zoom and recorded to allow for you to stay home when you are sick, and because I know as graduate students you have many commitments, both personal and academic, that may conflict at times with this class. Please note, though, that my primary focus will be to those in the room, as I learned during COVID that it is very difficult to split my attention, so this Zoom will not be interactive and the quality of the recording may vary. See Canvas for the link.
+
+## Brief description of the course
+
+This course is a broad overview of the principles and methods of statistical analysis used in life sciences research, including biological, veterinary, and translational research, and provides the background a new researcher needs to understand and apply commonly used statistical methods and the preparation needed for more advanced coursework.
+
+It is offered in two 90-minute sessions per week to allow time for meaningful in-class learning activities to take place. New information will often be introduced through readings done in preparation for the next classroom session. Classroom time will usually be devoted to the application of new information and exploration of its implications. Students are expected to take an active role during class sessions in learning activities, including computing, and small and large group discussion.
+
+Classes will include general instruction and background information, detailed examples of how to perform the analyses, with actual data sets, and discussion on how the topic has been applied in biological research, including reading and assessing papers in the field. Computing will be performed using the R software environment, using RStudio, Quarto, and the tidyverse packages.
+
+Topics will include:
+
+- Descriptive statistics and exploratory graphics
+- Understanding statistical inference and interpreting p-values and confidence intervals.
+- One and two sample inference, including t-tests, proportion tests, and non-parametric alternatives
+- Linear regression, including the effects of confounders
+- ANOVA methods, including pairwise comparisons and multiple comparisons
+
+## Course goals and objectives:
+
+The goal of this course is to familiarize the students with the essential statistical ideas and principles used in life science research. Students should understand how to interpret statistical claims, decide which analyses may be appropriate or not, and perform basic analyses including t-tests, proportion tests, and basic ANOVA and regression tests.
+
+Students who complete this course should be able to:
+
+- Interpret statistical results, both in published papers and in computer output, especially concerning p-values and confidence intervals.
+- Use statistical software to perform basic statistical analyses and know when each is appropriate, including:
+  - one and two sample t-tests, both paired and independent
+  - one and two sample tests for proportions, including the chi-squared test
+  - one and two-sample non-parametric tests
+  - correlation analyses
+  - one and two-way ANOVA, including pairwise comparisons and multiple comparisons
+  - univariate and multiple linear regression, including interpreting interactions
+
+## Student Learning Outcomes
+
+- Can locate and critically evaluate information
+- Have mastered a body of knowledge and a mode of inquiry
+- Can communicate effectively
+
+**Related coursework and assignments:** Weekly written assignments will ask the student to reflect on the material covered and apply that knowledge to perform analyses and evaluate literature in the field. Assignments will be assessed by the instructor. Additionally, regular quizzes will check for mastery of concepts and ability to communicate what they have learned.
+
+## Attendance and accommodations for missing class
+
+Class attendance is strongly recommended, as a major part of this course will be in class discussion and examples, and we will be depending on you to bring your point of view and examples of how these ideas and techniques are used in your area. However, sometimes life can get in the way of attending class; see below for some examples. As possible, please inform me if you are unable to attend prior to class. I will work with you individually to make sure you have the learning opportunities you need to be successful.
+
+- **Clinical responsibilities, research needs, or conference travel:** While I expect you to schedule your clinical and research responsibilities at other times as is possible, you may have a time-sensitive need to collect data or do lab work, or are traveling for a conference.
+
+- **Illness:** If you have any symptoms (not just COVID!) or are in quarantine, don't come! We learned during the pandemic how helpful this is in reducing the spread of more common illnesses as well as COVID.
+
+- **Religious observances:** See calendar and details on University policy here.
+
+  - [University Holidays and Religious Observances](https://diversity.umn.edu/holidays-and-religious-observances){target="_blank"}
+
+- **Personal needs:** Life happens; just let me know as soon as possible.
+
+## Class Platforms and Required Materials
+
+**Website**: Class handouts, slides, and any additional materials will be posted on a class website:
+
+- [Link to CMB/VMED 5915 2026 website](http://users.stat.umn.edu/~rend0020/5915_2026/){target="_blank"}.
+- All raw files for the website are also available on [github](https://github.umn.edu/rend0020/5915){target="_blank"}.
+
+**Textbooks:** We will use online and freely accessible resources, including, but not limited to these two excellent texts:
+
+- [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"}, First Edition, by Mine Çetinkaya-Rundel and Johanna Hardin.\
+- [Modern Data Science with R, 3rd edition](https://mdsr-book.github.io/mdsr3e){target="_blank"}, by Ben Baumer, Daniel Kaplan, and Nick Horton
+
+**Computing:** We will be using R and RStudio, and using Quarto for all assignments. You will need access to this software, as I will demonstrate the software and we will run examples in class. Please make sure you have the current versions: R version 4.6.1 and Rstudio version 2026.08.2. You'll also need the `tidyverse` and `umncvmstats` package. See this [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article from the `umncvmstats` package to get started.
+
+**Canvas:** Quizzes and assignments will be listed in Canvas, and we will use the Canvas gradebook. Course content will be on the website, not in Canvas, except for class recordings.
+
+**Zoom:** Zoom will be used as needed for virtual office hours, including meetings by appointment. It may also be used for virtual class as needed.
+
+**Email:** All essential information will be sent to your University email address.
+
+## Assignments and Grading
+
+We will have two types of assignments: formative (during the semester) and summative (both during and after the semester).
+
+### Within-semester assignments
+
+- **Homework:** There will be weekly assignments, including reflection and questions on the topics presented the previous week, data analyses and computing work, interpretation of output from statistical software or from published articles, and sometimes reading and reflecting on selections from specified articles and texts to prepare for the next week.
+
+  These will not be specifically graded, however, I will ask you to prepare portions of them to discuss at our meetings.
+
+- **Meetings:** There will be seven one-on-one meetings with the instructor to assess your understanding and your ability to verbally communicate about statistics with a fellow scientist. (Six during the semester, one afterwards).
+
+  We may choose to meet on additional weeks for further discussion or to follow up on points that needed further understanding.
+
+  Meetings will be graded using the following scale; this will be determined collaboratively at the end of each meeting (though I will have the final say) and you may choose to revisit the areas of concern in a future meeting to improve your score.
+
+  - 95: outstanding understanding and ability to communicate. Only minor concerns.
+  - 90: good understanding and quality of work, with only a minor comment or fix that we want you to see and/or respond to. A short reply may be sufficient.
+  - 85: sufficient understanding and ability to communicate, but at least one concern that I'd prefer you to revisit.
+  - 75: passable understanding and ability to communicate, but there are serious concerns that you should follow up on. But even if you don't follow up, I'll reluctantly let you pass the course.
+  - No score yet: There's at least one thing that is wrong or shows a misunderstanding that I feel it is essential that you revisit.
+
+### Post-semester assignments
+
+These are summative assignments and there will be no opportunity to improve your score. It is my goal, though, for you to understand ahead of time exactly what is expected so you can best share what you will have learned.
+
+- **Final Meeting.** A final meeting, similar to the within-semester meetings, but cumulative. We'll plan one hour for this meeting.
+
+- **Final Analyses.** The final exam will consist of five data analyses which will draw on all your knowledge from the semester. This will be take-home and open-book, including static internet sources. Each sub-element of the final exam will be graded on the folliwng scale and averaged for a final score.
+
+  - **95:** outstanding understanding and quality of work
+  - **85:** sufficient understanding and quality of work, but there are a few minor concerns
+  - **75**: passable understanding and quality of work, but there are serious concerns
+  - **65**: insufficient understanding or quality of work, but still shows some level of correct understanding
+  - **50:** incorrect understanding or unacceptable quality of work
+
+- **Due date:** To be determined based on availability and the University exam schedule.
+
+### Homework Expectations
+
+- **Collaborate, but submit your own work:** Students are expected to both study independently and to use the resources and personnel available to them to maximize their learning, including not only the instructor but also other faculty and fellow students. Some assignments may even specifically include interaction with other resources or individuals. All homework assignments, however, should always be in the student's own words and reflect their own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked.
+
+- **Due date:** Homework will usually be assigned on Thursday and expected to be finished by class time on the next Thursday. As the only graded portion is our meetings, there is no penalty for not completing on time, but I strongly encourage you to try to finish by class on Thursday as the homework will help you be ready for class.
+
+### Final Grade Computations
+
+To pass the course, all meetings must be graded at a C level or higher.
+
+Assuming that requirement is met, the final grade will be computed as follows:
+
+- Bi-weekly meetings: 60% (10% each)
+- Final Meeting: 15%
+- Final Analyses: 25%
+
+The final letter grade for meetings will be determined collaboratively, using the average score as a starting point.
+
+The final course letter grade will be determined using the standard Canvas cutoffs.
+
+### Final Analyses Expectations
+
+You may not discuss the final analyses with anyone else or ask any questions on any internet forums in any active way. Any of use of AI models should be discussed with instructor ahead of time and clearly disclosed in your written work. All static resources are allowed. Any questions should be asked directly to the instructor. Exam grades are final.
+
+### AI (Chat-GPT) Expectations
+
+Please treat Chat-GPT and other generative text models as you would any other live collaborator, as described above. To repeat: All homework assignments should always be in your own words and reflect your own point of view. Students should fully understand everything they submit and be able to explain it verbally to the instructor if asked. I reserve the right to lower a grade if you are unable to explain your work in person.
+
+See this [Washington Post article](https://wapo.st/4nefb6W){target="_blank"} by Jonathan Zimmerman for inspiration.
+
+My experience with students has been very positive; every student I've had in this class in the seven years I've taught it so far has been motivated to learn the material for themselves and not to rely on AI (or other humans) to do the work for them. I fully trust you to treat this class, your graduate work, and your academic career in the same way.
+
+As my friend Chris Gehrz put it on his [Substack](https://chrisgehrz.substack.com/p/how-not-to-approach-ai){target="_blank"} (full link behind paywall):
+
+> If I’m now starting to sound naive or gullible… So be it. The way I approach AI in the classroom, I’m bound to catch some fraction of cheating, but not all of it. And I’m prepared to accept the gap between the former and the latter as the cost of doing a business that runs on trust.
+>
+> Students have to trust that there’s a good reason that the college curriculum requires them to take a course, and a good reason that the teacher has structured the course as she has. Students have to trust that teachers will give as good an effort as they expect from students. Students have to trust that teachers will use their power — to speak with the authority of experts, to select texts and assignments, to give a grade that can have further repercussions — prudently and justly. Students have to trust that the classroom is a safe place to express opinions and make mistakes. Students have to trust that teachers will only challenge them to the extent that teachers can support them, given the purpose, size, and mode of the class.
+>
+> Teachers, in turn, have to trust that students are doing the work that conduces to learning: not just reading, writing, and studying what’s assigned, but keeping an open mind as they do so, being willing to make mistakes and to try again, and so on. But no college professor knows perfectly whether that’s happening. At least not if what I wrote in a recent chapter of my college guide for Christian families is correct: most college learning takes place outside of professors’ supervision.
+>
+> We use low-stakes interventions — from a question or quiz in class to an larger assignment or exam that still only counts for a relatively small share of the overall grade — to encourage students to work outside of class, to gauge the still-changing results of that process, and to recalibrate how in-class teaching enables out-of-class learning. We enforce an academic honesty policy if students show us that they are substituting the work of someone or something else for their own.
+>
+> But as a default, professors should continue to trust that college students are doing the learning work that we expect them to do, in the age of AI as in every age of technological advance before it.
+
+There's one additional thing I trust you with, especially as graduate students—I trust that if you find that how I have structured the course is not working for you, you will let me know right away so we can make the appropriate adjustments. I look forward to working with you on creating a course that gives you the opportunity to learn this important material in a way that works for you.
+
+## Illness, Disability, and Mental Health
+
+### Illness (including COVID-19)
+
+You should stay at home if you experience any signs of illness (for any contagious disease) or have a positive COVID-19 result. If this occurs, please consult with your healthcare provider about an appropriate course of action. I will follow these same protocols and will let you know if the delivery of this course has to be temporarily changed as the result of my own circumstances. Absences related to illness, including COVID-19 symptoms, for yourself or your dependents, are [legitimate "excused" absences](https://policy.umn.edu/education/makeupwork){target="_blank"}.
+
+The University expects all community members to respect those who choose to wear a mask, as well as those who choose not to wear one. For clarity of presentation, I am not planning to wear a mask in class myself. I fully support your individual choices around masking, and welcome feedback about my choice.
+
+See the [UMN Safe Campus](https://safe-campus.umn.edu/personal-wellbeing/covid-19-response){target="_blank"} page for more information. The above policies and guidelines are subject to change. The University regularly updates in response to guidance from health professionals and in relation to the prevalence of the virus and its variants in our community.
+
+### Disability Accommodations
+
+I am committed to creating an inclusive learning environment within my course. Inclusivity and accessibility are ongoing community processes, and I hope that you as a member of our class share my commitment to creating a classroom experience that fosters belonging.
+
+Please contact me immediately if you become concerned---for any reason---about your capacity to fully participate in our course due to the structure of the course, activities, or assignments. If you work with the [Disability Resource Center (DRC)](https://diversity.umn.edu/disability/){target="_blank"}, please notify me as soon as possible so that we can discuss access. If you do not work with the DRC, but know that access barriers may arise (due to undiagnosed health conditions, mental health, learning style, life circumstances, etc.), please reach out to me as soon as possible so that we can work together to support your learning. I welcome the conversation.
+
+See also the University policy on [Disability Resources](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_disability_services.pdf){target="_blank"} (pdf).
+
+### Mental Health and Stress Management
+
+As a student you may experience a range of issues that can cause barriers to learning, such as strained relationships, increased anxiety, alcohol/drug problems, feeling down, difficulty concentrating and/or lack of motivation. These mental health concerns or stressful events may lead to diminished academic performance and may reduce your ability to participate in daily activities. University services are available to assist you. You can learn more about the broad range of confidential mental health services available on campus via the [Student Mental Health website](https://safe-campus.umn.edu/personal-wellbeing#mental-health){target="_blank"}.
+
+The College of Veterinary Medicine,in partnership with Student Counseling Services, has an embedded counselor, Amy Brandt. Amy offers support to students through individual counseling sessions and can also help students connect with resources on campus or in the community. Meetings with Amy are private and confidential. Additionally, sessions are free and your health insurance will not be billed. Please visit the SCS website at [counseling.umn.edu](https://counseling.umn.edu){target="_blank"} to learn more about services and complete intake forms. To reach SCS, email [counseling\@umn.edu](mailto:counseling@umn.edu) or call 612-624-3323. Amy can be reached directly via email with any questions at [bran0451\@umn.edu](mailto:bran0451@umn.edu).
+
+If you are looking for other support and services please visit [counseling.umn.edu](https://counseling.umn.edu){target="_blank"} for a list of groups and other resources the university provides.
+
+For immediate assistance, call the U of M Crisis Line (612) 301-4673 or text "UMN" to 61222.
+
+## Additional University Policies
+
+The following UMN policies apply to this course:
+
+- [Teaching and Learning: Instructor and Unit Responsibilities](https://policy.umn.edu/education/instructorresp){target="_blank"}
+
+- [Teaching and Learning: Student Responsibilities](https://policy.umn.edu/education/studentresp){target="_blank"}
+
+- [Additional Syllabus Policy Statements](https://policy.umn.edu/education/syllabusrequirements-appa){target="_blank"}
+
+  - Education & Student Life Policies
+    - See the online [Policy Library](https://policy.umn.edu/education?source=front){target="_blank"}
+  - Student Conduct Code
+    - See Board of Regents Policy: [Student Conduct Code](https://regents.umn.edu/sites/regents.umn.edu/files/2022-07/policy_student_conduct_code.pdf){target="_blank"} \[pdf\]
+  - Use of Personal Electronic Devices in the Classroom
+  - Scholastic Dishonesty
+    - Additional guidelines and resources can be found through the [Office for Community Standards](https://communitystandards.umn.edu/avoid-violations/avoiding-scholastic-dishonesty){target="_blank"} and the [Center for Educational Innovation](https://docs.google.com/document/d/1oDijgUkSX1zTD55nx3j6XxIelNV3d-rImEPjo3lc2bI/edit?usp=sharing){target="_blank"}.
+  - Makeup Work for Legitimate Absences
+    - See Administrative Policy: [Makeup Work for Legitimate Absences](https://policy.umn.edu/education/makeupwork){target="_blank"}
+  - Appropriate Student Use of Class Notes and Course Materials
+  - University Grading Scales
+    - See Administrative Policy: [Grading and Transcripts](https://policy.umn.edu/education/gradingtranscripts){target="_blank"}
+  - Sexual Harassment, Sexual Assault, Stalking and Relationship Violence
+    - See Administrative Policy: [Sexual Harassment, Sexual Assault, Stalking and Relationship Violence](https://policy.umn.edu/hr/sexharassassault){target="_blank"}
+  - Equity, Diversity, Equal Opportunity, and Affirmative Action
+    - See Board of Regents Policy: [Equity, Diversity, Equal Opportunity and Affirmative Action](https://regents.umn.edu/sites/regents.umn.edu/files/2019-09/policy_equity_diversity_equal_opportunity_and_affirmative_action.pdf){target="_blank"} \[pdf\] and Administrative Policy: [Discrimination](https://policy.umn.edu/hr/discrimination){target="_blank"}
+  - Academic Freedom and Responsibility
+    - See Board of Regents Policy: [Academic Freedom and Responsibility](https://regents.umn.edu/sites/regents.umn.edu/files/2024-05/policy_academic_freedom_and_responsibility.pdf){target="_blank"} \[pdf\]
+
+- [CVM Social Media Policy](https://drive.google.com/file/d/1NRfIegGulGph_VEP0FiLLMDpafihrjvj/view){target="_blank"}
+
+- [CVM Honor and Behavioral Conduct Code](https://drive.google.com/file/d/1WlP73WuT3Dv-citzR6eS6rVHsq-gULfk/view){target="_blank"}

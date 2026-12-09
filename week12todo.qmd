@@ -1,0 +1,72 @@
+---
+title: "TODO 12: Logistic Regression"
+---
+
+# Review odds and log odds
+
+*Not required to turn in. [See answers here.](week12x_notes.html)*
+
+Review of probabilities vs odds vs log odds:
+
+- For probabilities of 0.1, 0.3, 0.5, 0.7, and 0.9, compute the odds and log odds.
+
+- For log odds of -2, -1, 0, 1, and 2, compute the odds and probabilities. (Remember, log odds always use the natural log.)
+
+A logistic regression models the log odds of the event using a linear equation.
+
+Suppose the model estimates that the log odds = 0.5 + 0.3 \* x.
+
+- What is the odds and the probability for an observation with x = 1? How about x = 2?
+
+Odds ratios: An increase in the log odds can be converted to an odds ratio by exponentiating.
+
+- What is the odds ratio associated with a one unit increase in x, from the above model?
+
+- Confirm this by computing the ratio of the odds computed above for x=1 and x=2.
+
+# Analysis: Survival of dogs with septic peritonitis
+
+*Please turn this part in.*
+
+A recent Journal of Veterinary Emergency and Critical care article studied how the route and timing of nutrition in dogs with septic peritonitis was associated with survival. Septic peritonitis is a serious condition, where bacteria has entered the abdomen, often from a perforation in the colon. As a result, the animal often will go without nutrition for a while, and sometimes the decision is made to feed the animal intravenously if their stomach cannot handle food. Of interest is if those that are fed intravenously go longer without nutrition, and if survival is associated with intravenous feeding or time without food.
+
+This retrospective study looked at 68 animals with septic peritonitis, and recorded the following information on each:
+
+1.  Whether the dog had intravenous (parenteral) nutrition or not (PN: Yes/No) 
+
+2.  How many hours the dog went without calories after admission (HoursNoCal)
+
+3.  Whether or not the dog survived (1=Yes, 0=No)
+
+We'll look at relationships of survival with PN alone, with hours without calories alone, and then together.
+
+The data can be found at
+
+```{r}
+#| eval: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/PNsurvival.csv") |> 
+  mutate(PN=factor(PN),
+         Survival=factor(Survival, levels=c(0,1), labels=c("No", "Yes")))
+```
+
+## 1) Compare survival with PN, using proportions
+
+Compute the proportions of survival in each of the two groups and use a two-sample proportion test to compare the proportions in each of two groups using the absolute difference.
+
+Then compute the odds ratio of survival for those without PN compared with those with PN.
+
+## 2) Compare survival with PN, using logistic regression
+
+Build a logistic regression model for survival with PN as the explanatory factor.
+
+Get the coefficients, and use the "PNYes" coefficient to get the odds ratio, and then them both together to compute the proportions for each group.
+
+Then check your answers using `model_means` and `pairwise_model_means`.
+
+## 3) Compare survival with hours without calories
+
+Make a plot showing this relationship, and then fit a logistic regression. Report the odds ratio (and CI) for each additional hour without food, and then choose a couple representative values to calculate the probability of survival for, to show the effects in a more meaningful context (I recommend using 12 hours and 48 hours).
+
+## 4) Put them both together
+
+Now fit a logistic regression with both variables, and explore the results. Write full methods and results for whatever you choose to do.

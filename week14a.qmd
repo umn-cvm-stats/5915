@@ -1,0 +1,92 @@
+---
+title: "Article Setup and Plots..."
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week14a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| message: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+## The study
+
+**Essential oil blend supplementation in the milk replacer of dairy calves: Performance and health**
+
+Marina G. Coelho, Ana Paula da Silva, Ariany F. de Toledo, Amanda M. Cezar, Cristiane R. Tomaluski, Rayane D. F. Barboza, Gercino F. Virginio Júnior, Ricardo P. Manzano, Carla M. M. Bittar
+
+Published: October 3, 2023
+
+doi: [10.1371/journal.pone.0291038](https://doi.org/10.1371/journal.pone.0291038)
+
+They had two groups of calves, one on a standard diet (SL, n=19), and one on a diet with essential oils added (SLOE, n=20). They tracked them for 10 weeks, and measured a number of things; we'll look at average daily gain, dry matter intake, feed efficiency, and an overall health score.
+
+## Their figures
+
+Let's look at the figures they made for their results...
+
+![](journal.pone.0291038.g001.png){fig-alt="Figures 1a-d from the original paper."}
+
+> Fig 1. Performance according to week of age of dairy calves fed milk replacer supplemented or not with a blend of essential oils in the first 28 d of life. (a) Starter intake (g/d) (b) Total dry matter intake (g/d), (c) Feed efficiency, and (d). Average daily gain (kg/d) \* denotes statistical difference P \< 0.05 for the highest MREO values. (MR, Milk replacer; MREO, Milk replacer with essential oil)
+
+![](journal.pone.0291038.g003.png){fig-alt="Figure 3 from the original paper."}
+
+> Fig 3. Health score according to age of preweaning (1 to 56 d) dairy calves fed milk replacer supplemented or not with a blend of essential oils in the first 28 d of life. (MR, Milk replacer; MREO, Milk replacer with essential oil.)
+
+## Discussion...
+
+-   What do you see in these plots?
+    -   What's the story of the science?
+    -   What information is missing?
+    -   What other plots might you consider?
+    -   Why Fig 1 and Fig 3 different styles?
+-   What analysis might you do?
+    -   First determine exactly what question to answer.
+    -   Consider the assumptions.
+
+## Comments about plots
+
+-   Plots are missing any sense of the distribution of the data
+
+## Comments about analyses
+
+-   Could do an ANOVA on all response variables, explanatory variables of Treatment, Week (as a categorical variable), and their interaction
+
+    -   the interaction is what gets most at the scientific question, especially as we expect any effect to be small at first
+
+-   Could do a Regression on week and treatment (and interaction), treating week as numerical; might need a spline, though, as doesn't look linear.
+
+-   Could also do a two-sample t-test on each week separately.
+
+-   For Health score \> 4 (and other health aspects), this is binary, so could do two sample proportion test on each week separately
+
+-   For health especially, might be interested in change from Week 1 vs Week 8
+
+What about assumptions:
+
+-   Can’t tell normality
+-   Equal variance, looks mostly okay
+-   Independent data points
+    -   NOT TRUE HERE: SAME COW FROM WEEK TO WEEK!
+    -   ALSO possible housing effects
+-   Linearity - probably need spline

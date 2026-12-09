@@ -1,0 +1,61 @@
+---
+title: "TODO 1 (for Meeting 1)"
+format: html
+---
+
+Sign up via Google Calendar for a 30 minute meeting on September 15, 16, or 17. If none of those times work, contact me to set up something else. If Zoom will be necessary, let me know ahead of time so we can make the necessary arrangements.
+
+## Preparation
+
+To prepare for this first meeting, first explore the platforms and resources we’ll be using.
+
+1.  Check out the [Introduction to Modern Statistics](https://openintro-ims.netlify.app){target="_blank"} (IMS) textbook. Look at the Table of Contents and flip through the text. We'll use elements throughout this text. See Chapter 2 in particular; it supplements the main ideas of our discussions from this first week.
+
+2.  Check out the [Modern Data Science with R](https://mdsr-book.github.io/mdsr3e/){target="_blank"} (MDSR) textbook. Look at the Table of Contents and flip through the text. See section 9.1 in particular, We'll be using elements of this text through Chapter 9.
+
+3.  Check out the class schedule (in the left navigation bar) and [syllabus policies](syllabus.html). In the schedule, find the additional resources listed for this week and explore them.
+
+4.  Work through the [Getting Started](https://aaronrendahl.github.io/umncvmstats/articles/starting.html){target="_blank"} article in the `umncvmstats` package to install and configure the software we'll need, and to understand the basics of working with it.
+
+5.  Try making a new assignment Quarto file and check that you can render it properly. See sample code below. **Upload your result to Canvas**.
+
+```{r}
+#| eval: false
+umncvmstats::new_assignment("yourname_HW01", "Homework 1", "Your Name")
+```
+
+Then prepare answers to these questions for discussion:
+
+## Discussion Part One
+
+1.  **About IMS**: From the [IMS](https://openintro-ims.netlify.app){target="_blank"} textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far?
+
+2.  **About MDS:** From the [MDSR](https://mdsr-book.github.io/mdsr3e/){target="_blank"} textbook, what looks familiar? Have you seen any of these ideas or tools in your scientific studies so far?
+
+3.  **Computing background**: Have you have used any statistical software before, and if so, what? If you've used others, how do they compare with R? How do you feel about learning some R (eg, excited, nervous, bored, ...)? What statistical software does your research group usually use (if you know)?
+
+4.  **Your computing setup**: Do you have R and Rstudio working? How did working through the Getting Started article go? Were you able to successfully render the assignment template?
+
+    Also, from our class discussion (planned for Thu Sep 10), what questions do you have about making a tidy data set?
+
+5.  **AI Usage**: Have you used AI for academic use? For personal use? What has your experience been like? How would you like to use AI in this class? In your research work?
+
+## Discussion Part Two
+
+Be ready to compare and contrast each of the pairs below, and apply to an example study from your field, incorporating the following question, if applicable.
+
+1.  **Population vs sample.** What does this have to do with generalizability?
+
+2.  **Observational vs experimental.** What does this have to do claiming a causal relationship?
+
+3.  **Random sampling vs random assignment.**
+
+4.  **Exploratory vs confirmatory.** How does this affect the strength of the evidence?
+
+## Discussion Part Three
+
+- How’s the class going so far? If you were to give yourself a grade for your effort and understanding so far, what would that be?
+
+- Any feedback for me as an instructor? What would help you learn better?
+
+- What do we (collaboratively, both me and you) think you need to follow up at our next meeting (if anything), and when should we meet next?

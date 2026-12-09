@@ -1,0 +1,94 @@
+---
+title: "Notes 4"
+format: html
+execute: 
+  fig-width: 10
+  fig.height: 6
+knitr:
+  opts_chunk:
+    results: hide
+---
+
+```{r}
+#| include: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+## Diagnostic Plots
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 1762."
+sample_lm(1762)
+```
+
+1762: I'm most concerned about the residuals vs fitted values plot. I see some curvature there that would violate the assumption of linearity. I'm not okay with the regression.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 2602."
+sample_lm(2602)
+```
+
+2602: I'm again most concerned about the residuals vs fitted values plot. I see some curvature there that would violate the assumption of linearity. I'm not okay with the regression.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 2955."
+sample_lm(2955)
+```
+
+2955: Three in a row, I didn't plan that. :) I'm again most concerned about the residuals vs fitted values plot. I see some curvature there that would violate the assumption of linearity. I'm not okay with the regression.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 3579."
+sample_lm(3579)
+```
+
+3579: This one looks okay
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 7376."
+sample_lm(7376)
+```
+
+7376: Here I'm most concerned about the Normal Q-Q plot; the residuals look skewed, which would violate the assumption of normality. In practice, I'd say is borderline okay, but I bet most of them will say it's not, which is okay.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 8810."
+sample_lm(8810)
+```
+
+8810: Looks good to me.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 8845."
+sample_lm(8845)
+```
+
+8845: Here I'm most concerned about the scale-location plot; there's a definite increase in the variability, which would violate the assumption of equal variance. I'm not okay with this one.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 8988."
+sample_lm(8988)
+```
+
+8988: Ooh, more skew in the Normal Q-Q plot, which would violate normality. This one I'm more concerned about, probably not okay.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 9375."
+sample_lm(9375)
+```
+
+9375: Mostly okay, maybe one point with high influence in the residuals vs leverage plot.
+
+```{r}
+#| fig-alt: "Diagnostic plots from sample 9410."
+sample_lm(9410)
+```
+
+9410: Looks good to me.

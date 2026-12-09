@@ -1,0 +1,168 @@
+---
+title: "Final Exam 2022"
+format: html
+editor: visual
+---
+
+# Instructions
+
+Due by 10:00am on Thursday, December 22.
+
+Expectations of Academic Integrity: You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or bot) online (ie, writing a question on a help site or ChatGPT). If this isn't clear, please ask.
+
+Please submit a single Rmd file by email, as described below. You should knit your file and inspect the resulting html to make sure it looks as you want it to; that's the output I will be looking at. You can use whatever R functions you like, no need to do anything "by hand." If you have coding questions, please ask! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want.
+
+The exam has four parts; for each, your report should have the following sections (see example below):
+
+#### **Methods:**
+
+For a given part, this section should describe your methods for all questions, and include the following. You can make separate paragraphs for each question if you like, but it should all be together here.
+
+-   What is the question the analysis will answer?
+
+-   What is the method used?
+
+-   What are the variables, and what roles do they have? Any transformations? Interactions?
+
+-   How will you verify the method is appropriate?
+
+-   What output will answer the question? Any backtransformations?
+
+Please don't copy the question into your document, it should be clear from your writing what the questions are.
+
+#### **Details:**
+
+This should walk me through what you actually did. Use subsections and text to tell me the story. I'll expect to see the following, but see more details below on how much code and/or output to include here.
+
+-   Exploratory plots
+
+-   Full code and output from software
+
+-   Verification of method being appropriate, including diagnostic plots as needed
+
+-   Text explaining why you made all your choices
+
+-   Text explaining what all your output means
+
+#### **Results:** 
+
+This should again have several paragraphs, separated out to tell the story clearly. I'll be specifically looking for:
+
+-   Include estimated values and confidence intervals (when appropriate) in addition to p-values.
+
+-   Include confidence intervals for every estimate you report. 
+
+-   For questions about differences or relationships, be sure to make the direction of the effect clear.
+
+-   Explain the meaning in the context of the original question.
+
+-   At least one graphic to visually demonstrate some of the results.
+
+In short, have the subject matter questions been answered?
+
+Also, please round all numbers to a scientifically meaningful number of significant figures.
+
+**All data is available both online (as linked to below) and in the data folder of the Google Drive. If you choose to download and use local versions, please put them in a data subfolder, as before.**
+
+## **More Notes to You:**
+
+I will first read the methods and results, so you should try to make everything mostly clear there. Then I'll read the details to check on what you did. If you're unsure what choice to make in a given situation, unless you choose something that totally doesn't make sense, if you explain why you chose what you did and the pros and cons of it as needed, that'll be sufficient for full credit. I'm much more interested in your reasoning than your choices. 
+
+You will need to choose to do different things for each part of a question; I've tried to model starting with simple analyses and building up complexity as you go. Which is not only a good thing to do in real life, but also (in an exam situation) gives people who might be struggling with more complex things a chance to shine on earlier parts. 
+
+How much code and/or output to include in the details? Imagine yourself as reading this a year from now, and make sure there is enough information for you to understand why you made the conclusions you made. Also note that just having output with no explanation is not sufficient -- I'll be focusing on what you say about it, not what R outputs. Please do not just include everything you try with no commentary! That just clutters the output, and again, I will be focused on what you say about it, not the output itself. I know the hard part can be figuring out what's important and what's not, but remember that a real person is going to read this. Think of it as walking me through what you did and explaining it as you go. Also, if something is explained in the methods or results section, no need to copy that explanation into the details section. However, you might have summarized something in the results section (for example, that diagnostic plots looked okay) but more details might be needed in this section to explain why. 
+
+## **Desired Markdown Layout:**
+
+`# Part 1: Running Injuries and Anxiety## Methods## Details### [Subsections as needed]## Results`
+
+`# Part 2: Conspiracy Theories and Conscious Food Choices## Methods## Details### [Subsections as needed]## Results`
+
+`# Part 3: Fitness Trackers and Exercise during COVID## Methods## Details### [Subsections as needed]## Results`
+
+`# Part 4: Cow Locomotion## Methods## Details### [Subsections as needed]## Results`
+
+```{r}
+#| include: false
+library(tidyverse)
+```
+
+# **Part 1: Running Injuries and Anxiety**
+
+A recent study looked into how well runners recover from injury depends on if they have anxiety. 
+
+The runners were asked to run on the treadmill at a self-selected comfortable pace both at both baseline (when first diagnosed) and after recovery. (These must have been injuries that they could still run while injured, though more slowly.) Additionally, they took a survey to determine their anxiety status (either Yes or No).
+
+We want to know how much their pace increased after recovery, and how that depended on their anxiety status. Pace is measured in minutes/mile, so a lower number is a faster pace.
+
+```{r}
+#| results: hide
+read_csv("http://www.stat.umn.edu/~rend0020/data/InjuryAnxiety.csv") |>
+  mutate(Pace_Ratio=Pace_Final/Pace_Baseline)
+```
+
+1.  Ignoring anxiety status, what was the average pace at baseline and final?
+
+2.  Again ignoring anxiety status, how much did their pace change from baseline to final?
+
+3.  To explore how their recovery depends on anxiety status, they computed the ratio of final pace to baseline pace for each individual. How does this ratio depend on whether or not the runner had anxiety? They'd like to report this in terms of percent change.
+
+# **Part 2: Conspiracy Theories and Conscious Food Choices**
+
+A recent paper reported that conspiracy theories about food might have one beneficial effect; those who believe in them are more likely to make conscious choices about their food consumption. They were given surveys to 1) measure their belief in food conspiracy theories and 2) how conscious their food choices were. These surveys had several questions each from 1-5 and these were averaged to get a final score for each. (1 is no belief in conspiracy theories and not conscious of their food choices; 5 is high belief in conspiracy theories and very conscious of their food choices.) They also looked at some demographic factors; the only one we'll explore is their educational background: high school only, vocational school, or university.
+
+They also measured belief in general conspiracy theories (GEN_CONSP); that's not used here.
+
+You may have concerns about whether the methods we've learned in this class are appropriate; if so, please describe those concerns and then (perhaps reluctantly) decide to proceed.
+
+```{r}
+#| results: hide
+read_csv("http://www.stat.umn.edu/~rend0020/data/FoodConspiracy.csv") |>
+  mutate(EDUCATION = factor(EDUCATION, levels=c("High School", "Vocational", "University")))
+```
+
+1.  Ignoring all other variables, how does their conscious shopping behavior score (CON_SHOP_BEH) depend on their food conspiracy score (FOOD_CONSP)?
+
+2.  Ignoring all other variables, how does their conscious shopping behavior score depend on their educational background?
+
+3.  How does their conscious shopping behavior score depend on their food conspiracy score and educational background together?
+
+# **Part 3: Fitness Trackers and Exercise during COVID**
+
+A recent paper explored how the use of fitness trackers was related to exercise levels during the COVID pandemic. They did a survey to find out if individuals used fitness trackers (three options: Yes, Previous to the pandemic, or Never) and if they got the recommended 150 minutes of physical activity each week. They also recorded the age of the individuals.
+
+This code reads in the data, reorders the tracker usage categories, and creates a new binary variable and accompanying indicator variables for physical activity and if tracker usage is yes.
+
+```{r}
+#| results: hide
+read_csv("http://www.stat.umn.edu/~rend0020/data/FitnessTracker.csv") |>
+  mutate(TrackerUsage = factor(TrackerUsage, levels=c("Never", "Previously", "Yes")),
+         TrackerUsageYes = factor(if_else(TrackerUsage=="Yes", "Yes", "No")),
+         I_PA150 = (PA150 == "Yes") * 1L,
+         I_TrackerUsageYes = (TrackerUsage == "Yes") * 1L)
+```
+
+1.  What is the proportion of getting the desired exercise (PA150) for each of the three tracker usage groups?
+
+2.  Is there evidence that any of these proportions are different from each other?
+
+3.  How different is the proportion who get the desired exercise between those who currently use a tracker and those who don't (ie, TrackerUsageYes)?
+
+4.  Ignoring tracker use, how does the proportion who get the desired exercise depend on age?
+
+5.  How does the proportion who get the desired exercise depend on age and tracker usage together?
+
+# **Part 4: Cow Locomotion**
+
+A recent study explored differences in cow behavior between those on traditional alpine farms and those in modern cubicle housing. They recorded the number of hours in a 24-hour period that the cows spent walking, standing, and laying down; we'll focus on the walking time only. Among other things, they also recorded the lactation number of the cow (ie, how many times it's given birth), in three groups, 1, 2-3, and 4+. 
+
+```{r}
+#| results: hide
+read_csv("http://www.stat.umn.edu/~rend0020/data/CowLocomotion.csv")
+```
+
+1.  What is the average time spent walking in each group?
+
+2.  How does the time spent walking depend on the group, ignoring all other variables?
+
+3.  How does the time spent walking depend on the group, taking lactation into account?

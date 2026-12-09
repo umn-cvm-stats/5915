@@ -1,0 +1,255 @@
+---
+title: "About Power"
+format:
+  html: default
+  docx: default
+  revealjs:
+    output-file: week13a_slides.html
+    smaller: true
+    scrollable: true
+    code-line-numbers: false
+format-links:
+  - text: Quarto
+    href: week13a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(umncvmstats)
+```
+
+# Power and Sample Size
+
+-   What is power?
+
+-   Four kinds of questions we might want to know the power for.
+
+-   Animation and mathematics of the traditional power calculation.
+
+-   Power calculations each of the four questions (using R)
+
+## What is power?
+
+Given certain conditions, the probability that our study will be "successful."
+
+What is success? Depends on our goal.
+
+. . .
+
+Why do a power calculation?
+
+-   First audience is you!
+
+-   Second audience (usually) is the funder
+
+### **Traditional goal:** If there really is a difference, obtain *p* \< 0.05.
+
+Type I vs Type II error
+
+## Other goals...
+
+We've talked in detail about how the traditional "goal" of obtaining statistical significance is incomplete.
+
+::: incremental
+-   **Traditional**: obtain *p* \< 0.05; that is, be able to claim with 95% confidence that there is a non-zero difference
+
+-   **Precision**: obtain a confidence interval for a parameter with at most a given margin of error.
+
+-   **Equivalence**: assuming there is no difference, be able to claim with 95% confidence that the difference is within certain bounds.
+
+-   **Delta**: be able to claim with 95% confidence that the difference is at least a certain amount.
+
+    -   **Non-inferiority**: be able to claim with 95% confidence that the difference isn't worse than a given amount.
+:::
+
+## A traditional power calculation...
+
+There are five things that all interrelate for a power calculation; if you know four, you can compute the fifth.
+
+-   power (1-beta)
+
+-   significance level (alpha)
+
+-   sample size (n)
+
+-   standard deviation
+
+-   delta: difference between true value and null
+
+    -   "minimum detectable difference"
+
+## About delta...
+
+Delta is the trickiest one to think about.
+
+-   the true (but unknown) difference
+
+    -   but you may want to power
+
+-   the "minimum detectable difference"
+
+    -   if the difference is smaller than this, you're okay with missing it
+
+    -   but wording implies we're going to be able to claim the difference is that big...
+
+## Animated Exploration
+
+Here's an animation to explore this. <https://rpsychologist.com/d3/nhst/>
+
+This is for a one-sample *z*-test, and assumes SD=1 (or equivalently, describes the difference in terms of standard deviations).
+
+**Let's explore...**
+
+-   First solve for "Power". How does the power change when:
+
+    -   Significance level decreases?
+
+    -   Sample size increases?
+
+    -   Effect size increases or decreases?
+
+-   Now solve for "n". Keep power and 0.8 and alpha at 0.05.
+
+    -   How does the sample size change when the effect size increases /decreases?
+
+-   Finally solve for "d". Keep power and 0.8 and alpha at 0.05.
+
+    -   How does the difference change when the effect size increases /decreases?
+
+## Relationships
+
+::: incremental
+-   Significance level and power are positively related.
+
+    -   Decreasing the significance level → Harder to claim a difference, lower power
+
+-   Sample size and power are positively related.
+
+    -   Increasing the sample size → Easier to claim a difference, higher power
+
+-   Effect size and power are positively related.
+
+    -   Smaller effect size → Harder to claim a difference, lower power
+
+    -   Larger effect size → Easier to claim a difference, higher power
+
+-   Sample size and delta are inversely related
+
+    -   Larger sample size → Easier to claim a difference, so can detect smaller differences
+
+    -   Smaller sample size → Harder to claim a difference, so can only detect larger differences
+:::
+
+## Computations...
+
+```{r}
+sd <- 1
+n <- 20
+alpha <- 0.05
+delta <- 0.63
+
+(se <- sd/sqrt(n))
+(crit <- qnorm(1-alpha/2) * se)
+(delta - crit)
+(xx <- (delta - crit) / se)
+pnorm(xx)
+```
+
+## How to choose values?
+
+-   Significance level: typically 0.05
+-   Power: typically 80%
+
+What do you think about those choices?
+
+. . .
+
+-   Standard deviation: based on prior data
+    -   good form to try a range of values
+
+. . .
+
+Computing Delta vs Sample Size...
+
+::: incremental
+-   Textbook says decide delta, then compute sample size.
+    -   pro: delta is based only on science
+    -   con: sample size often pre-determined
+-   In practice, know sample size, compute delta.
+    -   pro:
+    -   but need to decide if the resulting delta is "worth it"; easier to fool oneself after the fact
+:::
+
+# Examples
+
+All functions are for a two-sample *t*-test.
+
+Defaults are `sd = 1, sig.level = 0.05, power = 0.8`.
+
+## Traditional
+
+What is the delta with n=30 per group?
+
+```{r}
+two_t_power(n=30)
+```
+
+What is the sample size needed for delta=1?
+
+```{r}
+two_t_power(delta=1)
+```
+
+## Confidence Intervals
+
+What if goal is to compute a CI with a given precision?
+
+What's the margin of error with n=30 per group?
+
+```{r}
+two_t_power_me(n=30)
+```
+
+What is the sample size needed to get a ME of at most 0.5?
+
+```{r}
+two_t_power_me(me=0.5)
+```
+
+## Equivalence
+
+What if goal is to say that the difference is at most a given value?
+
+```{r}
+two_t_power_equiv(n=30)
+```
+
+```{r}
+two_t_power_equiv(equiv=0.5)
+```
+
+## Delta
+
+The "delta" is really the difference between the true value and the null.
+
+We found this delta before for n=30...
+
+```{r}
+two_t_power(n=30)
+```
+
+-   To claim the difference is >0, the true difference must be >0.736 (to have 80% power).
+
+But also...
+
+-  To claim the difference is >1, the true difference must be >1.736 (to have 80% power).

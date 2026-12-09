@@ -1,0 +1,13 @@
+div.transcript {
+  color: #585858;
+  font-size: 80%;
+}
+
+.blockquote {
+  color: #585858;
+}
+
+/* Hide transcript class in Reveal.js slides */
+.reveal div.transcript {
+  display: none;
+}

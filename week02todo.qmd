@@ -1,0 +1,178 @@
+---
+title: "TODO 2 (for Meeting 2)"
+format: html
+editor: visual
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(readxl)
+library(here)
+```
+
+There are two parts here, scroll down or see links on right.
+
+- Suggested Practice and Review
+
+- Homework To Turn In
+
+# Suggested Practice and Review
+
+*These are not to be turned in; though I will ask how it went at our next meeting. Answers are available here. If this is more than feels appropriate for you, feel free to focus your efforts on the parts that are most useful for your learning. [See (some) answers here](week02x_notes.html).*
+
+## Review Questions
+
+- In class I talked about five ways to represent differences in proportions; let's practice on another scenario.
+
+  Suppose with no treatment, the risk of developing a certain disease is 2%, and with treatment, the risk is reduced to 0.2%. Compute each of the five values we discussed in class and write a sentence about each. You can decide which direction makes sense to you (that is, which is p1 and which is p0), but be sure to put that context in your sentence.
+
+- You should be able to identify the type of a given variable, for example, what kind of variable is each of these?
+
+  - Sex (of a cow at a production farm)
+  - Weight
+  - Gene (eg, aa/aA/AA)
+  - count of animals found in a region
+  - alive/dead
+  - diet (control/test diet A/test diet B)
+
+- The CDC states that "nearly 9 out of 10 lung cancer deaths are caused by smoking cigarettes or secondhand smoke exposure." Does this mean you have a 90% percent chance of getting cancer if you smoke? Why or why not?
+
+- "Just living with a smoker increases your chance of developing lung cancer or heart disease from secondhand smoke by as much as 30 percent." Do you think this is an absolute or relative difference? Why or why not?
+
+## Computing Review
+
+- Review computing counts and proportions; run this code and contrast the output. What's the difference in the `N` and `p` columns?
+
+```{r}
+#| eval: false
+amu <- read_excel(here("data", "AMU_wildlife_survey_v1.xlsx"), skip=3, na="#N/A") |>
+  select(ID, Size, AntimicrobialProtocols, AntifungalProtocols)
+
+amu |> count(Size, AntimicrobialProtocols) |> 
+  mutate(N=sum(n), p=n/sum(n))
+
+amu |> count(Size, AntimicrobialProtocols) |> 
+  mutate(N=sum(n), p=n/sum(n), .by=Size)
+```
+
+Now with three variables, run this code and contrast the output. What's the difference in the `N` and `p` columns?
+
+```{r}
+#| eval: false
+amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |> 
+  mutate(N=sum(n), p=n/sum(n))
+
+amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |> 
+  mutate(N=sum(n), p=n/sum(n), .by=Size)
+
+amu |> count(Size, AntimicrobialProtocols, AntifungalProtocols) |> 
+  mutate(N=sum(n), p=n/sum(n), .by=c(Size, AntimicrobialProtocols))
+```
+
+- R select/filter examples: Read more on how to work with data files in [this documentation](https://aaronrendahl.github.io/umncvmstats/articles/data.html#working-with-data), and see especially the part on code [for comparing](https://aaronrendahl.github.io/umncvmstats/articles/data.html#for-comparing) things. Using the `mtcars2` data set (that's included in the`umncvmstats` package), can you:
+
+  - Using `==`, filter to get the set of cars with 6 cylinders (the variable `cyl`)
+  - Using `<`, filter to get the set of cars with mpg less than 20
+  - Using those and `&`, filter to get the set of cars with both 6 cylinders and mpg less than 20
+  - Arrange those four cars by increasing weight (`wt`) by piping the result into arrange.
+  - Create a new variable (say, `X`) that is true if the condition above is true (6 cyl and \< 20 mpg). (No need for an if_else, just use the boolean expression on the right side.)
+
+- Quarto figure size chunk options: In quarto, you can use chunk options to control the size of the plots; see some [documentation here](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto). Make a test Quarto document with a plot, and try changing the size. Perhaps with width 12 and height 12, or width 4 and height 6.
+
+## Data Exploration Practice
+
+Find a small-ish data set of interest to you. This could be from your research, from your research group, from a paper of interest (many have data in the supplemental materials). If you can't find one, see the links below.
+
+I suggest it have at least one categorical variable and two numerical variables, and at least 20 rows. If your data set is really large, feel free to subset it for this purpose.
+
+Be sure your data set is tidy, rectangular, and has computer-friendly column names. Then put it in a `data` subfolder and do the following:
+
+- Read it into R, using `here` to tell R that it is in the `data` subfolder.
+- Use `skim` and `descriptive_statistics` to summarize it.
+- Make a count of a categorical variable.
+- Make a bar plot of that same variable.
+- Make a scatterplot of two of the numerical variables.
+
+Use Quarto chunks to save the R code of interest, and add some commentary around the chunks. Try rendering it. If you get an error, see if you can fix it. I suggest building the Quarto file up and rendering as you go, instead of waiting until you're done to try rendering.
+
+Open the rendered html file in your browser, and check that the formatting all looks right. Be sure to use headers and itemized lists when appropriate.
+
+If anything didn't turn out right, fix it, rerender, and check again.
+
+### Potential data sets:
+
+Recent PLOS ONE articles tend to have publicly accessible data; see [https://journals.plos.org/plosone/](https://journals.plos.org/plosone/){target="_blank"}.
+
+There are also a number of online data sources, see for example [https://dasl.datadescription.com/](https://dasl.datadescription.com/){target="_blank"}.
+
+Here are some specific articles with accessible data files:
+
+- [Can only poorer European countries afford large carnivores?](https://doi.org/10.1371/journal.pone.0194711){target="_blank"}
+
+- [Losing seasonal patterns in a hibernating omnivore? Diet quality proxies and faecal cortisol metabolites in brown bears in areas with and without artificial feeding](https://doi.org/10.1371/journal.pone.0242341){target="_blank"}
+
+- [Accelerometry-assessed sleep duration and timing in late childhood and adolescence in Scottish schoolchildren: A feasibility study](https://doi.org/10.1371/journal.pone.0242080){target="_blank"}
+
+- [Relationship between impact characteristics and launch direction in softball hitting: A study involving elite players](https://doi.org/10.1371/journal.pone.0260520){target="_blank"}
+
+- [Detection of canine obstructive nasal disease using infrared thermography: A pilot study](https://doi.org/10.1371/journal.pone.0291440){target="_blank"}
+
+- [Hypnotic suggestion versus sensory modulation of bodily awareness](https://doi.org/10.1371/journal.pone.0291493){target="_blank"}
+
+## More Resources
+
+- More on Simpson's paradox: the [Wikipedia page](https://en.wikipedia.org/wiki/Simpson%27s_paradox) is quite good.
+
+- I've used the "grammar of graphics" from `ggplot` and have explained the parts I'm using, but not really given a big overview; skim through [MDSR Chapter 3](https://mdsr-book.github.io/mdsr3e/04-dataI.html){target="_blank"} to get a better idea of how the pieces fit together.
+
+- Look through [IMS Chapter 4](https://openintro-ims.netlify.app/explore-categorical){target="_blank"} (4.1 to 4.5) to see more examples of exploring categorical data. See 4.4 about pie charts particularly. While you're there peek ahead of Chapter 5 about numeric data.
+
+- See the [umncvmstats documentation](https://aaronrendahl.github.io/umncvmstats/articles) on
+
+  - [About Data](https://aaronrendahl.github.io/umncvmstats/articles/data.html), especially [working with data](https://aaronrendahl.github.io/umncvmstats/articles/data.html#working-with-data) and [a summary of useful data functions](https://aaronrendahl.github.io/umncvmstats/articles/data.html#useful-functions)
+
+  - [About Graphics](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html)
+
+# Homework To Turn In
+
+*Please write this up in Quarto and submit it before the next meeting, in the Meeting 2 (Week 2/3) assignment. You can either combine with* [next week's portion](http://users.stat.umn.edu/~rend0020/5915_2026/week03todo.html#homework-to-turn-in) *or submit two separate html report files.*
+
+In a study about deer disease and sex, researchers wanted to study if the sex of a deer was associated with being infected with a certain disease. They trapped a bunch of deer and for each, recorded their sex, their age group (Fawn, Yearling, Adult), and whether or not they were infected.
+
+Note: Fawns are less than a year old, Yearlings are 1-2 years old, and Adults are \>2 years old.
+
+## Part 1: Reading in the data
+
+Download [deer.csv](http://www.stat.umn.edu/~rend0020/5915_data/deer.csv) and put it in your data subfolder.
+
+1.  For each of the variables in this data set, identify if they are identification variables, binary variables, ordinal variables, or (general) categorical variables.
+
+2.  Read the data into R and check if R read in the variables in properly; if not, use mutate/factor to fix them. Use `fct_relevel` to put the levels of any ordinal variables in the correct order.
+
+## Part 2: Disease and sex
+
+1.  Compute the conditional proportion of being infected for each sex. Do you think infection and sex are independent, or is there evidence that they are associated? Why?
+
+2.  What is the absolute and relative difference in infection rate between males and females? Write a sentence for each result.
+
+3.  Make four versions of barplots that compare these two variables (as below), and choose just one of the four plots to include in your report. (That is, try them all out, but only include one in your final HTML report that you turn in.) How is it different from the others, and why did you choose this one? Be sure to label the axes with appropriate human readable text.
+
+    1.  Sex on the x-axis, fill color by Infection, stacked bars
+    2.  Sex on the x-axis, fill color by Infection, side-by-side bars
+    3.  Infection on the x-axis, fill color by Sex, stacked bars
+    4.  Infection on the x-axis, fill color by Sex, side-by-side bars
+
+4.  Do you believe the population proportion of being infected, for females and males, is exactly equal to what you calculated in #3? Why or why not?
+
+5.  Would you be comfortable claiming that being a female deer causes a higher rate of infection in this population of deer? Why or why not?
+
+## Part 3: Disease and age
+
+So far we've only looked at sex, but they also looked at age. Let's explore this too, considering age as a possible confounder (like department was in the Berkeley admissions data). This part will ask you to make both counts and plots that are slightly more complex than those in class, as we now have three variables, not just two.
+
+1.  First, though, make a plot to explore the association of age with infection, ignoring sex. From this plot, do you think infection and age are independent, or is there evidence that they are associated? Why?
+
+2.  Now for each age group separately, what is the absolute difference in proportion infected between males and females? Note: You'll have to count by three variables and group by two variables; see the example code in the exercise above if needed.
+
+3.  How is this different from looking at the overall difference between male and female that you explored in Part 1? What would you conclude now about any evidence of association between sex and infection status?

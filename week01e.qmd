@@ -1,0 +1,333 @@
+---
+title: "Data, R, and Quarto"
+format:
+  html:
+    prompt: true
+    code-line-numbers: false
+  revealjs:
+    output-file: week01e_slides.html
+    scrollable: true
+    prompt: true
+    code-line-numbers: false
+  docx:
+    prompt: true
+    code-line-numbers: false
+format-links:
+  - text: R script
+    href: week01e.R
+    icon: file-text
+  - text: Quarto
+    href: week01e.qmd
+    icon: file-text
+engine: knitr
+---
+
+# Preparing a data file
+
+## A good data file ...
+
+- Is rectangular
+- Has observations in rows and variables in columns
+- Can have extra information in rows above the data; we can have R skip these
+- Has no information in formatting, including order of rows and columns
+- Has well-labeled variables...
+
+## Good labels
+
+Unfortunately computers and humans have different ideas about what a good label is.
+
+- Good computer labels: Alphanumeric and underscore only, starting with a letter. Units often get in the way. (eg, "BloodPressure" or "blood_pressure")
+- Good human labels: spaces, parentheses allowed, units should be specified. "Blood Pressure (mmHg)"
+- Consider using two rows for labels, with human labels (to be skipped when reading data in) above computer labels
+
+## An example
+
+- Download this file and place it in your "data" folder: [books2fix.xlsx](http://www.stat.umn.edu/~rend0020/5915_2026/data/books2fix.xlsx)
+- Open it in Excel and see how it follows best practices; compare with the BEFORE sheet.
+  - rectangular (observations in rows, variables in columns)
+  - includes metadata about the data
+  - includes information about the variables
+    - either as a list or as human-readable names (this has both)
+  - has computer-friendly names
+
+# Basic R
+
+## The console
+
+The console is on the left, we can type commands and see text-based output there.
+
+```{r}
+#| include: false
+options(width=60)
+```
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+1 + 1
+1:30
+```
+
+We can also type commands in a script and send commands to the console using the menu or Control-Enter.
+
+::: smaller
+Download the "R script" [week01e.R](week01e.R) from the right side of page, put it in your class project folder, and open it using the lower right pane. You might need to refresh using the pane using the circular arrow button.
+:::
+
+## Assignment
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+a <- 2 + 2
+a
+```
+
+## Vectorized mathematics
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+a <- 1:5
+b <- 10:14
+a + b
+```
+
+## Variables vs text
+
+R can handle text as well as numbers. In most cases...
+
+- text is input with quotation marks
+- variables are input without quotation marks
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+a <- "b"
+b <- "a"
+a
+b
+```
+
+## Functions
+
+A **function** is a block of code that does a particular task
+
+- functions depend on **arguments** (sometimes called parameters)
+- arguments are passed to the function in parentheses
+- multiple arguments are separated by commas
+
+One of the simplest functions is `c`, to combine values into a vector.
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+c("A", "B", "C")
+```
+
+## Optional and Named Arguments
+
+- some arguments are optional; these usually have a default
+- some arguments need to be named
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+log(100)
+log(100, base=10)
+```
+
+## The pipe
+
+We'll also use the pipe operator `|>` with functions.\
+`a |> f(...)` is equivalent to `f(a, ...)`.
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+a <- 100
+a |> log()
+a |> log(base = 10)
+```
+
+The pipe makes it easy to chain commands together.
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+exp(log(a))
+a |> log() |> exp()
+```
+
+## Libraries
+
+Libraries add functionality; need to load them every time.
+
+For today, need these:
+
+```{r}
+#| echo: true
+#| prompt: true
+#| code-line-numbers: false
+#| message: false
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+```
+
+The class template file has these (and some others) already in it.
+
+## Summary
+
+- typing commands in console
+- assigning results to variables
+- vectors and `c`
+- calling functions with arguments, and using the pipe `|>`
+- libraries
+
+*A note as we move into more complex code:*\
+Most people use R by following examples and changing the appropriate parts, not by remembering the code itself.
+
+# Reading data into R
+
+## Reading data into R
+
+Use `read_csv` or `read_excel`
+
+- the first argument is the desired file
+- use the argument `skip` to skip a certain number of rows
+- for Excel, use the optional argument `sheet` to specify the sheet by name or position (default is first sheet)
+
+```{r}
+d <- read_excel(here("data", "books2fix.xlsx"), sheet="books", skip=11)
+```
+
+## Checking that it read properly {.smaller}
+
+```{r}
+skim(d)
+```
+
+It didn't! `area` should be a numeric variable!
+
+## Handling missing values
+
+- Use the `na` argument to specify values that should be considered missing.
+- Use `c` to specify several possible missing values
+
+```{r}
+d <- read_excel(here("data", "books2fix.xlsx"), sheet="books", skip=11, na="NA")
+```
+
+## Check again... {.smaller}
+
+```{r}
+skim(d)
+```
+
+# Data Exploration
+
+We'll spend the next several weeks learning methods for exploring and understanding data. Just a few things to whet your appetite...
+
+## getting counts... {.smaller}
+
+From the data set `d`, `count` the observations for each level of the variable `cover`.
+
+```{r}
+d |> count(cover)
+```
+
+## A bar plot... {.smaller}
+
+With the data set `d`, make a plot with the variable `cover` on the `x`-axis and `bar`s representing the count of each level.
+
+```{r}
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: "Bar plot of cover types."
+ggplot(d, mapping=aes(x=cover)) + geom_bar()
+```
+
+## A scatterplot ... {.smaller}
+
+With the data set `d`, make a plot with the variable `volume` on the `x`-axis, the variable `weight` on the `y`-axis, and `point`s for each observation.
+
+```{r}
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: "Scatterplot of weight by volume."
+ggplot(d, mapping=aes(x=volume, y=weight)) + geom_point()
+```
+
+## Another scatterplot ... {.smaller}
+
+With the data set `d`, make a plot with the variable `volume` on the `x`-axis, the variable `weight` on the `y`-axis, using the variable `cover` to assign `color`s, and `point`s for each observation.
+
+```{r}
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: "Scatterplot of weight by volume, colored by cover type."
+ggplot(d, mapping=aes(x=volume, y=weight, color=cover)) + geom_point()
+```
+
+# Basic Quarto
+
+## Why use Quarto? {.smaller}
+
+- Quarto allows us to automatically combine code, output, graphics, and explanation in a single output file.
+- We'll use it for all homework assignments.
+- Strongly encourage you to use it for all your own work.
+  - Allows one to easily reproduce an analysis.
+  - 'Future you' will thank you.
+
+## Our Quarto Template {.smaller}
+
+- Create a new Quarto file from the homework template as follows, the arguments are:
+  - desired filename
+  - title of the document
+  - author of the document (ie, your name)
+
+```{r}
+#| eval: false
+new_assignment("yourname_HW01", "Homework 1", "Your Name")
+```
+
+- This includes code to...
+  - be self-contained
+  - display the R version
+  - have a link to download your raw qmd file
+
+## Basic Quarto Usage
+
+- Use the visual editor to format text (or markdown)
+- Create a new chunk of R code using Code \> Insert Chunk or typing `/` when on a new line
+  - Various chunk "options" to control output
+  - See `fig.height` and `fig.width` in [package documentation](https://aaronrendahl.github.io/umncvmstats/articles/graphics.html#resizing-plots-in-quarto){target="_blank"}
+- Execute R code from a "chunk" using \[Run\] button, or Control-Enter
+- Render the file into html using the \[Render\] button.
+
+::: {.content-hidden unless-format="revealjs"}
+# Navigation
+
+- [Back to site](week01e.qmd)
+:::
+
+```{r}
+#| include: false
+## This generates a simple R script with the code from this file.
+# knitr::purl("week01e.qmd", documentation=1)
+```

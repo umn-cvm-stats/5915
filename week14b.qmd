@@ -1,0 +1,129 @@
+---
+title: "Article Results..."
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week14b.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| message: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+# The study
+
+**Essential oil blend supplementation in the milk replacer of dairy calves: Performance and health**
+
+Marina G. Coelho, Ana Paula da Silva, Ariany F. de Toledo, Amanda M. Cezar, Cristiane R. Tomaluski, Rayane D. F. Barboza, Gercino F. Virginio Júnior, Ricardo P. Manzano, Carla M. M. Bittar
+
+Published: October 3, 2023
+
+doi: [10.1371/journal.pone.0291038](https://doi.org/10.1371/journal.pone.0291038)
+
+They had two groups of calves, one on a standard diet (SL, n=19), and one on a diet with essential oils added (SLOE, n=20). They tracked them for 10 weeks, and measured a number of things; we'll look at starter intake, average daily gain, dry matter intake, feed efficiency, and an overall health score. They also measured the overall number of days with a health score of four or more, and the overall number of veterinary treatments.
+
+# Their results
+
+(Note, some of this refers to other variables...)
+
+> #### Pre and postweaning performance
+>
+> The intake, ADG, FE, and body measurements increased with age (*P* \< 0.0001; [Table 2](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0291038#pone-0291038-t002)) preweaning \[weeks 1-8\]. There were no leftovers of liquid diet during the entire period, so all calves consumed 840 g/d, regardless of supplementation. There was a treatment by week interaction for starter intake (*P* = 0.052) with higher intake at week 7 in the MREO group ([Fig 1A](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0291038#pone-0291038-g001)). A trend for higher TDMI was observed for calves in the MREO group (*P* \< 0.07; [Table 2](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0291038#pone-0291038-t002)). However, there was no effect of essential oil supplementation on preweaning performance.
+
+> #### Health Score
+>
+> In the preweaning period \[weeks 1-8\], fecal score (*P* \< 0.0001), health score (*P* = 0.05), and hematocrit (*P* \< 0.0001) showed effects for age ([Table 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0291038#pone-0291038-t005)). All variables evaluated showed no effect of treatment x week interaction. Nevertheless, the first three weeks of age were the period with the occurrence of most of the diarrhea, but health scores were high during all the evaluated period ([Fig 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0291038#pone-0291038-g003)). However, health score (*P* = 0.01) and days with health score ≥ 4 (*P* = 0.05) were higher for animals without supplementation (MR; [Table 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0291038#pone-0291038-t005), [Fig 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0291038#pone-0291038-g003)). Similarly, days with cough (*P* = 0.07) and the number of interventions (*P* = 0.09) tended to be higher for animals in this group. During the postweaning period \[weeks 9-10\], the health score (*P* = 0.07) tended to be higher for animals of the MR group.
+
+## Discussion...
+
+-   Do these seem to match what you saw in the plots?
+-   What concerns do you have with the wording?
+
+# Their Analyses
+
+> The experimental design was in randomized complete block design; calves were allocated in blocks according to birth weight, date of birth, and sex. Weight differences within blocks were no more than 2 kg, while the age of the calves varied to no more than 15 days. One calf from the MR treatment had to be removed from the trial because of a non-treatment-related cause. Therefore, data were analyzed considering 39 calves, 20 for the MREO and 19 for the MR treatment. Growth, intake, fecal score, and health data were analyzed as time-repeated measures using the MIXED procedure of the SAS statistical package (version 5.0, SAS Institute Inc., Cary, NC, USA) for mixed models. The model included treatment, week (age of calves), and interaction between treatment and week as fixed effects. The block effect was included in the model as a random effect and week as a repeated measure (model 1), and the subject of repeated measures used was animal (treatment).
+>
+> ![](https://journals.plos.org/plosone/article/file?type=thumbnail&id=10.1371/journal.pone.0291038.e001)
+>
+> Where Y~ijk~ = response variable, μ = overall mean, T~i~ = fixed treatment effect, b~j~ = random block effect, e~ij~ = residual error (A), S~k~ = fixed effect of calf age (week of data collection/sample), (TS)~ik~ = fixed effect of treatment × age interaction, e~ijk~ = residual error (B). The covariance structures "composite symmetry, heterogeneous composite symmetry, autoregressive, heterogeneous autoregressive, unstructured, banded, variance components, toeplitz, antidependence, and heterogeneous toeplitz" were tested and defined according to the lowest value obtained for "Akaike’s Information Criterion corrected” (AICC).
+>
+> For data pooled to create a single measure, such as diarrhea days, days with fever, days with cough, and diarrhea rate, PROC MIXED from the SAS statistical package was used according to model 2. The model included treatment as an fixed effect, and block as a random effect, and calf within treatment was included as a random effect. Means were obtained for all response variables using the LSMEANS command. F-test was used to compare treatments when there was significance in the analysis of variance.
+>
+> ![](https://journals.plos.org/plosone/article/file?type=thumbnail&id=10.1371/journal.pone.0291038.e002)
+>
+> Where Y~ijk~ = response variable, μ = overall mean, T~i~ = fixed treatment effect, b~j~ = random block effect, e~ij~ = residual error. For all analyses, significance was declared at *P* ≤ 0.05 and trend when the 0.05 \< *P* ≤ 0.10.
+
+## Discussion?
+
+A lot of this sounds beyond the scope of this class, but can you get the big ideas?
+
+# Comments 
+
+## on Results:
+
+-   Lacks effect size, though often are in tables
+
+-   No confidence intervals, even in tables
+
+-   Text and plots aren’t consistent (eg, health scores 9-10)
+
+-   “no effect of essential oil supplementation”... if this is just based on a p-value, they’ve accepted the null hypothesis!
+
+-   First result isn’t really interesting… nothing about the treatment, just about week. Don’t do statistics (or report things) just because you can. Do them because they answer your questions.
+
+### About "statistical significance"
+
+-   p=0.052 is called “was a interaction…” but “Trend/tend” as 0.05 \< p \< 0.10 ??
+
+-   seems like P-values are rounded to 0.05?
+
+-   Is it okay to round 0.052 to 0.05 to be “statistically significant”? It’s almost there, but it’s not…
+
+-   Appreciate not treating 0.05 as a magical strict cutoff
+
+    -   Helps one remember than \>0.05 is not no different.
+
+    -   Maybe they're hinting it should be investigated further?
+
+On trend/tend…
+
+-   “Trend” is absolutely discouraged and “Tend” is better but still not great…
+
+    -   [JVIM Statistical Guidelines](https://s3-us-west-2.amazonaws.com/clarivate-scholarone-prod-us-west-2-s1m-public/wwwRoot/prod1/societyimages/jvim/Statistical%20Guidelines.pdf):
+
+        > Care must be taken in reporting or discussing results that do not achieve statistical significance (as defined by the a priori Type 1 error rate specified in the manuscript) to ensure that there is no implication or inference of a difference. The Journal does not permit use of terms such as “trend” to describe differences that “approach”, but do not meet, the type 1 error rate (e.g., “there was a trend for obese cats being larger (P = .071)”) except when “trend” is used to describe a statistical difference over time (e.g., “there was a statistically significant (P = .019) trend in heart rate with duration of drug administration”). Similarly, terms such as “numerically but not statistically significantly higher” should not be used...
+
+    -   BMJ 2014: *Trap of trends to statistical significance: likelihood of near significant P value becoming more significant with extra data:*<https://www.bmj.com/content/348/bmj.g2215>
+
+    -   *The Use of “Trend” Statements to Describe Statistically Nonsignificant Results in the Oncology Literature:* <https://academic.oup.com/bja/article/115/3/337/312358>
+
+-   If you’re going to use the “statistical significance” framework, 0.05 really needs to be a strict cutoff.
+
+-   One could instead not set a significance level, just report p-values
+
+-   And/or put more focus on effect size and confidence interval
+
+Do we really believe week 7 is either statistically or meaningfully different?
+
+-   An effect size/CI would help us answer if it’s meaningful.
+
+-   But ALSO… there are multiple comparisons here, we have 10 weeks of comparisons. So p=0.05 isn't really that surprising to get one of the ten weeks, even if the null hypothesis is true.

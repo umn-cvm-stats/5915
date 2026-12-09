@@ -1,0 +1,213 @@
+---
+title: "Article Analyses..."
+format:
+  html: default
+  docx: default
+format-links:
+  - text: Quarto
+    href: week14c.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+code-overflow: wrap
+---
+
+```{r}
+#| message: false
+library(conflicted)
+library(tidyverse)
+library(umncvmstats)
+library(here)
+library(readxl)
+library(patchwork)
+library(gt)
+conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
+```
+
+## The study
+
+**Essential oil blend supplementation in the milk replacer of dairy calves: Performance and health**
+
+Marina G. Coelho, Ana Paula da Silva, Ariany F. de Toledo, Amanda M. Cezar, Cristiane R. Tomaluski, Rayane D. F. Barboza, Gercino F. Virginio Júnior, Ricardo P. Manzano, Carla M. M. Bittar
+
+Published: October 3, 2023
+
+doi: [10.1371/journal.pone.0291038](https://doi.org/10.1371/journal.pone.0291038)
+
+They had two groups of calves, one on a standard diet (SL, n=19), and one on a diet with essential oils added (SLOE, n=20). They tracked them for 10 weeks, and measured a number of things; we'll look at starter intake, average daily gain, dry matter intake, feed efficiency, and an overall health score. They also measured the overall number of days with a health score of four or more, and the overall number of veterinary treatments.
+
+## The data
+
+You can either look at and load the original Excel file...
+
+```{r}
+#| eval: false
+download.file("http://www.stat.umn.edu/~rend0020/5915_2024/data/eo_calves.xlsx", 
+              "data/eocalves.xlsx")
+d1 <- readxl::read_excel("data/eo_calves.xlsx", "Feed efficiency", skip=1, na=".") |>
+  rename(ADG="ADG (g/d)", DMI="Total DMI(g/d)")
+d2 <- readxl::read_excel("data/eo_calves.xlsx", "health score", skip=1, na=".") |>
+  rename(Health="Health score")
+d3 <- readxl::read_excel("data/eo_calves.xlsx", "total DMI intake", skip=1, na=".") |> 
+  rename("Starter_DM"="Starter DM intake(g/d)",
+
+         "LD_DM"="LD DM intake (g/d)",
+         "Hay_DM"="Hay DM intake (g/d)") |>
+  select(Calf, Week, Starter_DM, LD_DM, Hay_DM) |>
+  mutate(LD_DM=if_else(Week>=9, NA, LD_DM))
+
+d <- d1 |> full_join(d2) |> full_join(d3) |>
+  select(Calf, Week, Treatment, Starter_DM, LD_DM, Hay_DM, DMI, ADG, FE, Health)
+# write_csv(d, "data/eo_calves.csv")
+
+dx <- readxl::read_excel("data/eo_calves.xlsx", "disease days") |>
+  select(Calf, Treatment, Days_HE4="Days with HE>4", NumVetTrt="Vet treatments")
+# write_csv(dx, "data/eo_calves2.csv")
+```
+
+... or a csv file with just these variables.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/eo_calves.csv")
+dx <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/eo_calves2.csv")
+```
+
+The first file has the weekly measures, the second file has the overall measures.
+
+## Exploring the data
+
+-   `ADG`, `FE`, and `Health` by `Week`?
+
+    -   with beeswarmed points to see individual points
+
+    -   either color by `Treatment` or facet
+
+-   `Days_HE4` and `NumVetTrt` by `Treatment`?
+
+What fixes do we need to do?
+
+Numerical summaries?
+
+-   mean/SD of `ADG`, `FE`, and `Health` by `Week` and `Treatment`?
+
+-   proportion `Any_HE4` and `Any_VetTrt` by `Treatment`?
+
+```{r}
+ggplot(d) + aes(Week, FE, color=Treatment) + geom_beeswarm() +
+  facet_wrap(~Treatment)
+ggplot(d) + aes(Week, ADG, color=Treatment) + geom_beeswarm() +
+  facet_wrap(~Treatment)
+ggplot(d) + aes(Week, Health, color=Treatment) + geom_beeswarm() +
+  facet_wrap(~Treatment)
+```
+
+```{r}
+ggplot(dx) + aes(Treatment, Days_HE4) + geom_beeswarm()
+ggplot(dx) + aes(Treatment, NumVetTrt) + geom_beeswarm()
+```
+
+```{r}
+d <- d |> mutate(FE=if_else(FE < -5 | FE > 2, NA, FE),
+                 ADG=if_else(ADG < -3000, NA, ADG),
+                 Health2=factor(Health >= 2, 
+                                  levels=c(FALSE, TRUE), labels=c("Healthy", "Sick")))
+dx <- dx |> mutate(Any_HE4=factor(Days_HE4 > 0, 
+                                  levels=c(FALSE, TRUE), labels=c("Healthy", "Sick")),
+                   Any_VetTrt=factor(NumVetTrt > 0, 
+                                   levels=c(FALSE, TRUE), labels=c("NotTreated", "Treated")))
+```
+
+```{r}
+ggplot(d) + aes(Week, FE, color=Treatment) + geom_beeswarm() +
+  facet_wrap(~Treatment)
+ggplot(d) + aes(Week, ADG, color=Treatment) + geom_beeswarm() +
+  facet_wrap(~Treatment)
+ggplot(d) + aes(Week, Health, color=Treatment) + geom_beeswarm() +
+  facet_wrap(~Treatment)
+```
+
+```{r}
+ggplot(dx) + aes(Treatment, fill=Any_HE4) + geom_bar()
+ggplot(dx) + aes(Treatment, fill=Any_HE4) + geom_bars()
+
+
+ggplot(dx) + aes(Treatment, fill=Any_VetTrt) + geom_bar()
+ggplot(dx) + aes(Treatment, fill=Any_VetTrt) + geom_bars()
+```
+
+```{r}
+ggplot(d) + aes(Week, Health2, color=Treatment, group=Treatment) +
+  scale_y_binary() +
+  geom_beeswarm(orientation="y") +
+  geom_smooth_logistic()
+
+dtmp <- d |> summarize(pHealth=mean(Health2=="Healthy", na.rm=TRUE), 
+                       .by=c(Treatment, Week))
+ggplot(dtmp) + aes(Week, pHealth, color=Treatment) + geom_point() + geom_line()
+```
+
+### numerical exploration
+
+```{r}
+one_proportion_inference(Any_HE4 + Any_VetTrt ~ Treatment, data=dx)
+```
+
+```{r}
+dsum <- d |> filter(!is.na(ADG)) |>
+  summarize(n=n(), m.ADG=mean(ADG), sd.ADG=sd(ADG),
+            .by=c(Treatment, Week)) |>
+  mutate(se.ADG=sd.ADG/sqrt(n))
+ggplot(dsum) + aes(Week, m.ADG, color=Treatment) +
+  geom_line() + 
+  geom_errorbar(aes(ymin=m.ADG-se.ADG, ymax=m.ADG+se.ADG), width=0.2)
+```
+
+## Doing some analyses
+
+Let's try doing some analyses ourselves.
+
+-   `Any_HE4` by Treatment?
+
+```{r}
+combine_tests(
+  one_proportion_inference(Any_HE4 ~ Treatment, data=dx),
+  two_proportion_inference(Any_HE4 ~ Treatment, data=dx))
+```
+
+-   `ADG` by `Treatment`, at week 10 only?
+
+```{r}
+d10 <- d |> filter(Week==10)
+combine_tests(
+  one_t_inference(ADG ~ Treatment, data=d10),
+  two_t_inference(ADG ~ Treatment, data=d10),
+  two_wilcoxon_inference(ADG ~ Treatment, data=d10))
+```
+
+```{r}
+d10 |> summarize(median_Health=median(Health, na.rm=TRUE), .by=Treatment) |>
+  as_gt()
+two_wilcoxon_inference(Health ~ Treatment, data=d10)
+```
+
+-   ANOVA of ADG at all weeks? *(Remembering that we actually should have something more sophisticated to deal with repeated measures...)*
+
+```{r}
+m1 <- lm(ADG ~ Week * Treatment, data=d)
+model_anova(m1)
+### WAIT A MINUTE!!!
+
+d <- d |> mutate(WeekFactor=factor(Week))
+m2 <- lm(ADG ~ WeekFactor * Treatment, data=d)
+model_anova(m2)
+
+pairwise_model_means(m2, ~Treatment | WeekFactor, data=d)
+```
+
+-   Multiple linear regression of ADG at all weeks?

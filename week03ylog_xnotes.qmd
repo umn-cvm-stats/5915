@@ -1,0 +1,62 @@
+---
+title: "Logarithm Review Answers"
+---
+
+# **Optional Logarithm Review Answers**
+
+Basic intuition for logs (using base 2)
+
+1.  The log2 of 2.. Is one because I have to double 1 one time to get to 2.\
+    The log2 of 4.. Is two because I have to double 1 twice to get to 4: 2, 4\
+    The log2 of 64.. Is 6 because I have to double 1 six times to get to 64: (2,4,8,16,32,64)
+
+2.  The log2 of 3 should be between 1 and 2; 1 is too few but 2 is too many.\
+    Similarly the log2 of 48 should be between 5 and 6.
+
+3.  The log2 of 1? Well, starting with 1, I double it… zero times to get to 1, I’m already there! So it’s 0.
+
+4.  The log2 of 0.25? Half once to get to 0.5 and then again to get to 0.25, so it’s -2.\
+    The log 2 of 0.0625 (=1/16)? Keep going, ½, ¼, ⅛, 1/16, so -4.
+
+5.  Well, I saw above that as we take the log2 of numbers that get closer to zero, the values get smaller and smaller, as I keep halving and halving, I get closer to and closer to zero. So in the limit, we could say halving an infinite number gets to zero, so log2 of zero could be considered negative infinity. Negative numbers, though, that’s impossible, you can’t keep halving and ever get to a negative number, so that’s not defined.
+
+6.  2\^1 = 2, 2\^2=4, 2\^6=64\
+    2\^1.58 \~ 3, 2\^5.58 \~ 48\
+    2\^0 = 1\
+    2\^(-2) = ¼ = 0.25, 2\^(-4) = 1/16 = 0.0625
+
+Considering other bases:
+
+7.  What’s the log10 of 10? One. I multiply my starting value 1 by 10 once to get to 10.\
+    Of 100? Two. I multiply my starting value 1 by 10 twice to get to 10.\
+    Of a million (1,000,000)? Six. (A shortcut is to count the number of zeros.)\
+    The log10 of 320? Well, between 2 and 3, maybe 2.5?  Of 3200? Well, exactly one more than my guess for 320, as it’s ten times bigger. So 3.5?\
+    10\^1 = 10, 10\^2=100, 10\^6=1,000,000, 10\^2.5\~320, 10\^3.5\~3200.
+
+8.  What’s the log base 3 of 81? 3,9,27,81, so four triplings, it’s 4.\
+    How about the log base 5 of 125? 5,25,125, so three “fivings”, so it’s 3.\
+    log(81, 3) = 4; log(125,5)=3), 3\^4 = 81, 5\^3 = 125.
+
+9.  log(2.718) \~ 1, because I multiply 1 (my starting value) by e=2.718 about once to get to 2.718\
+    Try log(7.39) \~2, because that’s about equal to e\^2,\
+    and log(20.1) \~ 3, because that’s about equal to e\^3.
+
+10. exp(2) \~ 7.39, exp(3) \~ 20.1
+
+11. log(exp(X)) always returns X, as does exp(log(X)).\
+    Same thing with log2(2\^X) and 2\^log2(X), and also log10(10\^X) and 10\^(log10(X).
+
+We’ll use the log most often to look at relationships between numbers.
+
+12. doubling 4 to get to 32? Well, 8, 16, 32, so it’s 3;  log2(32) - log2(4) = 5 - 2 = 3.\
+    How about 0.5 and 8? 1, 2, 4, 8, so it’s 4; log2(8) - log2(0.5) = 3 - (-1) = 4.\
+    How about 12 and 48? 24, 48, so it’s 2; log2(48) - log2(12) = 5.58 - 3.58 = 2.
+
+13. 2\^3 = 8, and 32/4 = 8!\
+    2\^4 = 16, and 8/0.5 = 16!\
+    2\^2 = 4, and 48/12 = 4! 
+
+14. \[I’ve rounded here to show intermediate steps, if you don’t round, they come out exact. :)\
+    exp(log(32) - log(4)) = exp(3.47-1.39) = exp(2.08) = 8!\
+    exp(log(16) - log(0.5)) = exp(2.77-(-0.69)) = exp(3.47) = 32!\
+    exp(log(48) - log(12)) = exp(3.87 - 2.48) = exp(1.39) = 4!

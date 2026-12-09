@@ -1,0 +1,333 @@
+---
+title: "Inference on Means"
+format:
+  html: default
+  revealjs:
+    output-file: week08a_slides.html
+    scrollable: true
+    auto-stretch: false
+    code-line-numbers: false
+  docx: default
+format-links:
+  - text: Quarto
+    href: week08a.qmd
+    icon: file-text
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(umncvmstats)
+library(gt)
+```
+
+We'll now shift to a new discussion, focusing on continuous variables and making inferences about means. Here's how the methods we'll be learning about map to variable types and roles:
+
+- Continuous (and roughly normal) response and
+  - no predictor: 1-sample t-test/CI
+  - binary predictor: 2-sample t-test/CI
+  - categorical predictor: ANOVA
+  - continuous predictor: linear regression
+
+If you have a continuous and right skewed response, it's likely a log-transformation can help; we'll talk about that. If you have a numeric or continuous response that's not roughly normally distributed, even after transformation, you'll like need a "non-parametric" method; we may talk about these depending on time.
+
+So there's two conditions we'll need for these methods to be appropriate:
+
+1)  As with all inference in this class, we need our data points to be **independent**
+
+2)  We need the data to be normally distributed enough that the Central Limit Theorem holds. That is, if there's enough data, the sampling distribution of the mean will be roughly normal. What's "enough"?
+
+- when sample size small (\<30?), need to visually check that data looks pretty close to normal AND need to believe from subject matter knowledge that the data should be close to normal
+- when sample size large (\>30?), data doesn't need to be quite so normal, but shouldn't be notably skewed nor should there be massive outliers. We're looking to see if the data's mostly in the middle and comes out more or less evenly on both sides.
+
+Use histograms and density plots to check; formal tests are not recommended, as they miss notable non-normality with small sample sizes, and detect unimportant non-normality with larger sample sizes.
+
+**Making inferences**
+
+Going back to our big ideas about inference:
+
+- Population parameter: population mean
+- Sample statistic to use as a point estimate: sample mean
+
+As before, the sample mean will not equal the population mean: each time you do a study you'll get a different sample mean because of sampling variability. But we know the sample mean will end up somewhat close to the population mean, and we'll use that to make inferences, like we did with proportions:
+
+- To get confidence intervals, we'll ± a certain number of standard errors, depending on the desired confidence
+- To get a p-value, we'll determine how many standard errors our sample mean is away from the null hypothesis mean, and calculate how often we'd see that big a difference or bigger.
+
+## Standard deviation vs standard error
+
+Reviewing terms...
+
+- **standard deviation**: refers to the spread of the data
+- **standard error**: standard deviation of the sampling distribution of the sample mean; tells us about the precision of our estimate of the mean
+- **margin of error**: how much you go out from the sample mean to get a confidence interval (the ±); also tells us about the precision of our estimate of the mean
+- **confidence interval**: the two bounds of the interval, after going out the margin of error
+
+It can be tricky when reading a paper to know which of these is being reported, and even when you know, it can be tricky to interpret the output correctly.
+
+## Introduction to the t-test
+
+First, how to calculate the standard error of a mean? It's the standard deviation divided by the square root of the sample size; with one twist.
+
+SE = SD / sqrt(n)
+
+The twist is that the true standard error should use the population standard deviation, not the sample standard deviation! We'll need to substitute in our "best guess" of the sample standard deviation.
+
+This means that we need a little extra flexibility in our confidence intervals and hypothesis tests. Enter the *t*-distribution. The blue lines here are *t*-distributions with 3 and 9 "degrees of freedom." The degrees of freedom here are how many independent data points are used to calculate the sample standard deviation; in this case it will be the number of data points minus 1 (*n*-1).
+
+```{r, echo=FALSE}
+#| fig-alt: |
+#|   Density plot of the normal distribution vs t-distributions with 3 and 9 degrees of freedom.
+tibble(x=seq(-4, 4, len=101)) |>
+  ggplot() + aes(x) + geom_line(aes(y=dnorm(x))) + geom_line(aes(y=dt(x, df=9)), color="blue") + geom_line(aes(y=dt(x, df=3)), color="blue") 
+```
+
+How many SEs do we go out to make a 95% CI? (for n=infinity, 100, and 10)
+
+```{r}
+qnorm(1-0.05/2)
+qt(1-0.05/2, df=99)
+qt(1-0.05/2, df=9)
+```
+
+How likely is a sample mean that is 2 SEs away from the population mean? (for n=infinity, 100, and 10)
+
+```{r}
+pnorm(-2) * 2
+pt(-2, df=99) * 2
+pt(-2, df=9) * 2
+```
+
+### An example (from the text)
+
+Suppose we have n=19, sample mean of 4.4, sample sd of 2.3.
+
+Calculate 95% CI and p-value testing a null hypothesis of 3.
+
+```{r, eval=FALSE, include=FALSE}
+set.seed(15)
+x <- rnorm(19)
+x <- (x - mean(x))/sd(x)*2.3 + 4.4
+x <- round(x, 2)
+x <- tibble(x=x)
+write_csv(x, "data/data_temp.csv")
+```
+
+```{r}
+m <- 4.4
+s <- 2.3
+n <- 19
+null_m <- 3
+
+se <- s/sqrt(n)
+k <- qt(1-0.05/2, n-1)
+m + c(-1,1)*k*se
+
+z <- (m - null_m)/se
+pt(-abs(z), n-1)*2
+```
+
+### Using R to do the test
+
+The `~1` is how we tell R that all the data points are from a single group and we want to do a one-sample *t*-test.
+
+```{r}
+#| message: false
+#| warning: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/data_temp.csv")
+one_t_inference( x ~ 1, data=d, null=3)
+```
+
+## Types of *t*-test
+
+The *t* test has the same varieties as the proportion tests.
+
+- one-sample
+- paired
+- two-sample
+
+What we just did is called a "one-sample" *t*-test.
+
+## paired vs two-sample
+
+Two sample *t*-test
+
+- One measure on two groups of indviduals
+  - classic case: treatment/control
+- Inference on difference in mean between two groups
+
+Paired *t*-test
+
+- Two measures on same individuals
+  - classic case: before/after
+- Inference on difference in mean between two measures
+
+*Also see the Open Intro text for written discussion.*
+
+## Paired *t*-test example
+
+Consider the number of vessels in inner and outer portion of meniscus.
+
+```{r}
+#| message: false
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/vessels.csv") 
+```
+
+```{r}
+#| echo: false
+#| fig-alt: |
+#|   Scatterplot of count by location, with lines connecting points
+#|   from the same individual.
+d.long <- pivot_longer(d, c(Inner, Outer), names_to="Location", values_to="Count")
+ggplot(d.long) + aes(Location, Count, group=ID) + geom_point() + geom_line()
+```
+
+A paired t-test is just a one-sample t-test on the difference.
+
+```{r}
+d.diff <- d |> mutate(diff=Outer-Inner)
+one_t_inference(diff ~ 1, data=d.diff, null=0)
+```
+
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 1.5
+#| fig-alt: |
+#|   Boxplot of the individual differences, with beeswarmed points.
+ggplot(d.diff) + aes(diff, 1) + 
+  geom_boxplot(outlier.shape = NA) + geom_beeswarm() +
+  hide_y_axis()
+```
+
+Though we can code it using a `paired` function too.
+
+```{r}
+paired_t_inference(Outer - Inner ~ 1, data=d)
+```
+
+To assess the differences in counts between the inner and outer meniscus, a paired t-test was performed, and the p-value and a 95% confidence interval was reported.
+
+The average vessel count was higher in the outer meniscus than in the inner meniscus by an average of 20.0 (95% CI: 10.2, 29.8); this was statistically significant (p=0.0011).
+
+- Be clear about the direction of the effect.
+- Round estimates to meaningful values only.
+- Round p-values to two significant figures; usually, though only to four decimal places. If less than that, use p\<0.0001.
+
+## With a log-transformation
+
+```{r}
+#| echo: false
+#| fig-alt: |
+#|   Scatterplot of count by location, with lines connecting points
+#|   from the same individual; now plotted on the log scale.
+ggplot(d.long) + aes(Location, Count, group=ID) + geom_point() + geom_line() + 
+  scale_y_log10()
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 1.5
+#| fig-alt: |
+#|    Boxplot of the individual ratios (on the log scale), with beeswarmed points.
+d.ratio <- d |> mutate(ratio=Outer/Inner)
+
+ggplot(d.ratio) + aes(ratio, 1) + 
+  geom_boxplot(outlier.shape = NA) +
+  geom_point() + scale_x_log10() +
+  hide_y_axis()
+```
+
+Let's do it on the log-ratio scale, with no backtransformation.
+
+```{r}
+one_t_inference(log(ratio) ~ 1, data=d.ratio, backtransform = FALSE)
+```
+
+By default it will backtransform
+
+```{r}
+one_t_inference(log(ratio) ~ 1, data=d.ratio)
+```
+
+And again, can use `paired` test.
+
+```{r}
+paired_t_inference(log(Outer) - log(Inner) ~ 1, data=d)
+```
+
+To assess the ratio of counts between the inner and outer meniscus, a paired t-test was performed on the log ratio, and the p-value and a 95% confidence interval was reported, after transforming back to the ratio scale.
+
+The vessel count was on average 2.50 times higher in the outer meniscus than in the inner meniscus (95% CI: 1.63, 3.83); this was statistically significant (p=0.0008).
+
+## The two-sample t-test
+
+In an experiment to determine whether seeding clouds with silver iodide increases rainfall, 52 clouds were randomly assigned to be seeded or not. The amount of rain they generated was then measured (in acre-feet).
+
+https://dasl.datadescription.com/datafile/cloud-seeding/
+
+```{r, message=FALSE}
+#| fig-alt: |
+#|    Boxplot of the rainfall by seeding treatment, with beeswarmed points.
+d <- read_csv("http://www.stat.umn.edu/~rend0020/5915_2024/data/clouds.csv", skip=4)
+d |> group_by(Trt) |> summarize(m=mean(Rain), sd=sd(Rain), n=n())
+ggplot(d) + aes(Trt, Rain) + 
+  geom_boxplot(outlier.shape = NA) + geom_beeswarm()
+ggplot(d) + aes(Rain) + geom_histogram(bins=10) + facet_wrap(~Trt)
+```
+
+Here we definitely need to log-transform!
+
+### With a log-transformation
+
+```{r}
+#| fig-alt: |
+#|    Boxplot and histogram of the rainfall by seeding treatment, with beeswarmed points.
+ggplot(d) + aes(Trt, Rain) + 
+  geom_boxplot(outlier.shape = NA) + geom_beeswarm() +
+  scale_y_log10()
+ggplot(d) + aes(Rain) + geom_histogram(bins=10) + facet_wrap(~Trt) +
+  scale_x_log10()
+```
+
+```{r}
+d |> group_by(Trt) |> summarize(m=mean(Rain), sd=sd(Rain), n=n(), .groups="drop")
+```
+
+The null hypothesis is that the mean of the groups are equal; or equivalently, that the difference in means is zero. Population parameter of interest is difference in population means; sample statistic is difference in sample means. What's the standard error?
+
+sqrt(SE1^2^ + SE2^2^) = sqrt(SD1^2^/n1 + SD2^2^/n2)
+
+*There's also a version of the t-test that assumes SD is the same; this is not encouraged anymore.*
+
+```{r}
+d |> group_by(Trt) |> summarize(m_log=mean(log(Rain)), sd_log=sd(log(Rain)), n=n(), .groups="drop")
+```
+
+But we'll let R do it.
+
+```{r}
+two_t_inference(Rain ~ Trt, data=d)
+```
+
+Again, show both without and with the backtransformation
+
+```{r}
+two_t_inference(log(Rain) ~ Trt, data=d, backtransform = FALSE)
+```
+
+```{r}
+two_t_inference(log(Rain) ~ Trt, data=d) |> 
+  set_digits(decimals=2)
+```
+
+To compare rainfall between seeded and unseeded clouds, a two-sample t-test was used, after log-transforming the rainfall. The average ratio between them was reported, along with a 95% CI and a p-value.
+
+The seeded clouds had on average 3.14 times more rainfall than the unseeded clouds (95% CI: 1.27, 7.74); this was statistically significant (p=0.014).
