@@ -54,18 +54,21 @@ website:
       - section: "Week 15: Summing it all up"
         contents:
           - auto: "week15*"
-          - auto: "final*"
-    - section: "Exercises"
-      contents:
-        - auto: "*exercises*"
-        - auto: "final*"
     - section: "Assignments"
       contents:
         - auto: "*todo*"
+    - section: "Previous Final Exams"
+      contents:
+        - auto: "final*"
+        - text: "In-Class Final 2018"
+          href: final2018-inclass.pdf
+        - text: "In-Class Final 2019"
+          href: final2019-inclass.pdf
+        - text: "In-Class Final 2021"
+          href: final2021-inclass.pdf
     - section: "Resources"
       contents:
         - auto: "*resources*"
-  site-url: "http://www.stat.umn.edu/~rend0020/5915_2026"
   repo-url: "https://github.com/umn-cvm-stats/5915"
 
 execute:
