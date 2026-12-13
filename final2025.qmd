@@ -64,9 +64,9 @@ Leukocyte count is known to associated with the risk of heart disease. Blood lip
 
 Variables of interest:
 
--   LC: Leukocyte count
--   TG: Triglycerides (part of the blood lipid profile)
--   Smoking: (None, Heavy, Light)
+- LC: Leukocyte count
+- TG: Triglycerides (part of the blood lipid profile)
+- Smoking: (None, Heavy, Light)
 
 Specific questions of interest:
 
@@ -90,9 +90,9 @@ A new training technique, French Contrast Method (FCM) is thought to increase ex
 
 Variables of interest:
 
--   Group (FCM or CT)
--   pre_CMJ: their countermovement jump score before the training
--   post_CMJ: their countermovement jump score after the training
+- Group (FCM or CT)
+- pre_CMJ: their countermovement jump score before the training
+- post_CMJ: their countermovement jump score after the training
 
 Specific questions of interest:
 
@@ -112,10 +112,10 @@ In the subset of the study we'll examine, 48 shrimp were collected and put in se
 
 The variables we'll use are
 
--   Diet: which diet the shrimp was given, Algae only, or Algae with Amphipods
-    -   there was also a Amphipod only diet; we're ignoring that in our analyses
--   Temperature: which temperature the water was (15, 20, 25)
--   Algae: how much Algae the shrimp ate
+- Diet: which diet the shrimp was given, Algae only, or Algae with Amphipods
+  - there was also a Amphipod only diet; we're ignoring that in our analyses
+- Temperature: which temperature the water was (15, 20, 25)
+- Algae: how much Algae the shrimp ate
 
 The main question of interest is does the diet shift to more plants (and fewer animals) at warmer temperatures? We'll look at this in two ways:
 
@@ -137,9 +137,9 @@ We'll divide this into two parts; here we'll investigate gender and playing leag
 
 Variables of interest are:
 
--   Concussion (Yes, No), self-reported
--   Gender (Male, Female)
--   Level: the playing league (HS/Univ, Amateur, Pro)
+- Concussion (Yes, No), self-reported
+- Gender (Male, Female)
+- Level: the playing league (HS/Univ, Amateur, Pro)
 
 Specific questions of interest are:
 
@@ -158,9 +158,9 @@ For this part we'll continue our investigation into volleyball concussions.
 
 Variables of interest are:
 
--   Concussion (Yes, No), self-reported
--   Age (in years)
--   Level: the playing league (HS/Univ, Amateur, Pro)
+- Concussion (Yes, No), self-reported
+- Age (in years)
+- Level: the playing league (HS/Univ, Amateur, Pro)
 
 Specific questions of interest are:
 
