@@ -28,7 +28,7 @@ conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 
 # Instructions
 
-## ***Expectations of Academic Integrity***
+## Expectations of Academic Integrity
 
 *You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or bot) online (ie, writing a question on a help site or ChatGPT). If this isn't clear, please ask.*
 
@@ -62,3 +62,43 @@ Imagine yourself as reading this a year from now, and make sure there is enough 
 
 For some questions, there may be several reasonable ways of answering the question. What matters to me is your thinking process and your reasoning, not really which choice you make. So if you find yourself waffling between a couple options, tell me a little about why your waffling, and then just pick one and make the case for that particular choice.
 
+# 1. Seals in the Sun
+
+# 2. Sexing Soras
+
+This study examined the ability of biologists to "sex" the "sora", a small, plump, secretive marsh bird. To "sex" in this context means to determine if a particular animal is male or female.
+
+For each animal, the following variables are recorded:
+
+- Band: the identifying band number for each bird
+- Age: either hatch year (HY) or after hatch year (AHY)
+- Culmen: culmen length in mm; the culmen is the top ridge of a bird's upper beak
+- Guess: the biologists' best guess in the field for the bird's sex (M or F)
+- Sex: the actual sex, using DNA testing
+
+They want to know how well they guess in the field, how that guess compares with a simple technique of considering those with Culmen \>= 20 as male, and use both Culem and Age to model the probability of a bird being male or female.
+
+The code below reads in the data and creates three new variables to help with that:
+
+- Culmen20: M if Culman \>= 20, F if \< 20.
+- Guess_Correct: either Correct or Incorrect
+- Culmen20_Correct: either Correct or Incorrect
+
+1)  Evaluate the biologists' guesses.
+
+- How often were they right?
+- Did this depend on the actual sex of the animal?
+
+2)  Compare with the simple method of using Culmen \>= 20 as male.
+
+- How often was this method correct?
+- Is there evidence that it is better or worse than the "best guess" method?
+
+3)  Build a model to estimate the probability that an animal is male.
+
+- Start with just Culmen.
+- Then add Age to the model and see if it improves.
+
+# 3. Healthy Heifers
+
+# 4. Dogs in Daycare
