@@ -99,6 +99,19 @@ The code below reads in the data and creates three new variables to help with th
 - Start with just Culmen.
 - Then add Age to the model and see if it improves.
 
+
+Data can be downloaded here, or use this link in the `read_excel` command: 
+[sexing-soras.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/sexing-soras.xlsx)
+```{r}
+#| results: hide
+d <- readxl::read_excel(here("data", "sexing-soras.xlsx")) |>
+  mutate(
+    Guess=factor(Guess), Sex=factor(Sex), Age=factor(Age),
+    Culmen20=factor(if_else(Culmen>=20, "M", "F")),
+    Guess_Correct=factor(if_else(Guess==Sex, "Correct", "Incorrect") |> fct_rev()),
+    Culmen20_Correct=factor(if_else(Culmen20==Sex, "Correct", "Incorrect") |> fct_rev()))
+```
+
 # 3. Healthy Heifers
 
 # 4. Dogs in Daycare
