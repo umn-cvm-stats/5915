@@ -2,8 +2,14 @@ rm -rf _site
 rm -rf _freeze
 rm -rf *files
 
+## local
 quarto render
 rsync -avh --delete --rsh=ssh _site/ stat:public_html/5915_2026/
+
+## to github
+quarto publish gh-pages
+
+
 
 sed -i '' 's/k("a",{href:"#"})/k("a",{href:"#","aria-label":"Contents"})/g' ./_site/site_libs/revealjs/plugin/reveal-menu/menu.js
 rsync -avh --delete --rsh=ssh _site/ stat:public_html/5915_2026/
