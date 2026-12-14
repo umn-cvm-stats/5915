@@ -25,17 +25,17 @@ library(gt)
 
 # Review: Types of *t*-test
 
--   one-sample t-test
--   paired t-test
--   two-sample t-test
+- one-sample t-test
+- paired t-test
+- two-sample t-test
 
 ## paired *t*-test example
 
 Consider the number of vessels in inner and outer portion of meniscus.
 
--   one-sample *t* for number of vessels on each side (separately)
+- one-sample *t* for number of vessels on each side (separately)
 
--   paired *t* for comparing the two sides
+- paired *t* for comparing the two sides
 
 ```{r}
 #| message: false
@@ -61,9 +61,9 @@ ggplot(as_tibble(m1), mapping=aes(.y, mean)) +
 
 In an experiment to determine whether seeding clouds with silver iodide increases rainfall, 52 clouds were randomly assigned to be seeded or not. The amount of rain they generated was then measured (in acre-feet).
 
--   one-sample *t* for amount of rain with each treatment
+- one-sample *t* for amount of rain with each treatment
 
--   paired *t* for comparing the two treatments
+- paired *t* for comparing the two treatments
 
 For this one we also log-transformed before running the test, as the data was very skewed.
 
@@ -76,11 +76,11 @@ combine_tests(c1, c2)
 
 ## writing up results...
 
--   **Methods:** scientific question, analysis type, variables used and how, results used, assumptions check
+- **Methods:** scientific question, analysis type, variables used and how, results used, assumptions check
 
--   **Results:** In context, direction clear, estimate and CI in addition to p-values. Careful with language.
+- **Results:** In context, direction clear, estimate and CI in addition to p-values. Careful with language.
 
--   **Plot:** Tells your story, appropriate labels
+- **Plot:** Tells your story, appropriate labels
 
 # Choosing a test
 
@@ -126,17 +126,17 @@ What if the data is not sufficiently normal to be comfortable doing a *t*-test?
 
 ## Two-sample Wilcoxon test
 
--   Also called "rank sum" test
+- Also called "rank sum" test
 
--   Usually just a *p*-value reported
+- Usually just a *p*-value reported
 
--   Computes the difference between all possible pairs of individuals, one from each group
+- Computes the difference between all possible pairs of individuals, one from each group
 
-    -   Null is that that difference is equally likely to be positive than negative
+  - Null is that that difference is equally likely to be positive than negative
 
-    -   Can consider the median of these differences (called the psuedomedian)
+  - Can consider the median of these differences (called the psuedomedian)
 
--   Usually percentiles (median) reported to give idea of effect size, though test is not technically about the median
+- Usually percentiles (median) reported to give idea of effect size, though test is not technically about the median
 
 ```{r}
 two_wilcoxon_inference(Rain ~ Trt, data=cdat)
@@ -150,19 +150,19 @@ two_wilcoxon_inference(log(Rain) ~ Trt, data=cdat)
 
 ## Paired Wilcoxon test
 
--   Also called "signed rank" test
+- Also called "signed rank" test
 
--   Usually just a *p*-value reported
+- Usually just a *p*-value reported
 
--   First computes the difference for each individual (like paired *t*)
+- First computes the difference for each individual (like paired *t*)
 
-    -   Then computes the difference (in the differences) for all possible pairs of individuals
+  - Then computes the difference (in the differences) for all possible pairs of individuals
 
-    -   Null is that that difference is equally likely to be positive than negative
+  - Null is that that difference is equally likely to be positive than negative
 
-    -   Can consider the median of these differences (called the psuedomedian)
+  - Can consider the median of these differences (called the psuedomedian)
 
--   Usually percentiles (median) reported to give idea of effect size, though test is not technically about the median
+- Usually percentiles (median) reported to give idea of effect size, though test is not technically about the median
 
 ```{r}
 paired_wilcoxon_inference(Outer - Inner ~ 1, data=mdat)
@@ -170,11 +170,11 @@ paired_wilcoxon_inference(Outer - Inner ~ 1, data=mdat)
 
 ## Other non-parametric tests
 
--   one-sample Wilcoxon; like one-sample *t*-test, rarely used
+- one-sample Wilcoxon; like one-sample *t*-test, rarely used
 
--   Kruskal-Wallis test: omnibus test for differences between two or more groups
+- Kruskal-Wallis test: omnibus test for differences between two or more groups
 
-    -   we'll see an example when we do ANOVA
+  - we'll see an example when we do ANOVA
 
 ## The toolbox (again)
 

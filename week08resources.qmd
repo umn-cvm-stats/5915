@@ -1,0 +1,47 @@
+---
+title: "The Statistical Toolbox"
+format:
+  html: default
+engine: knitr
+execute: 
+  echo: true
+  warning: false
+knitr:
+  opts_chunk: 
+    prompt: false
+---
+
+```{r}
+#| echo: false
+library(tidyverse)
+library(umncvmstats)
+library(gt)
+tmp <- tibble(expl=c("no explanatory<br>variable", 
+                     "paired response variables",
+                     "binary<br>explanatory", 
+                     "categorical<br>explanatory", 
+                     "numerical<br>explanatory"), 
+              cat=c("one-proportion test", 
+                    "paired proportion test<br>(McNemar's)",
+                    "two-proportion test",
+                    "independence test<br>(Also pairwise tests)", 
+                    "logistic regression"),
+              num=c("one-sample t-test", 
+                    "paired t-test",
+                    "two-sample t-test", 
+                    "ANOVA",
+                    "correlation,<br>linear regression"),
+              num2=c("one-sample Wilcoxon test", 
+                    "paired Wilcoxon test",
+                    "two-sample Wilcoxon test", 
+                    "Kruskal-Wallis<br>(Also pairwise tests)",
+                    "non-parametric correlation"))
+tmp |> gt() |>  tab_options(table.font.size = "90%") |>
+  fmt_markdown(columns = everything()) |>
+  cols_label(
+    expl = " ",
+    cat = "binary<br>response",
+    num = "numerical<br>response<br>(sufficiently normal)",
+    .fn = md
+  )
+```
