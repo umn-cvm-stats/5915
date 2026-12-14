@@ -1,5 +1,5 @@
 ---
-title: "TOD 13: Power and Sample Size"
+title: "TODO 13: Power and Sample Size"
 ---
 
 # Power and Sample Size Exercises
