@@ -4,7 +4,7 @@ rm -rf *files
 
 ## local
 quarto render
-rsync -avh --delete --rsh=ssh _site/ stat:public_html/5915_2026/
+rsync -avch --delete --rsh=ssh _site/ stat:public_html/5915_2026/
 
 ## to github
 quarto publish gh-pages
