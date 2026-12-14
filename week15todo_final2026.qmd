@@ -26,7 +26,22 @@ library(gt)
 conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 ```
 
-# Instructions
+The final exam will have two parts, a final meeting, and a set of final analyses.
+
+# Final Meeting Instructions
+
+Set up a one hour meeting with me. It will have two parts
+
+1) I will have a set of questions to ask you and have conversations about. These will include:
+  - examples of situations that I'll ask you to determine what kind of analysis is appropriate
+  - results and sample comments about SE/SD/CI/ME that I'll ask you to evaluate
+  - output I'll ask you to interpret.
+See past inclass finals for examples.
+
+2) Prepare one of the analyses below to talk through with me your choices and results. It does not necessarily have to be completely written up, you can resubmit after our meeting if needed.
+
+
+# Final Analyses Instructions
 
 ## Expectations of Academic Integrity
 
