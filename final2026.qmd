@@ -30,13 +30,13 @@ conflicts_prefer(dplyr::filter, dplyr::lag, dplyr::select, umncvmstats::as_gt)
 
 ## Expectations of Academic Integrity
 
-*You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or bot) online (ie, writing a question on a help site or ChatGPT). If this isn't clear, please ask.*
+Short version: This must be **your work**, **your words**, and **your code**.
 
-If you have coding questions, please ask me! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want. Many of you have asked AI for debugging help throughout the semester, and hopefully that has developed your skills so that you need less help. But if you do need debugging help for this, ask me instead of asking AI.
+**Your work:** You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or AI agent) online (ie, writing a question on a help site or interacting with an AI agent). If this isn't clear, please ask.*
 
-If you have concerns about your grammar or sentence structure, please don't worry, I will focus on content, not your English skills. I want to see YOUR WORDS. Please do not have a computer fix anything for you. And especially, do not have AI rewrite it for you!
+**Your words:** If you have concerns about your grammar or sentence structure, please don't worry, I will focus on content, not your English skills. I want to see YOUR WORDS. Please do not have a computer fix anything for you. And especially, do not have AI rewrite it for you!
 
-Finally, if anything seems off, please ask! Someone else probably has the same question. It's entirely possible that there's an error or something's not clear.
+**Your code:** If you have coding questions, please ask me! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want. Many of you have asked AI for debugging help throughout the semester, and hopefully that has developed your skills so that you need less help. But if you do need debugging help for this, ask me instead of asking AI. 
 
 ## About the data
 
@@ -60,48 +60,76 @@ Imagine yourself as reading this a year from now, and make sure there is enough 
 
 ## What if I can't decide what to do?
 
-For some questions, there may be several reasonable ways of answering the question. What matters to me is your thinking process and your reasoning, not really which choice you make. So if you find yourself waffling between a couple options, tell me a little about why your waffling, and then just pick one and make the case for that particular choice.
+For some questions, there may be several reasonable ways of answering the question. What matters to me is your thinking process and your reasoning, not really which choice you make. So if you find yourself waffling between a couple options, tell me a little about why you're waffling, and then just pick one and make the case for that particular choice.
+
+## How long should this take me?
+
+I really think the simpler parts of each analysis should be relatively quick. The more complex parts, though, will take longer, though I really hope not more than a couple hours total for each analysis. I've tried to make distinct questions so you can easily identify the parts you know how to do and get them out of the way.
+
+For the more complex parts, they could easily take as long as you gave them. But I'll repeat that what matters to me is your thinking process and your reasoning. Don't get stuck on deciding what to do. Just write a few sentences about what you're thinking about, pick something, and move on. Your goal is to demonstrate that you've learned statistical methodology, not to think through every biological or clinical implication. Save that effort for your own work!
+
+## What if something just doesn't make sense?
+
+Finally, if anything seems off, please ask! Someone else probably has the same question. It's entirely possible that there's an error or something's not clear.
 
 # 1. Seals in the Sun
 
+In this study, researchers examined how the temperature of seals (measured on their flippers), as compared to the air temperature, differed by their posture. They categorized the posture into three categories: prone, curled, and spread (from least exposed to most exposed). 
+
+1) Describe the overall difference between flipper temperature and air temperature, characterizing both a) the average value and b) individual variability.
+
+2) How does the difference between flipper temperature and air temperature differ between the three postures?
+
+3) a) How does the flipper temperature depend on the air temperature? b) How does posture affect this relationship?
+
+The following data set has
+
+- air_temp: air temperature
+- flipper_temp: flipper temperature
+- posture (prone, curled, or spread)
+
+and creates a new variable
+
+- diff_temp: the difference between flipper and air temperature
+
+
+Data can be downloaded here, or use this link in the `read_excel` command: [seals-sun.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/seals-sun.xlsx)
+
+```{r}
+#| results: hide
+read_xlsx(here("data", "seals-sun.xlsx")) |>
+  mutate(diff_temp=flipper_temp-air_temp,
+         posture=fct_relevel(posture, c("prone", "curled", "spread")))
+```
+
 # 2. Sexing Soras
 
-This study examined the ability of biologists to "sex" the "sora", a small, plump, secretive marsh bird. To "sex" in this context means to determine if a particular animal is male or female.
+This study examined the ability of biologists to "sex" the sora, a small, plump, secretive marsh bird. To "sex" in this context means to determine if a particular animal is male or female.
 
-For each animal, the following variables are recorded:
+In this study, they captured 180 soras, and recorded the age, the culmen length, and their best guess of the sex. The culmen is the top ridge of a bird's upper beak. They also took a blood sample, and later recorded the true sex, after DNA testing.
+
+They want to know how well they guess in the field, how that guess compares with a simple method of considering those with culmen length ≥ 20 as male, and use both culmen length and age to model the probability of a bird being male or female.
+
+1)  Evaluate the biologists' guesses. a) How often were they right? b) Did this depend on the actual sex of the animal?
+2)  Compare with the simple method of culmen length ≥ 20 as male. a) How often was this method correct? b) Is there evidence that it is better or worse than the "best guess" method?
+3)  Build a model to estimate the probability that an animal is male. a) Start with just Culmen and evaluate that model. b) Then add Age to the model and see if it improves.
+
+Our data set has the following variables on each animal:
 
 - Band: the identifying band number for each bird
 - Age: either hatch year (HY) or after hatch year (AHY)
 - Culmen: culmen length in mm; the culmen is the top ridge of a bird's upper beak
 - Guess: the biologists' best guess in the field for the bird's sex (M or F)
-- Sex: the actual sex, using DNA testing
+- Sex: the actual sex (M or F), using DNA testing
 
-They want to know how well they guess in the field, how that guess compares with a simple technique of considering those with Culmen \>= 20 as male, and use both Culem and Age to model the probability of a bird being male or female.
+The code below reads in the data and creates three additional variables:
 
-The code below reads in the data and creates three new variables to help with that:
-
-- Culmen20: M if Culman \>= 20, F if \< 20.
+- Culmen20: M if culmen length ≥ 20, F if \< 20.
 - Guess_Correct: either Correct or Incorrect
 - Culmen20_Correct: either Correct or Incorrect
 
-1)  Evaluate the biologists' guesses.
+Data can be downloaded here, or use this link in the `read_excel` command: [sexing-soras.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/sexing-soras.xlsx)
 
-- How often were they right?
-- Did this depend on the actual sex of the animal?
-
-2)  Compare with the simple method of using Culmen \>= 20 as male.
-
-- How often was this method correct?
-- Is there evidence that it is better or worse than the "best guess" method?
-
-3)  Build a model to estimate the probability that an animal is male.
-
-- Start with just Culmen.
-- Then add Age to the model and see if it improves.
-
-
-Data can be downloaded here, or use this link in the `read_excel` command: 
-[sexing-soras.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/sexing-soras.xlsx)
 ```{r}
 #| results: hide
 d <- readxl::read_excel(here("data", "sexing-soras.xlsx")) |>
@@ -114,4 +142,66 @@ d <- readxl::read_excel(here("data", "sexing-soras.xlsx")) |>
 
 # 3. Healthy Heifers
 
+In dairy cows, a parasite called *Fasciola hepatica* is known to affect milk production. However, it is thought that traditional breeds, like "Simmental" cows, may be less affected by the parasite than "Holstein" cows, which are bred specifically for dairy production.
+
+1) a) How common is Fasciola? b) Is it more or less common on Simmental or Holstein farms?
+
+2) a) How does milk yield depend on Fasciola status, ignoring other variables? b) Are the Simmentals less affected by Fasciola than the Holsteins?
+
+3) Finally, compare the size of the Simmental farms and the Holstein farms. As part of your results about this, suggest further analyses that you think should be done. 
+
+This study collected data on 541 farms, and recorded the following variables.
+
+- Breed at the farm (all farms only had one breed)
+- Fasciola status (either Present or Absent)
+- Average milk yield
+- Average milk fat
+- Average milk protein
+- Herd size
+
+Data can be downloaded here, or use this link in the `read_excel` command: [healthy-heifers.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/healthy-heifers.xlsx)
+
+
+
+```{r}
+#| results: hide
+read_xlsx(here("data", "healthy-heifers.xlsx")) |>
+  mutate(Fasciola=factor(Fasciola) |> 
+           fct_recode(Absent="0", Present="1"))
+```
+
 # 4. Dogs in Daycare
+
+For this paper, researchers looked at the level of stress in dogs in an animal shelter. One thing they wanted to know if how the level of stress differed between dogs from different sources (the intake type). They compared transfers, returns, owner surrenders, and strays.
+
+What I want you to do here is a little different. First, I want you to critique what they did. You should be able to find at least two points of concern. Then I want you to do your own analysis.
+
+Your write up here should have FOUR sections: The critique will be its own section; the other three are the usual sections for your analysis.
+
+## Part 1: Evaluate what they did
+
+From the multiple linear regression analysis of Day 0 C:C levels on sex and intake type, the coefficient for intake type was significant (ß=6.331, t=2.059, p=0.046). A pairwise t-test with pooled variance on the log transformed Day 0 C:C revealed that owner surrender dogs had significantly higher C:C levels than transfer dogs (Fig X; p=0.043). No other differences between intake types were significantly different (next smallest p=0.17). 
+
+*Here's code that recreates the first part of their analysis.*
+```{r}
+library(umncvmstats)
+d <- readxl::read_excel(here("data", "dogs-daycare.xlsx"), skip=8)
+
+m <- lm(UCCR0 ~ IntakeType + SexMF, data=d)
+model_coefs(m) |> 
+  set_digits(columns = c("estimate", "SE", "statistic"),
+             decimals = 3)
+```
+
+*And here are results from the second part; this isn't part of my package, so no code is shown. You don't need to recreate this part to evaluate it.*
+
+{{< include final2026-dogs-daycare.html >}}
+
+![Fig X. Day 0 urinary C:C levels for each intake type. ** p<0.01. ](final2026-dogs-daycare.png){width=30%}
+
+
+## Part 2: What would you do?
+
+How does the level of stress differ between dogs from different sources (the intake type). Compare transfers, returns, owner surrenders, and strays. 
+
+Data can be downloaded here, or use this link in the `read_excel` command: [dogs-daycare.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/dogs-daycare.xlsx). Note that the first eight rows are metadata.
