@@ -32,14 +32,13 @@ The final exam will have two parts, a final meeting, and a set of final analyses
 
 Set up a one hour meeting with me. It will have two parts
 
-1) I will have a set of questions to ask you and have conversations about. These will include:
-  - examples of situations that I'll ask you to determine what kind of analysis is appropriate
-  - results and sample comments about SE/SD/CI/ME that I'll ask you to evaluate
-  - output I'll ask you to interpret.
-See past inclass finals for examples.
+1)  I will have a set of questions to ask you and have conversations about. These will include:
 
-2) Prepare one of the analyses below to talk through with me your choices and results. It does not necessarily have to be completely written up, you can resubmit after our meeting if needed.
+- examples of situations that I'll ask you to determine what kind of analysis is appropriate
+- results and sample comments about SE/SD/CI/ME that I'll ask you to evaluate
+- output I'll ask you to interpret. See past inclass finals for examples.
 
+2)  Prepare one of the analyses below to talk through with me your choices and results. It does not necessarily have to be completely written up, you can resubmit after our meeting if needed.
 
 # Final Analyses Instructions
 
@@ -47,11 +46,11 @@ See past inclass finals for examples.
 
 Short version: This must be **your work**, **your words**, and **your code**.
 
-**Your work:** You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or AI agent) online (ie, writing a question on a help site or interacting with an AI agent). If this isn't clear, please ask.*
+**Your work:** You may use any already-existing resources, print or online, but you may not talk to anyone else about this (except me) or interact with anyone (either human or AI agent) online (ie, writing a question on a help site or interacting with an AI agent). If this isn't clear, please ask.\*
 
 **Your words:** If you have concerns about your grammar or sentence structure, please don't worry, I will focus on content, not your English skills. I want to see YOUR WORDS. Please do not have a computer fix anything for you. And especially, do not have AI rewrite it for you!
 
-**Your code:** If you have coding questions, please ask me! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want. Many of you have asked AI for debugging help throughout the semester, and hopefully that has developed your skills so that you need less help. But if you do need debugging help for this, ask me instead of asking AI. 
+**Your code:** If you have coding questions, please ask me! I want you to concentrate on deciding what to do and interpreting the results, not on getting the computer to do what you want. Many of you have asked AI for debugging help throughout the semester, and hopefully that has developed your skills so that you need less help. But if you do need debugging help for this, ask me instead of asking AI.
 
 ## About the data
 
@@ -89,13 +88,13 @@ Finally, if anything seems off, please ask! Someone else probably has the same q
 
 # 1. Seals in the Sun
 
-In this study, researchers examined how the temperature of seals (measured on their flippers), as compared to the air temperature, differed by their posture. They categorized the posture into three categories: prone, curled, and spread (from least exposed to most exposed). 
+In this study, researchers examined how the temperature of seals (measured on their flippers), as compared to the air temperature, differed by their posture. They categorized the posture into three categories: prone, curled, and spread (from least exposed to most exposed).
 
-1) Describe the overall difference between flipper temperature and air temperature, characterizing both a) the average value and b) individual variability.
+1)  Describe the overall difference between flipper temperature and air temperature, characterizing both a) the average value and b) individual variability.
 
-2) How does the difference between flipper temperature and air temperature differ between the three postures?
+2)  How does the difference between flipper temperature and air temperature differ between the three postures?
 
-3) a) How does the flipper temperature depend on the air temperature? b) How does posture affect this relationship?
+3)  a\) How does the flipper temperature depend on the air temperature? b) How does posture affect this relationship?
 
 The following data set has
 
@@ -106,7 +105,6 @@ The following data set has
 and creates a new variable
 
 - diff_temp: the difference between flipper and air temperature
-
 
 Data can be downloaded here, or use this link in the `read_excel` command: [seals-sun.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/seals-sun.xlsx)
 
@@ -159,11 +157,11 @@ d <- readxl::read_excel(here("data", "sexing-soras.xlsx")) |>
 
 In dairy cows, a parasite called *Fasciola hepatica* is known to affect milk production. However, it is thought that traditional breeds, like "Simmental" cows, may be less affected by the parasite than "Holstein" cows, which are bred specifically for dairy production.
 
-1) a) How common is Fasciola? b) Is it more or less common on Simmental or Holstein farms?
+1) a\) How common is Fasciola? b\) Is it more or less common on Simmental or Holstein farms?
 
-2) a) How does milk yield depend on Fasciola status, ignoring other variables? b) Are the Simmentals less affected by Fasciola than the Holsteins?
+2) a\) How does milk yield depend on Fasciola status, ignoring other variables? b\) Are the Simmentals less affected by Fasciola than the Holsteins?
 
-3) Finally, compare the size of the Simmental farms and the Holstein farms. As part of your results about this, suggest further analyses that you think should be done. 
+3)  Finally, compare the size of the Simmental farms and the Holstein farms. As part of your results about this, suggest further analyses that you think should be done.
 
 This study collected data on 541 farms, and recorded the following variables.
 
@@ -175,8 +173,6 @@ This study collected data on 541 farms, and recorded the following variables.
 - Herd size
 
 Data can be downloaded here, or use this link in the `read_excel` command: [healthy-heifers.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/healthy-heifers.xlsx)
-
-
 
 ```{r}
 #| results: hide
@@ -195,9 +191,12 @@ Your write up here should have FOUR sections: The critique will be its own secti
 
 ## Part 1: Evaluate what they did
 
-From the multiple linear regression analysis of Day 0 C:C levels on sex and intake type, the coefficient for intake type was significant (ß=6.331, t=2.059, p=0.046). A pairwise t-test with pooled variance on the log transformed Day 0 C:C revealed that owner surrender dogs had significantly higher C:C levels than transfer dogs (Fig X; p=0.043). No other differences between intake types were significantly different (next smallest p=0.17). 
+Here's a lightly edited excerpt from the paper for you to evaluate. The question this is intended to answer is "How does the level of stress differ between dogs from different sources (the intake type)?"
 
-*Here's code that recreates the first part of their analysis.*
+> From the multiple linear regression analysis of Day 0 C:C levels on sex and intake type, the coefficient for intake type was significant (ß=6.331, t=2.059, p=0.046). A pairwise t-test with pooled variance on the log transformed Day 0 C:C revealed that owner surrender dogs had significantly higher C:C levels than transfer dogs (Fig X; p=0.043). No other differences between intake types were significantly different (next smallest p=0.17).
+
+Here's code that recreates the first part of their analysis.
+
 ```{r}
 library(umncvmstats)
 d <- readxl::read_excel(here("data", "dogs-daycare.xlsx"), skip=8)
@@ -212,11 +211,10 @@ model_coefs(m) |>
 
 {{< include final2026-dogs-daycare.html >}}
 
-![Fig X. Day 0 urinary C:C levels for each intake type. ** p<0.01. ](final2026-dogs-daycare.png){width=30%}
-
+![Fig X. Day 0 urinary C:C levels for each intake type. \*\* p\<0.01.](final2026-dogs-daycare.png){width="30%"}
 
 ## Part 2: What would you do?
 
-How does the level of stress differ between dogs from different sources (the intake type). Compare transfers, returns, owner surrenders, and strays. 
+How does the level of stress differ between dogs from different sources (the intake type). Compare transfers, returns, owner surrenders, and strays.
 
 Data can be downloaded here, or use this link in the `read_excel` command: [dogs-daycare.xlsx](https://users.stat.umn.edu/~rend0020/5915/data/dogs-daycare.xlsx). Note that the first eight rows are metadata.
